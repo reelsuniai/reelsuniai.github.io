@@ -615,8 +615,10 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 /* trust row under CTAs */
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px;font:600 12.5px var(--font);color:var(--ink-3)}
 .trust span{display:inline-flex;align-items:center;gap:5px}
-.usd{font-size:.58em;font-weight:600;opacity:.72;margin-left:.35em;white-space:nowrap;letter-spacing:0;vertical-align:middle}
-.step .usd{display:block;margin:2px 0 0;font-size:.62em}
+.usd{font-size:.72em;font-weight:700;opacity:.8;margin-left:.35em;white-space:nowrap;letter-spacing:0;vertical-align:middle}
+.step .usd{display:block;margin:2px 0 0;font-size:.7em}
+.big .usd{display:block;margin:6px 0 0;font-size:26px;letter-spacing:-.01em;opacity:.85}
+.big small{display:block;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -883,7 +885,6 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
       </ul>
       <a class="buy" data-buy href="#">Get the skill →</a>
       <div class="fine c">Instant download · pay once · no subscription</div>
-      <div class="pay"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Cards</span><span>Netbanking</span></div>
     </div>
   </div>
 </section>
@@ -1008,7 +1009,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 const CONFIG = {
   price: 499, regular: 999,
   usdRate: 88,   /* rupees per 1 US dollar, for the "≈ $" shown beside each price. 0 hides it. */
-  spotsTotal: 25, spotsClaimed: 0,   /* set spotsClaimed to your REAL sales count (e.g. 6) */
+  spotsTotal: 25, spotsClaimed: 5,   /* set spotsClaimed to your REAL sales count (e.g. 6) */
   offerEnds: "2026-11-30T23:59:00+05:30",
   logo: "assets/logo.svg",  /* replace with your real logo file, e.g. "assets/logo.png" */
   /* Your skill folder. Count the real files and fill these in (they show on the page). */
@@ -1195,7 +1196,6 @@ document.querySelectorAll("a.buy[data-buy]").forEach(a => {
   const el = document.createElement("div"); el.className = "spotwrap"; el.setAttribute("data-spotsbox", "");
   el.innerHTML = `<span class="spotline"><span class="dot"></span>⏰ Launch offer ends · price goes to <b>${inr(CONFIG.regular)}</b> in <b class="mini-t" data-mtimer>…</b></span>`;
   a.insertAdjacentElement("afterend", el);
-  const t = document.createElement("div"); t.className = "trust"; t.innerHTML = '<span>🔒 Secure checkout</span><span>⚡ Instant download</span><span>↩️ 7-day refund</span><span>🇮🇳 UPI accepted</span>'; el.insertAdjacentElement("afterend", t);
 });
 if (!live) document.querySelectorAll(".spotwrap").forEach(e => e.remove());
 const miniTick = () => {
