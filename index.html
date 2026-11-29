@@ -615,6 +615,8 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 /* trust row under CTAs */
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px;font:600 12.5px var(--font);color:var(--ink-3)}
 .trust span{display:inline-flex;align-items:center;gap:5px}
+.usd{font-size:.58em;font-weight:600;opacity:.72;margin-left:.35em;white-space:nowrap;letter-spacing:0;vertical-align:middle}
+.step .usd{display:block;margin:2px 0 0;font-size:.62em}
 </style>
 </head>
 <body>
@@ -1005,6 +1007,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
    ============================================================== */
 const CONFIG = {
   price: 499, regular: 999,
+  usdRate: 88,   /* rupees per 1 US dollar, for the "≈ $" shown beside each price. 0 hides it. */
   spotsTotal: 25, spotsClaimed: 0,   /* set spotsClaimed to your REAL sales count (e.g. 6) */
   offerEnds: "2026-11-30T23:59:00+05:30",
   logo: "assets/logo.svg",  /* replace with your real logo file, e.g. "assets/logo.png" */
@@ -1077,6 +1080,15 @@ const safeUrl = u => { try { if (!u) return ""; const raw = String(u).trim(); if
 const safePath = u => /^assets\/[\w./-]+$/.test(u || "") && !/\.\./.test(u) ? u : "";
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const inr = n => "₹" + n.toLocaleString("en-IN");
+const usd = n => "≈ $" + (n / CONFIG.usdRate).toFixed(2);
+/* puts a small "≈ $x.xx" right after a rupee price (updates it if already there) */
+function withUsd(e, n){
+  if (!CONFIG.usdRate) return;
+  let u = e.nextElementSibling;
+  if (!u || !u.classList.contains("usd")) { u = document.createElement("span"); u.className = "usd"; e.after(u); }
+  u.setAttribute("aria-label", "about " + (n / CONFIG.usdRate).toFixed(2) + " US dollars");
+  u.textContent = usd(n);
+}
 const pad = n => String(n).padStart(2, "0");
 const END = new Date(CONFIG.offerEnds).getTime();
 const left = Math.max(0, CONFIG.spotsTotal - CONFIG.spotsClaimed);
@@ -1086,7 +1098,7 @@ const allowEm = s => esc(s).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
 
 function paint(){
   const now = live ? CONFIG.price : CONFIG.regular, off = Math.round((1 - CONFIG.price / CONFIG.regular) * 100);
-  $$("[data-price]").forEach(e => e.textContent = inr(now));
+  $$("[data-price]").forEach(e => { e.textContent = inr(now); withUsd(e, now); });
   $$("[data-reg]").forEach(e => { e.textContent = inr(CONFIG.regular); if (!live && e.tagName === "S") e.style.display = "none"; });
   $$("[data-left]").forEach(e => e.textContent = left);
   $$("[data-claimed]").forEach(e => e.textContent = CONFIG.spotsClaimed);
@@ -1177,7 +1189,7 @@ const tierMsg = () => {
   return `Early-bird price is only for the first ${t} buyers`;
 };
 document.querySelectorAll("[data-tiermsg]").forEach(e => e.textContent = tierMsg());
-document.querySelectorAll("[data-regp]").forEach(e => e.textContent = inr(CONFIG.regular));
+document.querySelectorAll("[data-regp]").forEach(e => { e.textContent = inr(CONFIG.regular); withUsd(e, CONFIG.regular); });
 document.querySelectorAll("a.buy[data-buy]").forEach(a => {
   if (a.closest("#sticky") || a.closest(".pricecard") || a.closest(".price-main")) return;
   const el = document.createElement("div"); el.className = "spotwrap"; el.setAttribute("data-spotsbox", "");
