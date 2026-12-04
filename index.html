@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The Reel Skill · ReelsUniversity</title>
 <meta name="description" content="2M views in 30 days with reels made from one prompt. The Claude skill behind @reelsuniai. Launch price ₹199 for the first 50 buyers.">
@@ -698,6 +698,34 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 [data-theme="ink"] .vw b,[data-theme="ink"] .igdash .num.r,[data-theme="ink"] .spotline b,[data-theme="ink"] .strip .timer .u{text-shadow:0 0 34px rgba(255,59,59,.35),0 0 90px rgba(255,59,59,.15)}
 [data-theme="ink"] .eye::before{box-shadow:0 0 10px var(--acc),0 0 18px rgba(255,59,59,.35)}
 [data-theme="ink"] .buy{box-shadow:0 0 0 6px rgba(255,255,255,.06),0 10px 40px -10px rgba(255,255,255,.35)}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+[data-theme="ink"]{--font:"Open Runde",ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+[data-theme="ink"] body{color:#ececef;font-size:16px}
+[data-theme="ink"] h1{font-weight:600;letter-spacing:-.035em;line-height:1.08}
+[data-theme="ink"] h2{font-weight:600;letter-spacing:-.042em;line-height:1.08}
+[data-theme="ink"] h3{font-weight:600;letter-spacing:-.015em}
+[data-theme="ink"] .sub,[data-theme="ink"] p{color:#a1a1aa}
+[data-theme="ink"] .sub b,[data-theme="ink"] p b{color:#ececef;font-weight:600}
+[data-theme="ink"] .buy{font-weight:600}
+[data-theme="ink"] .stats b,[data-theme="ink"] .igdash .num,[data-theme="ink"] .big{font-weight:600}
+
+[data-theme="ink"] .hero h1{font-size:clamp(34px,8.6vw,58px);max-width:760px;margin-left:auto;margin-right:auto}
+[data-theme="ink"] .hero h1 .w1{display:block}
+[data-theme="ink"] .hero h1 .dim{color:#878791;-webkit-text-fill-color:#878791}
+[data-theme="ink"] .hero h1 .r{white-space:nowrap}
+[data-theme="ink"] .hero .sub{font-size:17px;max-width:420px;margin:14px auto 0}
+.herocta{margin-top:26px;text-align:center}
+.herocta .stats{margin-top:18px}
+[data-theme="ink"] .stats{gap:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);max-width:420px;margin-left:auto;margin-right:auto}
+[data-theme="ink"] .stats div{box-shadow:none;border-left:1px solid rgba(255,255,255,.08);border-radius:0;min-width:0;flex:1;padding:12px 8px}
+[data-theme="ink"] .stats div:first-child{border-left:0}
+[data-theme="ink"] .stats b{font-size:20px}
+[data-theme="ink"] .stats span{font-size:12px}
+[data-theme="ink"] .ok span::before{color:#4ade80}
+[data-theme="ink"] .spotline{white-space:nowrap;font-size:14px}
 </style>
 </head>
 <body>
@@ -719,8 +747,17 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <header class="hero">
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
-    <h1 class="rv" style="--d:.05s"><span class="r" data-k="viewsShort">1M views</span> in <span data-k="period">2 weeks</span> with reels made from <span class="r">one prompt</span></h1>
-    <p class="sub rv" style="--d:.1s">No camera. No editing app. No ₹6,000/month AI tools. I type <b>one line</b> into Claude, and my skill writes, voices, animates and renders the whole reel. These are the exact files behind my page, and <b>your first reel can be live tonight.</b></p>
+    <h1 class="rv" style="--d:.05s"><span class="w1"><span data-k="viewsShort">2M views</span> in <span data-k="period">30 days</span></span> <span class="dim">with reels from</span> <span class="r">one prompt</span></h1>
+    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span style="color:#878791">No editing or animation skills required.</span></p>
+  </div>
+  <div class="wrap herocta">
+    <div class="rv"><a class="buy" data-buy href="#">Get the skill <span class="px"><span data-price>₹199</span><s data-reg>₹999</s></span></a></div>
+    <div class="ok rv"><span>One-time payment</span><span>Instant access</span><span>Your first reel tonight</span></div>
+    <div class="stats rv">
+      <div><b data-k="viewsK">2M</b><span data-k="periodLabel">views in 30 days</span></div>
+      <div><b data-k="followersK">10K+</b><span>followers</span></div>
+      <div><b data-k="topReel">150K</b><span>views on one reel</span></div>
+    </div>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
     <div class="mos"><div class="mr" id="mos1"></div><div class="mr b" id="mos2"></div></div>
@@ -731,13 +768,6 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
   </div></div>
   <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
   <div class="wrap">
-    <div class="rv"><a class="buy" data-buy href="#">Get the skill <span class="px"><span data-price>₹199</span><s data-reg>₹999</s></span></a></div>
-    <div class="ok rv"><span>Instant download</span><span>Pay once</span><span>7-day guarantee</span><span>UPI accepted</span></div>
-    <div class="stats rv">
-      <div><b data-k="viewsK">2M</b><span data-k="periodLabel">views in 30 days</span></div>
-      <div><b data-k="followersK">10K+</b><span>followers</span></div>
-      <div><b data-k="topReel">150K</b><span>views on one reel</span></div>
-    </div>
 
     <div class="box offerbox rv">
       <div class="l">
@@ -1273,7 +1303,7 @@ document.querySelectorAll("[data-regp]").forEach(e => { e.textContent = inr(CONF
 document.querySelectorAll("a.buy[data-buy]").forEach(a => {
   if (a.closest("#sticky") || a.closest(".pricecard") || a.closest(".price-main")) return;
   const el = document.createElement("div"); el.className = "spotwrap"; el.setAttribute("data-spotsbox", "");
-  el.innerHTML = `<span class="spotline"><span class="dot"></span>⏰ Launch offer ends · price goes to <b>${inr(CONFIG.regular)}</b> in <b class="mini-t" data-mtimer>…</b></span>`;
+  el.innerHTML = `<span class="spotline"><span class="dot"></span>Limited-time offer · ends in <b class="mini-t" data-mtimer>…</b></span>`;
   a.insertAdjacentElement("afterend", el);
 });
 if (!live) document.querySelectorAll(".spotwrap").forEach(e => e.remove());
