@@ -1154,6 +1154,7 @@ const CONFIG = {
      Covers live in assets/reels/<id>.jpg (or set cover:"...").
      To make a reel AUTOPLAY, add its MP4: video:"assets/reel1.mp4" (Instagram's player can't autoplay). */
   reels: [
+    { id:"DgReJ9VywLT", title:"Stop paying for Higgsfield", views:"", saves:"", comments:"", follows:"" },
     /* video/cover live in assets/reels/<id>.mp4 / .jpg. Fill saves, comments, follows from each reel's Insights. */
     { id:"Dfpe1dpSizS", title:"Free Opus Clip alternative", views:"150K",  saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/gta3d.mp4", cover:"assets/reels/gta3d.jpg", title:"GTA 6 3D explainer", views:"", saves:"", comments:"", follows:"" },
@@ -1258,7 +1259,7 @@ const phone = (r, badge) => `<a class="phone" style="--poster:url('${esc(csrc(r)
 (function(){
   const g = $("#rcards"); if (!g) return;
   const line = (v, l) => v ? `<div><b>${esc(v)}</b>${l}</div>` : "";
-  g.innerHTML = ["Dfpe1dpSizS", "DfdySUsxaFu", "Dfp2HztSljP"].map(id => CONFIG.reels.find(r => r.id === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
+  g.innerHTML = ["Dfpe1dpSizS", "DfdySUsxaFu", "DgReJ9VywLT"].map(id => CONFIG.reels.find(r => r.id === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
     <div class="vw"><b>${esc(r.views || "–")}</b><span>views</span></div>
     ${(r.saves || r.comments || r.follows) ? `<div class="st">${line(r.saves, "saves")}${line(r.comments, "comments")}${line(r.follows, "follows")}</div>` : ""}</div>`).join("");
 })();
