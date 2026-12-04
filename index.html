@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8302a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23e8302a'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== THEMES — pick one in CONFIG.theme ("navy" | "teal" | "indigo"). Red #ff3b3b is the accent in all three. =====
    navy   = split-complementary to red (hue ~225): calm, trustworthy, red CTAs pop
@@ -619,6 +619,48 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 .step .usd{display:block;margin:2px 0 0;font-size:.7em}
 .big .usd{display:block;margin:6px 0 0;font-size:26px;letter-spacing:-.01em;opacity:.85}
 .big small{display:block;margin:6px 0 0}
+
+/* ===== INK theme: neutral charcoal, rounded type, white pill CTAs, red accent ===== */
+[data-theme="ink"]{
+  --bg:#0f0f11; --bg-2:#16161a; --surf:rgba(255,255,255,.03); --surf-2:#16161a; --surf-3:#1b1b20;
+  --ink-2:#ececef; --ink-3:#a1a1aa; --ink-4:#878791; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --g-top:#141417; --g-mid:#0f0f11; --g-bot:#0b0b0d; --glow1:rgba(255,255,255,.06); --glow2:rgba(255,59,59,.06); --glow3:rgba(255,255,255,.03);
+  --grid:rgba(255,255,255,.035); --bar:rgba(10,10,12,.92); --fr1:#26262c; --fr2:#16161a; --code:#0b0b0d;
+  --font:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif;
+}
+[data-theme="ink"] body{background:#0f0f11}
+[data-theme="ink"] body::before{background:
+  repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.035) 0deg 1.2deg,transparent 1.2deg 9deg),
+  radial-gradient(60% 40% at 50% 0%,rgba(255,255,255,.07),transparent 70%),
+  radial-gradient(40% 30% at 85% 30%,rgba(255,59,59,.06),transparent 70%),#0f0f11;
+  -webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
+[data-theme="ink"] body::after{display:none}
+[data-theme="ink"] h1,[data-theme="ink"] h2{letter-spacing:-.04em;font-weight:800}
+[data-theme="ink"] h1,[data-theme="ink"] h2{background:linear-gradient(#fff 30%,#c9c9d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="ink"] h1 .r,[data-theme="ink"] h2 .r{background:none;-webkit-text-fill-color:var(--acc);color:var(--acc);text-shadow:0 0 28px rgba(255,59,59,.35)}
+[data-theme="ink"] .box{background:linear-gradient(#17171b,#121215);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 20px 40px -24px rgba(0,0,0,.9)}
+/* white pill CTA */
+[data-theme="ink"] .buy{background:#fff;color:#0f0f11;border-radius:999px;padding:16px 22px 16px 28px;
+  box-shadow:0 0 0 6px rgba(255,255,255,.06),0 10px 40px -10px rgba(255,255,255,.35)}
+[data-theme="ink"] .buy::before{display:none}
+[data-theme="ink"] .buy::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.08),transparent)}
+[data-theme="ink"] .buy .px{background:#0f0f11;color:#fff;border-radius:999px}
+[data-theme="ink"] .buy .px s{color:#878791}
+[data-theme="ink"] .buy:hover{transform:translateY(-2px);box-shadow:0 0 0 7px rgba(255,255,255,.08),0 14px 50px -10px rgba(255,255,255,.45)}
+[data-theme="ink"] .buy:active{transform:translateY(1px);box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+[data-theme="ink"] .sticky .buy{padding:11px 18px}
+/* offer bar: solid accent strip with dark timer pill */
+[data-theme="ink"] .strip{background:var(--acc);border:0;color:#0f0f11}
+[data-theme="ink"] .strip b,[data-theme="ink"] .strip #stripMsg{color:#0f0f11}
+[data-theme="ink"] .strip .tag{background:#0f0f11;color:#fff}
+[data-theme="ink"] .strip .timer .u{background:#0f0f11;color:var(--acc);border:0}
+/* chips + stat cells */
+[data-theme="ink"] .offchip,[data-theme="ink"] .spotline{background:rgba(255,59,59,.12);border-color:rgba(255,59,59,.45);box-shadow:0 0 18px rgba(255,59,59,.2)}
+[data-theme="ink"] .stats div{background:transparent;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+[data-theme="ink"] .stats b{color:#fff}
+[data-theme="ink"] .phone{background:linear-gradient(#1b1b20,#141418);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -24px #000}
+[data-theme="ink"] .sp{background:linear-gradient(#141417,#0f0f11 70%)}
+[data-theme="ink"] .demo{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 70px -30px #000}
 </style>
 </head>
 <body>
@@ -1021,7 +1063,7 @@ const CONFIG = {
     { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d.mp4", cover:"assets/reels/style-3d.jpg" },
     { n:"Illustrated", d:"Hand-drawn scenes with a cartoon presenter that reacts to every line", video:"assets/reels/style-illustrated.mp4", cover:"assets/reels/style-illustrated.jpg" },
   ],
-  theme: "navy",      /* "navy" | "teal" | "indigo"  — preview any: add ?themes to the URL */
+  theme: "ink",       /* "ink" (default) | "navy" | "teal" | "indigo"  — preview any: add ?themes to the URL */
   checkout: "https://superprofile.bio/vp/make-viral-explainer-reels-with-claude",
   supportEmail: "",   /* e.g. "support@yourdomain.com" (also fill it in policies.html) */
   /* REAL recent purchases only (from Superprofile). Ask buyers before showing their name.
