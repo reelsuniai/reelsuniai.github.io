@@ -685,6 +685,19 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 [data-theme="ink"] .spotline b{color:var(--acc);text-shadow:0 0 12px rgba(255,59,59,.4)}
 [data-theme="ink"] .sticky{background:rgba(15,15,17,.96);border:0;box-shadow:0 -1px 0 rgba(255,255,255,.08),0 -20px 40px -20px #000;border-radius:22px}
 [data-theme="ink"] .sticky .p small{color:#a1a1aa}
+
+/* ===== ink v3: measured from reference ===== */
+[data-theme="ink"] body{position:relative}
+[data-theme="ink"] body::before{position:absolute;top:0;left:0;right:0;bottom:auto;height:1100px;z-index:-1;
+  background:radial-gradient(40% 34% at 50% 34%,rgba(255,255,255,.1),transparent 70%),
+  repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,255,255,.055) 0deg .5deg,transparent .5deg 6deg);
+  -webkit-mask-image:radial-gradient(55% 75% at 50% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(55% 75% at 50% 0%,#000 30%,transparent 78%)}
+[data-theme="ink"] h1,[data-theme="ink"] h2{filter:none}
+[data-theme="ink"] h2 .r{-webkit-text-fill-color:#878791;color:#878791;text-shadow:none}
+[data-theme="ink"] h1 .r{text-shadow:0 0 28px rgba(255,59,59,.42),0 0 70px rgba(255,59,59,.18)}
+[data-theme="ink"] .vw b,[data-theme="ink"] .igdash .num.r,[data-theme="ink"] .spotline b,[data-theme="ink"] .strip .timer .u{text-shadow:0 0 34px rgba(255,59,59,.35),0 0 90px rgba(255,59,59,.15)}
+[data-theme="ink"] .eye::before{box-shadow:0 0 10px var(--acc),0 0 18px rgba(255,59,59,.35)}
+[data-theme="ink"] .buy{box-shadow:0 0 0 6px rgba(255,255,255,.06),0 10px 40px -10px rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
