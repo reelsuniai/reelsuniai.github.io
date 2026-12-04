@@ -726,6 +726,8 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 [data-theme="ink"] .stats span{font-size:12px}
 [data-theme="ink"] .ok span::before{color:#4ade80}
 [data-theme="ink"] .spotline{white-space:nowrap;font-size:14px}
+.demo.shown .mos,.demo.shown::after{display:none}
+.demo.shown{background:#000}
 </style>
 </head>
 <body>
@@ -1444,6 +1446,10 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   $("#mos1").innerHTML = covers.repeat(6); $("#mos2").innerHTML = [...CONFIG.reels].reverse().map(r => `<img src="${esc(csrc(r))}" alt="" loading="lazy">`).join("").repeat(6);
   if (!CONFIG.demoVideo){ box.classList.add("soon"); $("#dlab").textContent = "Demo video coming soon"; box.style.cursor = "default"; return; }
   $("#dlab").textContent = `Watch how it works · ${CONFIG.demoLength}`;
+  { const c = navigator.connection || {}, big = safePath(CONFIG.demoVideo), small = safePath(CONFIG.demoVideoSmall), dp = safePath(CONFIG.demoPoster);
+    const dv = (big && !c.saveData && !/(^|-)(2g|3g)$/.test(c.effectiveType || "") && box.clientWidth * (devicePixelRatio || 1) >= 700) ? big : (small || big);
+    if (dv){ box.classList.add("playing","shown"); box.insertAdjacentHTML("beforeend", `<video src="${esc(dv)}" ${dp ? `poster="${esc(dp)}"` : ""} controls playsinline preload="none" controlslist="nodownload"></video>`);
+      const v = box.querySelector("video"); v.addEventListener("error", () => { if (small && !v.src.endsWith(small)){ v.src = small; } }); return; } }
   const start = () => { if (box.querySelector("video")) return; const c = navigator.connection || {}, big = safePath(CONFIG.demoVideo), small = safePath(CONFIG.demoVideoSmall), dp = safePath(CONFIG.demoPoster);
     const wantBig = big && !c.saveData && !/(^|-)(2g|3g)$/.test(c.effectiveType || "") && (box.clientWidth * (devicePixelRatio || 1) >= 700);
     const dv = wantBig ? big : (small || big); if (!dv) return;
