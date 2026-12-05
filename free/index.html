@@ -105,6 +105,13 @@ const CONFIG = {
       url:   "downloads/claude-3d-faceless-reels-skill.zip"
     },
     {
+      label: "Speed Up Your Wi-Fi",
+      desc:  "Free Claude prompt: tests your Wi-Fi, finds what slows it down, fixes it step by step",
+      owner: "Tap to see the prompt",
+      icon:  "wifi",
+      prompt: "You are my home Wi-Fi tech. Help me make my own Wi-Fi faster. Work step by step, explain each step in one plain sentence, and ask before running anything that needs admin/sudo or installs software. Never change any settings without asking me first.\n\n1. Detect my OS (macOS, Windows or Linux) and use the right built-in commands for it.\n\n2. Speed test: run a speed test (macOS: `networkQuality`; Windows/Linux: install a speed-test CLI only if I say yes). Show download, upload and latency.\n\n3. Connection checks:\n   - Find my router's IP (default gateway) and ping it to check latency and packet loss.\n   - Show my Wi-Fi signal strength, noise, band (2.4 or 5 GHz) and channel.\n   - Time a few DNS lookups and compare my current DNS with 1.1.1.1 and 8.8.8.8.\n\n4. Bandwidth hogs: list the apps and processes using the most network right now (macOS: `nettop`; Windows: `Get-NetTCPConnection` plus process names; Linux: `ss`). Point out background ones like updates, cloud sync, game launchers and streaming tabs.\n\n5. Devices: list every device my computer can see on my network (`arp -a`, plus `nmap -sn` on my subnet only if it's installed and I approve). For each one, show IP, MAC vendor and a best guess of what it is, and flag anything unknown.\n\n6. Router: open my router's admin page in the browser for me. Don't try to guess, crack or bypass the router password. I'll log in myself if I want to.\n\n7. Fixes: give me a ranked list of fixes, biggest win first (for example: move to 5 GHz, change channel, switch DNS, pause heavy background apps, update router firmware, enable QoS, move the router). For each, show how to do it and roughly how much it should help. Apply only the ones I approve, one at a time, then re-run the speed test and show before vs after.\n\nOnly scan and test the network I'm connected to and own."
+    },
+    {
       label: "OpenMontage",
       desc:  "Agentic AI video production: 12 pipelines, 100+ tools",
       owner: "OpenMontageInc",
@@ -646,6 +653,45 @@ body::after {
 .toast[hidden] { display: none; }
 
 
+/* ── Prompt card ─────────────────────────────────────────────────────── */
+button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.tile__go--chev svg { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.promptwrap.is-open .tile__go--chev svg { transform: rotate(180deg); }
+.promptwrap.is-open .tile { transform: rotate(0deg); }
+.promptpanel {
+  margin: 10px 4px 0;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: var(--btn-radius);
+  box-shadow: 0 12px 20px -8px rgba(0,15,60,.55);
+}
+.promptpanel[hidden] { display: none; }
+.promptpanel__text {
+  margin: 0 0 12px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: #eef2f9;
+  border-radius: 6px;
+}
+.promptpanel__text:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.promptpanel__copy {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  font: 700 16px/1 var(--font-display);
+  color: var(--ink);
+  background: var(--yellow);
+  cursor: pointer;
+}
+.promptpanel__copy:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+.promptpanel__hint { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+
 /* ── Footer ───────────────────────────────────────────────────────────── */
 .footer { margin-top: 40px; text-align: center; color: var(--on-mat); }
 .footer p { margin: 0; }
@@ -752,6 +798,8 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
 
   const ICONS = {
     github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z"/></svg>',
+    wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    chevdown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>',
     arrow:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
     star:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
@@ -849,6 +897,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
     const host = document.getElementById("links");
     links.forEach(function (link, i) {
       const li = delay(el("li"), 640 + i * 90);
+      if (link.prompt) { li.appendChild(promptCard(link, i)); host.appendChild(li); return; }
       const a = el("a", "tile" + (link.featured ? " tile--featured" : ""));
       if (link.download) {
         a.href = link.url;
@@ -876,6 +925,52 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
     });
   }
 
+  /* A card that opens to show a copyable prompt instead of linking out. */
+  function promptCard(link, i) {
+    const wrap = el("div", "promptwrap");
+    const btn = el("button", "tile tile--prompt");
+    btn.type = "button";
+    const pid = "prompt-" + i;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", pid);
+    btn.innerHTML =
+      (link.badge ? '<span class="tile__badge" aria-hidden="true">' + esc(link.badge) + '</span>' : '') +
+      '<span class="tile__icon" aria-hidden="true">' + (ICONS[link.icon] || ICONS.link) + '</span>' +
+      '<span class="tile__text">' +
+        '<span class="tile__label">' + esc(link.label) + '</span>' +
+        (link.desc ? '<span class="tile__desc">' + esc(link.desc) + '</span>' : '') +
+        (link.owner ? '<span class="tile__meta"><span>' + esc(link.owner) + '</span></span>' : '') +
+      '</span>' +
+      '<span class="tile__go tile__go--chev" aria-hidden="true">' + ICONS.chevdown + '</span>';
+    const panel = el("div", "promptpanel");
+    panel.id = pid; panel.hidden = true;
+    panel.innerHTML = '<pre class="promptpanel__text" tabindex="0"></pre>' +
+      '<button type="button" class="promptpanel__copy">Copy prompt</button>' +
+      '<p class="promptpanel__hint">Paste it into Claude (Claude Code or the desktop app works best).</p>';
+    const pre = panel.querySelector("pre"); pre.textContent = link.prompt;
+    btn.addEventListener("click", function () {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      wrap.classList.toggle("is-open", open);
+      if (open && typeof window.__ping === "function") window.__ping("click: " + link.label);
+    });
+    const copy = panel.querySelector(".promptpanel__copy");
+    copy.addEventListener("click", function () {
+      const done = () => { copy.textContent = "Copied ✓"; setTimeout(() => { copy.textContent = "Copy prompt"; }, 2200); };
+      const fallback = () => {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand("copy") ? done() : (copy.textContent = "Text selected, tap Copy"); }
+        catch (e) { copy.textContent = "Text selected, tap Copy"; }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link.prompt).then(done, fallback);
+      else fallback();
+    });
+    wrap.appendChild(btn); wrap.appendChild(panel);
+    return wrap;
+  }
+
   /* Sends a one-pixel "+1" to your private GoatCounter. No script is loaded
      from anywhere else and nothing is stored on the visitor's phone. */
   function setupCounter() {
@@ -889,6 +984,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
       } catch (e) { /* stats are optional */ }
     };
     const enc = encodeURIComponent;
+    window.__ping = label => ping("p=" + enc(label) + "&e=true");
     ping("p=" + enc(location.pathname || "/") +
          "&t=" + enc(document.title) +
          "&r=" + enc(document.referrer || "") +
