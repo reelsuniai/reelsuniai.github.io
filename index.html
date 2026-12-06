@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The Reel Skill · ReelsUniversity</title>
 <meta name="description" content="2M views in 30 days with reels made from one prompt. The Claude skill behind @reelsuniai. Launch price ₹199 for the first 50 buyers.">
@@ -1145,9 +1145,6 @@ const CONFIG = {
   ],
   theme: "ink",       /* "ink" (default) | "navy" | "teal" | "indigo"  — preview any: add ?themes to the URL */
   checkout: "https://superprofile.bio/vp/make-viral-explainer-reels-with-claude",
-  /* ANALYTICS: paste your IDs here (leave "" to turn off) */
-  ga4: "",        /* Google Analytics 4 measurement ID, like "G-ABC123XYZ" */
-  clarity: "",    /* Microsoft Clarity project ID, like "abcd1234ef" (heatmaps + screen recordings) */
   supportEmail: "",   /* e.g. "support@yourdomain.com" (also fill it in policies.html) */
   /* REAL recent purchases only (from Superprofile). Ask buyers before showing their name.
      Example: { name:"Rahul", city:"Pune", when:"12 min ago" }. Empty = no pop-ups shown. */
@@ -1493,55 +1490,6 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   /* stop sliding when the row is off screen (saves battery) */
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), {rootMargin:"100px 0px"});
   document.querySelectorAll(".wall").forEach(w => io.observe(w));
-})();
-
-/* ===== Analytics: visits, sources, CTA clicks, video, scroll, FAQ ===== */
-(() => {
-  const ga = /^G-[A-Z0-9]{4,12}$/.test(CONFIG.ga4 || "") ? CONFIG.ga4 : "";
-  const cl = /^[a-z0-9]{6,14}$/.test(CONFIG.clarity || "") ? CONFIG.clarity : "";
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
-  if (ga){
-    const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga; document.head.appendChild(s);
-    gtag("js", new Date()); gtag("config", ga);
-  }
-  if (cl){
-    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
-    const s = document.createElement("script"); s.async = true; s.src = "https://www.clarity.ms/tag/" + cl; document.head.appendChild(s);
-  }
-  if (!ga && !cl) return;
-  const track = (name, params = {}) => { try { if (ga) gtag("event", name, params); if (cl) clarity("event", name); } catch(e){} };
-  const where = el => el.closest("#sticky") ? "sticky_bar" : el.closest("#strip") ? "top_strip" : el.closest(".hero") ? "hero"
-    : (el.closest("section[id]") || {}).id || "section_" + [...document.querySelectorAll("section")].indexOf(el.closest("section"));
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a"); if (!a) return;
-    if (a.matches("[data-buy]")){
-      const loc = where(a);
-      track("cta_click", { cta_location: loc, price: CONFIG.price, currency: "INR" });
-      track("begin_checkout", { value: CONFIG.price, currency: "INR", items: [{ item_name: "The Reel Skill", price: CONFIG.price }], cta_location: loc });
-    } else if (/instagram\.com|ig\.me/.test(a.href)) track("instagram_click", { link_url: a.href, cta_location: where(a) });
-    else if (/policies/.test(a.href)) track("policies_click");
-  }, true);
-  const demo = document.getElementById("demo");
-  if (demo){
-    let started = false; const marks = new Set();
-    demo.addEventListener("click", () => { if (!started){ started = true; track("demo_play"); } });
-    demo.addEventListener("timeupdate", e => {
-      const v = e.target; if (!v.duration) return; const pc = Math.floor(v.currentTime / v.duration * 4) * 25;
-      if (pc >= 25 && !marks.has(pc)){ marks.add(pc); track("demo_progress", { percent: pc }); }
-    }, true);
-    demo.addEventListener("ended", () => track("demo_complete"), true);
-  }
-  const depth = new Set();
-  addEventListener("scroll", () => {
-    const pc = Math.floor((scrollY + innerHeight) / document.documentElement.scrollHeight * 4) * 25;
-    [25, 50, 75, 100].forEach(d => { if (pc >= d && !depth.has(d)){ depth.add(d); track("scroll_depth", { percent: d }); } });
-  }, { passive: true });
-  if ("IntersectionObserver" in window){
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ io.unobserve(en.target); track("section_view", { section: en.target.id }); } }), { threshold: .4 });
-    ["numbers","why","how","pricing","faq"].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-  }
-  document.querySelectorAll("#faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) track("faq_open", { question: d.querySelector("summary").textContent.slice(0, 80) }); }));
 })();
 </script>
 </body>
