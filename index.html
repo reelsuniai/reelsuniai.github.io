@@ -742,12 +742,16 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 
 /* soft red/amber under-glow behind the black */
 [data-theme="ink"] body{background:
-  radial-gradient(70% 520px at 50% 640px,rgba(255,46,46,.16),transparent 70%),
-  radial-gradient(45% 380px at 85% 1500px,rgba(255,120,60,.08),transparent 70%),
-  radial-gradient(45% 380px at 12% 2600px,rgba(255,46,46,.08),transparent 70%),#0f0f11}
+  radial-gradient(60% 420px at 50% 640px,rgba(255,46,46,.09),transparent 70%),
+  radial-gradient(40% 320px at 85% 1500px,rgba(255,120,60,.045),transparent 70%),
+  radial-gradient(40% 320px at 12% 2600px,rgba(255,46,46,.045),transparent 70%),#0f0f11}
 [data-theme="ink"] .herocta{position:relative}
 [data-theme="ink"] .herocta::before{content:"";position:absolute;left:50%;top:40%;width:min(560px,95vw);height:260px;transform:translate(-50%,-50%);
-  background:radial-gradient(closest-side,rgba(255,46,46,.22),rgba(255,90,40,.06) 60%,transparent);filter:blur(10px);z-index:-1;pointer-events:none}
+  background:radial-gradient(closest-side,rgba(255,46,46,.12),rgba(255,90,40,.035) 60%,transparent);z-index:-1;pointer-events:none}
+/* scroll stability: counting numbers must not resize cards (caused page jumps) */
+.rcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rcard,.stats div,.igs>div{min-width:0}
+.stats b,.igdash .num,.rcard .vw b{font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
