@@ -739,6 +739,15 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 [data-theme="ink"] .spotline .pct{color:#ff2e2e;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ff2e2e,0 0 14px rgba(255,46,46,.3)}
 [data-theme="ink"] .spotline b{color:#ff2e2e;font-weight:700;text-shadow:0 0 14px rgba(255,46,46,.55)}
 [data-theme="ink"] .buy{box-shadow:0 0 0 7px rgba(255,255,255,.07),0 0 40px -4px rgba(255,255,255,.4)}
+
+/* soft red/amber under-glow behind the black */
+[data-theme="ink"] body{background:
+  radial-gradient(70% 520px at 50% 640px,rgba(255,46,46,.16),transparent 70%),
+  radial-gradient(45% 380px at 85% 1500px,rgba(255,120,60,.08),transparent 70%),
+  radial-gradient(45% 380px at 12% 2600px,rgba(255,46,46,.08),transparent 70%),#0f0f11}
+[data-theme="ink"] .herocta{position:relative}
+[data-theme="ink"] .herocta::before{content:"";position:absolute;left:50%;top:40%;width:min(560px,95vw);height:260px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,46,46,.22),rgba(255,90,40,.06) 60%,transparent);filter:blur(10px);z-index:-1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1131,7 +1140,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 const CONFIG = {
   price: 199, regular: 499,
   usdRate: 0,     /* rupees per 1 US dollar for a "≈ $" price. 0 hides it. */
-  spotsTotal: 25, spotsClaimed: 5,   /* set spotsClaimed to your REAL sales count */
+  spotsTotal: 25, spotsClaimed: 3,   /* set spotsClaimed to your REAL sales count */
   offerEnds: "2026-12-13T23:59:00+05:30",
   logo: "assets/logo.svg",  /* replace with your real logo file, e.g. "assets/logo.png" */
   /* Your skill folder. Count the real files and fill these in (they show on the page). */
