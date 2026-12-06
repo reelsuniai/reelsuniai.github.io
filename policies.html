@@ -3,141 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Policies · The Reel Skill</title>
-<meta name="description" content="Terms & conditions, privacy policy, refund & cancellation, delivery policy and contact for The Reel Skill by ReelsUniversity.">
-<meta name="theme-color" content="#06103a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3b3b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23ff3b3b'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Terms, privacy, refunds, delivery and contact for The Reel Skill by ReelsUniversity.">
+<meta name="theme-color" content="#0f0f11">
+<link rel="icon" href="assets/logo.svg">
 <style>
-:root{--ink:#fff;--ink-2:#e6ecff;--ink-3:#bfcbf3;--ink-4:#93a3d8;--line:rgba(150,175,255,.2);--line-2:rgba(150,175,255,.32);--red:#ff3b3b;--surf:rgba(16,32,96,.6)}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("assets/fonts/OpenRunde-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
-  background:radial-gradient(70% 45% at 50% 0%,rgba(45,105,255,.35),transparent 72%),linear-gradient(180deg,#0b1d66 0%,#081650 40%,#050d36 100%) fixed}
-a{color:var(--red)}
-.wrap{max-width:820px;margin:0 auto;padding:28px 20px 90px}
-.back{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);text-decoration:none;font-weight:600;border:1px solid var(--line-2);border-radius:999px;padding:6px 14px}
-h1{font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:26px 0 8px}
-h1 span{color:var(--red)}
-.muted{color:var(--ink-4);font-size:14px}
-nav.toc{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:10px 0 4px;background:linear-gradient(180deg,#0b1d66 70%,transparent)}
-nav.toc a{flex:none;color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.04)}
-nav.toc a:hover{border-color:var(--red);color:#fff}
-section{background:var(--surf);border:1px solid var(--line-2);border-radius:20px;padding:26px;margin-top:18px;scroll-margin-top:70px}
-h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
-h3{font-size:16px;margin:16px 0 6px}
-p,li{color:var(--ink-3);margin-bottom:10px}
-ul{padding-left:22px}
-b{color:#fff}
-.fill{background:rgba(255,59,59,.16);border:1px dashed rgba(255,59,59,.6);color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
-.note{border-left:3px solid var(--red);background:rgba(255,59,59,.08);border-radius:10px;padding:12px 14px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.grid div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.03)}
-.grid b{display:block}
-@media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:20px}}
-footer{margin-top:34px;color:var(--ink-4);font-size:13px;text-align:center}
+body{font:15px/1.65 "Open Runde",ui-rounded,system-ui,sans-serif;color:#a1a1aa;background:#0f0f11;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(60% 320px at 50% 0,rgba(255,255,255,.06),transparent)}
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px 72px}
+.back{display:inline-block;color:#ececef;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+h1{color:#fff;font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:28px 0 6px}
+h1 span{color:#ff3b3b}
+.muted{font-size:13px;color:#878791}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 6px}
+nav a{color:#ececef;text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+section{margin-top:14px;padding:20px;border-radius:18px;background:linear-gradient(#17171b,#121215);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);scroll-margin-top:16px}
+h2{color:#fff;font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+ul{list-style:none}
+li{position:relative;padding-left:18px;margin-top:6px}
+li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#ff3b3b}
+b{color:#ececef;font-weight:600}
+.dm{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:#0f0f11;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+footer{margin-top:28px;text-align:center;font-size:12px;color:#878791}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="index.html">← Back to The Reel Skill</a>
+  <a class="back" href="./">← Back</a>
   <h1>Policies <span>&amp; contact</span></h1>
-  <p class="muted">Last updated: 19 November 2026 · Applies to purchases of The Reel Skill from ReelsUniversity.</p>
-
-  <nav class="toc" aria-label="Policy sections">
-    <a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refund &amp; cancellation</a><a href="#delivery">Delivery</a><a href="#contact">Contact &amp; grievance</a>
-  </nav>
+  <p class="muted">Updated 6 Dec 2026 · The Reel Skill by ReelsUniversity (@reelsuniai), India</p>
+  <nav><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund">Refunds</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></nav>
 
   <section id="terms">
-    <h2>Terms &amp; conditions</h2>
-    <p>These terms apply when you buy or use <b>The Reel Skill</b> ("the Skill"), a digital product sold by <b>ReelsUniversity</b>, run by <span class="fill">[Your full legal name]</span>, <span class="fill">[City, State]</span>, India ("we", "us"). By buying, you agree to them.</p>
-    <h3>What you're buying</h3>
+    <h2>Terms</h2>
     <ul>
-      <li>Downloadable skill files for Claude, plus setup guides and any bonuses described on the sales page at the time of purchase.</li>
-      <li>A personal, non-transferable, non-exclusive licence to use the Skill on your own devices.</li>
-    </ul>
-    <h3>What you can and can't do</h3>
-    <ul>
-      <li><b>You can</b> use reels you make with the Skill for personal, brand or client work, including paid work.</li>
-      <li><b>You can't</b> resell, share, upload, publish or redistribute the Skill files, in whole or in part, or pass off the Skill as your own product.</li>
-    </ul>
-    <h3>Third-party tools</h3>
-    <ul>
-      <li>The Skill needs a separate paid Claude plan from Anthropic and may use third-party services such as a voiceover provider. Their terms and charges apply and are not part of this purchase.</li>
-      <li>ReelsUniversity is an independent creator and is not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic.</li>
-    </ul>
-    <h3>Results &amp; liability</h3>
-    <ul>
-      <li>Views, followers and income depend on your content, niche and consistency. Numbers on the sales page are our own results and are not a guarantee.</li>
-      <li>To the extent allowed by law, our total liability for any claim is limited to the amount you paid for the Skill.</li>
-    </ul>
-    <h3>Pricing</h3>
-    <ul>
-      <li>Prices are in Indian Rupees (INR) and include applicable taxes. Launch prices are valid only for the stated period or number of buyers, after which the regular price applies.</li>
-      <li>These terms are governed by the laws of India. Courts at <span class="fill">[Your city]</span> have jurisdiction.</li>
+      <li>You get the skill files and guides for <b>personal use</b>. Reels you make are yours, including client work.</li>
+      <li><b>Don't resell or share</b> the files.</li>
+      <li>You need your own <b>paid Claude plan</b>. We're independent and not linked to Anthropic.</li>
+      <li>Our numbers are our own results, <b>not a guarantee</b>. Liability is limited to what you paid.</li>
+      <li>Prices are in INR. The launch price ends at the stated time. Indian law applies.</li>
     </ul>
   </section>
 
   <section id="privacy">
-    <h2>Privacy policy</h2>
-    <p>We collect only what we need to sell and deliver the Skill.</p>
+    <h2>Privacy</h2>
     <ul>
-      <li><b>What we collect:</b> your name, email and phone number, and order details, through our checkout provider (Superprofile and its payment partners). We never see or store your card, UPI or bank details.</li>
-      <li><b>Why:</b> to deliver your files, send updates about the product you bought, and give support.</li>
-      <li><b>Sharing:</b> we don't sell or rent your data. It is shared only with the services that process payment and delivery.</li>
-      <li><b>This website</b> does not use advertising cookies or trackers.</li>
-      <li><b>Your rights:</b> you can ask us to see, correct or delete your data at any time using the contact details below.</li>
+      <li>Superprofile takes your name, email and phone at checkout. We never see your card or UPI details.</li>
+      <li>We use them only to deliver and support. <b>We never sell your data.</b></li>
+      <li>No ad trackers on this site. DM us to see or delete your data.</li>
     </ul>
   </section>
 
   <section id="refund">
-    <h2>Refund &amp; cancellation policy</h2>
-    <div class="note"><b>Short version:</b> if you can't get the Skill working, tell us within 7 days. We'll help you fix it, and if it still doesn't work, you get a full refund.</div>
-    <h3>Eligibility</h3>
+    <h2>Refunds</h2>
     <ul>
-      <li>Contact us within <b>7 days</b> of purchase, with your order email and a short description of the problem.</li>
-      <li>We'll first help you set it up (most issues are fixed in one chat). If we can't get it working, we refund <b>100%</b> of what you paid.</li>
+      <li>Can't get it working? DM us <b>within 7 days</b>. We'll fix it, or refund <b>100%</b>.</li>
+      <li>No refunds for change of mind, not having a Claude plan, or shared files.</li>
+      <li>Refunds reach you in 5–7 working days.</li>
     </ul>
-    <h3>Not eligible</h3>
-    <ul>
-      <li>Requests after 7 days, or simple change of mind after downloading.</li>
-      <li>Not having, or not wanting to pay for, the required Claude plan or other third-party tools listed on the sales page.</li>
-      <li>Cases where the Skill files have been shared, resold or published.</li>
-    </ul>
-    <h3>How refunds are paid</h3>
-    <ul>
-      <li>Approved refunds go back to your original payment method within <b>5–7 working days</b> (bank timelines may vary).</li>
-      <li>One refund per customer. A refund ends your licence and you must delete the Skill files.</li>
-    </ul>
-    <h3>Cancellation</h3>
-    <p>The Skill is delivered instantly after payment, so an order can't be cancelled once it's complete. If a payment was deducted but you didn't receive your files, contact us and we'll deliver them or refund you.</p>
   </section>
 
   <section id="delivery">
-    <h2>Delivery policy</h2>
+    <h2>Delivery</h2>
     <ul>
-      <li>The Skill is a <b>digital product</b>. Nothing is shipped physically.</li>
-      <li>Your download link appears on screen right after payment and is emailed to the address you entered at checkout, usually within minutes.</li>
-      <li>Didn't get it within 1 hour? Check your spam folder, then contact us and we'll send it manually.</li>
+      <li>Digital product. Your link shows <b>instantly</b> after payment and is emailed to you.</li>
+      <li>Nothing within an hour? Check spam, then DM us.</li>
     </ul>
   </section>
 
   <section id="contact">
     <h2>Contact &amp; grievance</h2>
-    <div class="grid">
-      <div><b>Instagram (fastest)</b><a href="https://ig.me/m/reelsuniai" target="_blank" rel="noopener noreferrer">DM @reelsuniai</a></div>
-      <div><b>Email</b><span class="fill">[support email]</span></div>
-      <div><b>Grievance officer</b><span class="fill">[Your full name]</span></div>
-      <div><b>Address</b><span class="fill">[City, State, India]</span></div>
-    </div>
-    <p style="margin-top:14px">We reply within <b>24 hours</b> and resolve complaints within <b>7 working days</b>.</p>
+    <p>For support, refunds or complaints, DM us on Instagram. We reply within <b>24 hours</b>.</p>
+    <a class="dm" href="https://ig.me/m/reelsuniai" target="_blank" rel="noopener noreferrer">DM @reelsuniai</a>
   </section>
 
-  <footer>© 2026 ReelsUniversity · The Reel Skill · All rights reserved.</footer>
+  <footer>© ReelsUniversity</footer>
 </div>
 </body>
 </html>
