@@ -729,6 +729,16 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 .demo.shown .mos,.demo.shown::after{display:none}
 .demo.shown{background:#000}
 .hero .demo{margin-top:28px}
+
+/* punchier accent glow (reference-level saturation) */
+[data-theme="ink"]{--acc:#ff2e2e}
+[data-theme="ink"] .hero h1 .r{color:#ff2e2e;-webkit-text-fill-color:#ff2e2e;text-shadow:0 0 18px rgba(255,46,46,.6),0 0 48px rgba(255,46,46,.35),0 0 110px rgba(255,46,46,.18)}
+[data-theme="ink"] .hero h1 .w1{color:#fff;-webkit-text-fill-color:#fff}
+[data-theme="ink"] .spotline{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;white-space:normal}
+[data-theme="ink"] .spotline .lto{background:#ff2e2e;color:#fff;font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;box-shadow:0 0 22px rgba(255,46,46,.55),0 0 50px rgba(255,46,46,.2)}
+[data-theme="ink"] .spotline .pct{color:#ff2e2e;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ff2e2e,0 0 14px rgba(255,46,46,.3)}
+[data-theme="ink"] .spotline b{color:#ff2e2e;font-weight:700;text-shadow:0 0 14px rgba(255,46,46,.55)}
+[data-theme="ink"] .buy{box-shadow:0 0 0 7px rgba(255,255,255,.07),0 0 40px -4px rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -755,6 +765,11 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
     <div class="mos"><div class="mr" id="mos1"></div><div class="mr b" id="mos2"></div></div>
+    <div class="dtag">▶ Reel Skill · by @reelsuniai</div>
+    <h3 class="dt">Ready-to-post <span class="pillw">▸ reels</span> from one prompt.</h3>
+    <button class="dplay" id="dplay" type="button" aria-label="Play demo video"><span>▶</span></button>
+    <div class="dlab" id="dlab">Watch how it works · 30s</div>
+  </div></div>
   <div class="wrap herocta">
     <div class="rv"><a class="buy" data-buy href="#">Get the skill <span class="px"><span data-price>₹199</span><s data-reg>₹499</s></span></a></div>
     <div class="ok rv"><span>One-time payment</span><span>Instant access</span><span>Your first reel tonight</span></div>
@@ -764,11 +779,6 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
       <div><b data-k="topReel">150K</b><span>views on one reel</span></div>
     </div>
   </div>
-    <div class="dtag">▶ Reel Skill · by @reelsuniai</div>
-    <h3 class="dt">Ready-to-post <span class="pillw">▸ reels</span> from one prompt.</h3>
-    <button class="dplay" id="dplay" type="button" aria-label="Play demo video"><span>▶</span></button>
-    <div class="dlab" id="dlab">Watch how it works · 30s</div>
-  </div></div>
   <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
   <div class="wrap">
 
@@ -1307,7 +1317,7 @@ document.querySelectorAll("[data-regp]").forEach(e => { e.textContent = inr(CONF
 document.querySelectorAll("a.buy[data-buy]").forEach(a => {
   if (a.closest("#sticky") || a.closest(".pricecard") || a.closest(".price-main")) return;
   const el = document.createElement("div"); el.className = "spotwrap"; el.setAttribute("data-spotsbox", "");
-  el.innerHTML = `<span class="spotline"><span class="dot"></span>Limited-time offer · ends in <b class="mini-t" data-mtimer>…</b></span>`;
+  el.innerHTML = `<span class="spotline"><span class="lto">Limited-time offer</span><span class="pct">-${Math.round(100-CONFIG.price/CONFIG.regular*100)}%</span><span>ends in <b class="mini-t" data-mtimer>…</b></span></span>`;
   a.insertAdjacentElement("afterend", el);
 });
 if (!live) document.querySelectorAll(".spotwrap").forEach(e => e.remove());
