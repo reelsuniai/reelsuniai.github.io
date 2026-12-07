@@ -186,6 +186,13 @@ const CONFIG = {
       owner: "ersinkoc",
       stars: "8.6k",
       url:   "https://github.com/ersinkoc/phonebox"
+    },
+    {
+      label: "Experiential",
+      desc:  "Unlimited AI for your product's support agent at a flat price. Free plan, Y Combinator backed",
+      owner: "experientiallabs.ai",
+      icon:  "link",
+      url:   "https://www.experientiallabs.ai/"
     }
   ]
 };
@@ -907,7 +914,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
         a.href = href(link.url);
       }
       a.setAttribute("aria-label", link.label + (link.desc ? ". " + link.desc : "") +
-        (link.download ? " (downloads a ZIP file)" : " (opens GitHub)"));
+        (link.download ? " (downloads a ZIP file)" : /github\.com/.test(link.url) ? " (opens GitHub)" : " (opens website)"));
       a.innerHTML =
         (link.badge ? '<span class="tile__badge" aria-hidden="true">' + esc(link.badge) + '</span>' : '') +
         '<span class="tile__icon" aria-hidden="true">' + (ICONS[link.icon] || ICONS.github) + '</span>' +
