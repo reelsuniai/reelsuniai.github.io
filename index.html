@@ -766,6 +766,10 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 .pcard .buy{display:flex;justify-content:space-between;width:100%;padding:10px 10px 10px 18px;font-size:15px}
 @media(max-width:760px){.pgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}
   .pgrid::-webkit-scrollbar{display:none}.pcard{scroll-snap-align:center}}
+
+.pcard .bv{display:block;text-align:center;font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#ff2e2e;margin:6px 0 6px;text-shadow:0 0 12px rgba(255,46,46,.45)}
+.pcard .buy{padding:14px 12px 14px 20px;font-size:16px;box-shadow:0 0 0 5px rgba(255,255,255,.08),0 0 34px -6px rgba(255,255,255,.45)}
+.pcard .one{padding:10px 16px;font-size:13px;color:#a1a1aa}
 </style>
 </head>
 <body>
@@ -1136,7 +1140,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 
 <div class="sticky" id="sticky">
   <div class="p"><b data-price>₹499</b><s data-reg>₹999</s><small id="stickyMsg">Early-bird price · ends soon</small></div>
-  <a class="buy" data-buy href="#">Get the skill</a>
+  <a class="buy" data-buy href="#">Get all 3 styles</a>
 </div>
 
 <script>
@@ -1390,11 +1394,13 @@ miniTick(); setInterval(miniTick, 1000);
 
 /* styles: pick one or all three */
 { const g = $("#styles"); if (g){
+  const save = (CONFIG.styles || []).length * CONFIG.stylePrice - CONFIG.price;
   g.innerHTML = (CONFIG.styles || []).map(x => {
     const one = safeUrl((CONFIG.styleCheckout || {})[x.n]) || safeUrl(CONFIG.instagramDM) || "https://instagram.com/reelsuniai";
     return `<div class="pcard rv"><div class="svid"><video data-src="${esc(safePath(x.video))}" poster="${esc(safePath(x.cover))}" muted loop playsinline preload="none"></video></div>
     <div class="pb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
     <a class="one" href="${esc(one)}" target="_blank" rel="noopener noreferrer">Only this style <b>${inr(CONFIG.stylePrice)}</b></a>
+    ${save > 0 ? `<span class="bv">Best value · save ${inr(save)}</span>` : ""}
     <a class="buy" data-buy href="${esc(safeUrl(CONFIG.checkout) || safeUrl(CONFIG.instagramDM))}" target="_blank" rel="noopener noreferrer">All 3 styles <span class="px"><span data-price>${inr(CONFIG.price)}</span></span></a></div></div>`; }).join("");
   g.querySelectorAll(".rv").forEach(el => (typeof io !== "undefined" && io.observe) ? io.observe(el) : el.classList.add("in")); } }
 
