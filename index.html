@@ -752,6 +752,20 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 .rcards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rcard,.stats div,.igs>div{min-width:0}
 .stats b,.igdash .num,.rcard .vw b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* pick a style */
+.pick{margin-top:56px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;text-align:left}
+.pcard{border-radius:22px;padding:10px;background:linear-gradient(#17171b,#121215);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pcard .svid{height:auto;width:100%;aspect-ratio:9/16;border-radius:16px}
+.pcard .pb{padding:14px 6px 6px}
+.pcard h3{font:700 22px var(--font);letter-spacing:-.02em;color:#fff}
+.pcard p{font-size:14px;color:#a1a1aa;margin:4px 0 14px;min-height:42px}
+.pcard .one{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:999px;color:#ececef;text-decoration:none;font:600 14px var(--font);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);margin-bottom:8px}
+.pcard .one b{color:#fff}
+.pcard .buy{display:flex;justify-content:space-between;width:100%;padding:10px 10px 10px 18px;font-size:15px}
+@media(max-width:760px){.pgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}
+  .pgrid::-webkit-scrollbar{display:none}.pcard{scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -793,6 +807,11 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
     </div>
   </div>
   <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
+  <div class="wrap c pick" id="pick">
+    <span class="eye rv">Pick a style</span>
+    <h2 class="rv">One style, or <span class="r">all three.</span></h2>
+    <div class="pgrid" id="styles"></div>
+  </div>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -979,16 +998,6 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
   </div>
 </section>
 
-<!-- STYLES -->
-<section style="padding-top:12px">
-  <div class="wrap c">
-    <span class="eye rv">Included</span>
-    <h2 class="rv">3 styles. <span class="r">One price.</span></h2>
-    <p class="sub rv">Pick the look per reel. All three come in the same folder. Scroll to see each one.</p>
-  </div>
-  <div class="sty" id="styles"></div>
-</section>
-
 <!-- PRICING -->
 <section id="pricing">
   <div class="wrap c">
@@ -1151,9 +1160,11 @@ const CONFIG = {
   skillFolder: { name:"reelsuniai-skill", files:"264", size:"4.4 MB",
     folders:[ {n:"library", c:"105"}, {n:"guides", c:"60"}, {n:"engines", c:"50"}, {n:"fonts", c:"22"}, {n:"tools", c:"14"}, {n:"core files", c:"13"} ] },
   /* The 3 styles in the skill (name + one line). */
+  stylePrice: 299,   /* price for ONE style */
+  styleCheckout: { Classic: "", "3D": "", Illustrated: "" },   /* Superprofile link for each single style (empty = opens Instagram DM) */
   styles: [
     { n:"Classic", d:"Paper-cutout explainer with stamps, price tags and a cartoon presenter", video:"assets/reels/style-classic3.mp4", cover:"assets/reels/style-classic3.jpg" },
-    { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d.mp4", cover:"assets/reels/style-3d.jpg" },
+    { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d2.mp4", cover:"assets/reels/style-3d2.jpg" },
     { n:"Illustrated", d:"Hand-drawn scenes with a cartoon presenter that reacts to every line", video:"assets/reels/style-illustrated.mp4", cover:"assets/reels/style-illustrated.jpg" },
   ],
   theme: "ink",       /* "ink" (default) | "navy" | "teal" | "indigo"  — preview any: add ?themes to the URL */
@@ -1377,11 +1388,15 @@ miniTick(); setInterval(miniTick, 1000);
   const d = $("#dirs2"); if (d) d.innerHTML = (f.folders || []).map(x => `<div><svg class="fi" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 6a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#3a8bff"/><path d="M3 13h42v21a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#5aa2ff"/></svg><span><b>${esc(x.n)}</b><small>${x.c ? esc(x.c) + " files" : "folder"}</small></span></div>`).join("");
 })();
 
-/* styles */
-{ const g = $("#styles"); const L = (CONFIG.styles || []).length; if (g) g.innerHTML = (CONFIG.styles || []).map((x, i) => `<div class="sp" style="--i:${i}"><div class="spin rv">
-    <div class="svid"><video data-src="${esc(safePath(x.video))}" poster="${esc(safePath(x.cover))}" muted loop playsinline preload="none"></video><b class="nm">${esc(x.n)} style</b></div>
-    <div class="stx"><span class="eye">${String(i + 1).padStart(2, "0")} / ${String(L).padStart(2, "0")}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${i < L - 1 ? '<span class="nx">Scroll for the next style ↓</span>' : '<a class="nx go" href="#pricing">All 3 for one price ↓</a>'}</div>
-  </div></div>`).join(""); g && g.querySelectorAll(".rv").forEach(el => (typeof io !== "undefined" && io.observe) ? io.observe(el) : el.classList.add("in")); }
+/* styles: pick one or all three */
+{ const g = $("#styles"); if (g){
+  g.innerHTML = (CONFIG.styles || []).map(x => {
+    const one = safeUrl((CONFIG.styleCheckout || {})[x.n]) || safeUrl(CONFIG.instagramDM) || "https://instagram.com/reelsuniai";
+    return `<div class="pcard rv"><div class="svid"><video data-src="${esc(safePath(x.video))}" poster="${esc(safePath(x.cover))}" muted loop playsinline preload="none"></video></div>
+    <div class="pb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+    <a class="one" href="${esc(one)}" target="_blank" rel="noopener noreferrer">Only this style <b>${inr(CONFIG.stylePrice)}</b></a>
+    <a class="buy" data-buy href="${esc(safeUrl(CONFIG.checkout) || safeUrl(CONFIG.instagramDM))}" target="_blank" rel="noopener noreferrer">All 3 styles <span class="px"><span data-price>${inr(CONFIG.price)}</span></span></a></div></div>`; }).join("");
+  g.querySelectorAll(".rv").forEach(el => (typeof io !== "undefined" && io.observe) ? io.observe(el) : el.classList.add("in")); } }
 
 /* logo */
 { const l = $("#logoImg"), lp = safePath(CONFIG.logo); if (l && lp) l.src = lp; }
