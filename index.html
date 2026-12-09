@@ -1173,7 +1173,7 @@ const CONFIG = {
   stylePrice: 199,   /* price for ONE style */
   styleCheckout: { "In This Town": "", Classic: "https://superprofile.bio/vp/reel-skill-%C2%B7-classic-ui--ready-to-post-reels-in-1-prompt", "3D": "https://superprofile.bio/vp/reel-skill-%C2%B7-3d-explainer---how-does-it-actually-work---reels", Illustrated: "https://superprofile.bio/vp/reel-skill-%C2%B7-illustrated--real-places-and-products--drawn-and-animated" },   /* Superprofile link for each single style (empty = opens Instagram DM) */
   styles: [
-    { n:"In This Town", d:"Blocky 3D characters in a tiny town acting out your story", video:"assets/reels/style-town.mp4", cover:"assets/reels/style-town.jpg", main:true },
+    { n:"In This Town", d:"Blocky 3D characters in a tiny town acting out your story", video:"assets/reels/style-town2.mp4", cover:"assets/reels/style-town2.jpg", main:true },
     { n:"Classic", d:"Paper-cutout explainer with stamps, price tags and a cartoon presenter", video:"assets/reels/style-classic3.mp4", cover:"assets/reels/style-classic3.jpg" },
     { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d2.mp4", cover:"assets/reels/style-3d2.jpg" },
     { n:"Illustrated", d:"Hand-drawn scenes with a cartoon presenter that reacts to every line", video:"assets/reels/style-illustrated.mp4", cover:"assets/reels/style-illustrated.jpg" },
@@ -1472,7 +1472,6 @@ miniTick(); setInterval(miniTick, 1000);
     if (e.isIntersecting) e.target.querySelectorAll("video").forEach(v => { if (!v.src){ v.preload = "auto"; v.src = v.dataset.src; } });
   }), {rootMargin:"600px 0px"});
   const run = new IntersectionObserver(es => es.forEach(e => {
-    e.target.querySelectorAll("video").forEach(v => { if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); });
     if (e.isIntersecting && !imgMode && !e.target.dataset.wd){        // watchdog: loaded but never plays -> blocked -> images
       e.target.dataset.wd = 1; let strikes = 0, tries = 0;
       const check = () => {
@@ -1489,7 +1488,12 @@ miniTick(); setInterval(miniTick, 1000);
     }
   }), {rootMargin:"0px 0px", threshold:0});
   groups.forEach(g => { load.observe(g); run.observe(g); });
-  const kick = () => groups.forEach(g => { const r = g.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) g.querySelectorAll("video").forEach(v => { if (v.src && v.paused) play(v); }); });
+  /* play ONLY the clips actually on screen (a sliding row has ~26 clips; phones choke if all decode at once) */
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return;
+    if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); }), {rootMargin:"0px 40px", threshold:0});
+  groups.forEach(g => g.querySelectorAll("video").forEach(v => vio.observe(v.parentElement)));
+  const vis = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  const kick = () => groups.forEach(g => g.querySelectorAll("video").forEach(v => { if (v.src && v.paused && vis(v.parentElement)) play(v); }));
   ["touchend", "click"].forEach(ev => addEventListener(ev, kick, {passive:true}));
 })();
 
