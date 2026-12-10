@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The Reel Skill · ReelsUniversity</title>
-<meta name="description" content="2M views in 30 days with reels made from one prompt. The Claude skill behind @reelsuniai. Launch price ₹299 for the first 50 buyers.">
+<meta name="description" content="How I got 10K followers in 3 weeks with reels made from one prompt. The Claude skill behind @reelsuniai. New Year sale ₹299.">
 <meta property="og:title" content="The Reel Skill by ReelsUniversity">
 <meta property="og:description" content="Type one line. Claude makes the whole animated reel. Launch price ₹299 for the first 50 buyers.">
 <meta property="og:type" content="website">
@@ -787,7 +787,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <div class="strip" id="strip">
   <div class="in">
     <span class="tag" id="stripTag">LAUNCH OFFER</span>
-    <span id="stripMsg">🇮🇳 Early-bird <b data-price>₹299</b> <s class="hs" data-reg>₹999</s> · price goes up in</span>
+    <span id="stripMsg">🎉 New Year sale <b data-price>₹299</b> · goes to <b data-reg2>₹999</b> in</span>
     <span class="timer" data-timer></span>
   </div>
 </div>
@@ -797,7 +797,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <header class="hero">
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
-    <h1 class="rv" style="--d:.05s"><span class="w1"><span data-k="viewsShort">2M views</span> in <span data-k="period">30 days</span></span> <span class="dim">with reels from</span> <span class="r">one prompt</span></h1>
+    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">10K followers</span></span> <span class="r">in just 3 weeks</span> <span class="dim">with reels made from</span> <span class="r">one prompt</span></h1>
     <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span style="color:#878791">No editing or animation skills required.</span></p>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
@@ -1146,7 +1146,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><b data-price>₹299</b><s data-reg>₹999</s><small id="stickyMsg">Early-bird price · ends soon</small></div>
+  <div class="p"><b data-price>₹299</b><s data-reg>₹999</s><small id="stickyMsg">New Year sale · ends soon</small></div>
   <a class="buy" data-buy href="#">Get all 3 styles</a>
 </div>
 
@@ -1165,7 +1165,7 @@ const CONFIG = {
   price: 299, regular: 999,
   usdRate: 0,     /* rupees per 1 US dollar for a "≈ $" price. 0 hides it. */
   spotsTotal: 25, spotsClaimed: 7,   /* set spotsClaimed to your REAL sales count */
-  offerEnds: "2026-12-10T23:59:00+05:30",
+  offerEnds: "2027-01-01T23:59:00+05:30",
   logo: "assets/logo.svg",  /* replace with your real logo file, e.g. "assets/logo.png" */
   /* Your skill folder. Count the real files and fill these in (they show on the page). */
   skillFolder: { name:"reelsuniai-skill", files:"264", size:"4.4 MB",
@@ -1353,7 +1353,7 @@ document.querySelectorAll("[data-regp]").forEach(e => { e.textContent = inr(CONF
 document.querySelectorAll("a.buy[data-buy]").forEach(a => {
   if (a.closest("#sticky") || a.closest(".pricecard") || a.closest(".price-main")) return;
   const el = document.createElement("div"); el.className = "spotwrap"; el.setAttribute("data-spotsbox", "");
-  el.innerHTML = `<span class="spotline"><span class="lto">Limited-time offer</span><span class="pct">-${Math.round(100-CONFIG.price/CONFIG.regular*100)}%</span><span>ends in <b class="mini-t" data-mtimer>…</b></span></span>`;
+  el.innerHTML = `<span class="spotline"><span class="lto">New Year sale</span><span class="pct">-${Math.round(100-CONFIG.price/CONFIG.regular*100)}%</span><span>ends in <b class="mini-t" data-mtimer>…</b></span></span>`;
   a.insertAdjacentElement("afterend", el);
 });
 if (!live) document.querySelectorAll(".spotwrap").forEach(e => e.remove());
