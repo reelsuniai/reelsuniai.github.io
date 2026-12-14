@@ -92,7 +92,7 @@ section{padding:64px 0}
 /* launch strip */
 .strip{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bar);border-bottom:1px solid var(--line-2);transition:transform .45s var(--ease),opacity .45s}
 .strip.hide{transform:translateY(-110%);opacity:0}
-body{padding-top:34px}
+body{padding-top:0}
 .strip .in{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap;padding:6px 12px;font:600 12px var(--font);white-space:nowrap}
 .strip .tag{background:var(--red);color:#fff;font:800 9.5px var(--font);letter-spacing:.1em;padding:3px 8px;border-radius:999px}
 .strip .timer{font-size:11px}.strip .timer .u{padding:1px 5px;min-width:26px}
@@ -784,7 +784,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <div class="toast" id="toast" role="status" aria-live="polite"><i>🛒</i><div><b id="toastT"></b><span id="toastS"></span></div></div>
 
 <!-- LAUNCH STRIP -->
-<div class="strip" id="strip">
+<div class="strip" id="strip" hidden style="display:none">
   <div class="in">
     <span class="tag" id="stripTag">CHRISTMAS OFFER</span>
     <span id="stripMsg">🎄 Christmas sale <b data-price>₹499</b> · goes to <b data-reg2>₹999</b> in</span>
