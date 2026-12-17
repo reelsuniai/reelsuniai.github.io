@@ -1174,9 +1174,9 @@ const CONFIG = {
   stylePrice: 199,   /* price for ONE style */
   styleCheckout: { Classic: "https://superprofile.bio/vp/reel-skill-%C2%B7-classic-ui--ready-to-post-reels-in-1-prompt", "3D": "https://superprofile.bio/vp/reel-skill-%C2%B7-3d-explainer---how-does-it-actually-work---reels", Illustrated: "https://superprofile.bio/vp/reel-skill-%C2%B7-illustrated--real-places-and-products--drawn-and-animated" },   /* Superprofile link for each single style (empty = opens Instagram DM) */
   styles: [
-    { n:"Classic", d:"Paper-cutout explainer with stamps, price tags and a cartoon presenter", video:"assets/reels/style-classic3.mp4", cover:"assets/reels/style-classic3.jpg" },
-    { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d3.mp4", cover:"assets/reels/style-3d3.jpg" },
-    { n:"Illustrated", d:"Hand-drawn scenes with a cartoon presenter that reacts to every line", video:"assets/reels/style-illustrated.mp4", cover:"assets/reels/style-illustrated.jpg" },
+    { n:"Classic", d:"Paper-cutout explainer with stamps, price tags and a cartoon presenter", video:"assets/reels/style-classic4.mp4", cover:"assets/reels/style-classic3.jpg" },
+    { n:"3D", d:"Depth, light and camera moves for big product and tech reveals", video:"assets/reels/style-3d4.mp4", cover:"assets/reels/style-3d3.jpg" },
+    { n:"Illustrated", d:"Hand-drawn scenes with a cartoon presenter that reacts to every line", video:"assets/reels/style-illustrated4.mp4", cover:"assets/reels/style-illustrated.jpg" },
   ],
   theme: "ink",       /* "ink" (default) | "navy" | "teal" | "indigo"  — preview any: add ?themes to the URL */
   checkout: "https://superprofile.bio/vp/make-viral-explainer-reels-with-claude",
@@ -1463,7 +1463,7 @@ miniTick(); setInterval(miniTick, 1000);
   if (window.LOWDATA) return;
   const play = v => { if (imgMode) return; if (!v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; } v.muted = true; const p = v.play(); if (p) p.catch(err => { if (err && err.name === "NotAllowedError") useImages(); else if (err && err.name === "AbortError") v.addEventListener("canplay", () => { if (v.paused) play(v); }, {once:true}); }); };
   const load = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) e.target.querySelectorAll("video").forEach(v => { if (!v.src){ v.preload = "auto"; v.src = v.dataset.src; } });
+    if (e.isIntersecting) e.target.querySelectorAll("video").forEach(v => { if (v.closest("#styles")) return; if (!v.src){ v.preload = "auto"; v.src = v.dataset.src; } });
   }), {rootMargin:"600px 0px"});
   const run = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !imgMode && !e.target.dataset.wd){        // watchdog: loaded but never plays -> blocked -> images
@@ -1484,7 +1484,11 @@ miniTick(); setInterval(miniTick, 1000);
   groups.forEach(g => { load.observe(g); run.observe(g); });
   /* play ONLY the clips actually on screen (a sliding row has ~26 clips; phones choke if all decode at once) */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return;
-    if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); }), {rootMargin:"0px 40px", threshold:0});
+    if (v.closest("#styles")){            // style cards: preload a neighbour, but PLAY only the card that is mostly in view
+      if (e.isIntersecting && !v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; }
+      if (e.isIntersecting && e.intersectionRatio >= .6){ if (v.paused) play(v); } else if (!v.paused) v.pause();
+      return; }
+    if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); }), {rootMargin:"0px 40px", threshold:[0, .6]});
   groups.forEach(g => g.querySelectorAll("video").forEach(v => vio.observe(v.parentElement)));
   const vis = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
   const kick = () => groups.forEach(g => g.querySelectorAll("video").forEach(v => { if (v.src && v.paused && vis(v.parentElement)) play(v); }));
