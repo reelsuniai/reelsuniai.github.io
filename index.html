@@ -813,7 +813,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
     <div class="stats rv">
       <div><b data-k="viewsK">4M</b><span data-k="periodLabel">views in 30 days</span></div>
       <div><b data-k="followersK">20K+</b><span>followers</span></div>
-      <div><b data-k="topReel">150K</b><span>views on one reel</span></div>
+      <div><b data-k="topReel">1.7M</b><span>views on one reel</span></div>
     </div>
   </div>
   <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
@@ -875,7 +875,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
       </div>
       <div class="igs">
         <div><span class="lab">Followers</span><b class="num" id="dFollowers">20,000+</b><em class="chg" id="dFollowersChg"></em></div>
-        <div id="dNetBox"><span class="lab" id="dNetLab">Top reel</span><b class="num r" id="dNet">150K</b><em class="sub2" id="dNetSub">views on one reel</em></div>
+        <div id="dNetBox"><span class="lab" id="dNetLab">Top reel</span><b class="num r" id="dNet">1.7M</b><em class="sub2" id="dNetSub">views on one reel</em></div>
       </div>
     </div>
     <div class="rcards" id="rcards"></div>
@@ -915,7 +915,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
       </div>
       <h2>hey, it's <a href="https://instagram.com/reelsuniai" target="_blank" rel="noopener noreferrer">@reelsuniai</a></h2>
       <p>I run ReelsUniversity, a small page about Claude and AI tools. I didn't want to spend my evenings in a video editor, so I built a Claude skill: I type one line about a topic, and it writes, voices and animates the whole reel.</p>
-      <p>My Opus Clip reel got <b data-k="topReel">150K</b> views. In the last <span data-k="period">30 days</span> my reels crossed <b data-k="viewsShort">4M views</b>, and the page passed <b data-k="followersK">20K+</b> followers. I still haven't edited a single frame.</p>
+      <p>My top reel got <b data-k="topReel">1.7M</b> views. In the last <span data-k="period">30 days</span> my reels crossed <b data-k="viewsShort">4M views</b>, and the page passed <b data-k="followersK">20K+</b> followers. I still haven't edited a single frame.</p>
       <p>I'm not a big creator or a video pro. That's the point: <b>if it works for a small page like mine, it can work for yours.</b></p>
     </div>
   </div>
@@ -1193,7 +1193,7 @@ const CONFIG = {
   stats: {                                       // must match your real Instagram dashboard
     viewsShort: "4M views", viewsK: "4M", viewsFull: "4,000,000+", period: "30 days",
     periodLabel: "views in 30 days", periodLabelCap: "Views · last 30 days",
-    followers: "20K", followersFull: "20,000+", followersK: "20K+", topReel: "150K",
+    followers: "20K", followersFull: "20,000+", followersK: "20K+", topReel: "1.7M",
   },
   /* Your reels for the slider. id = the part after /reel/ in the link.
      Covers live in assets/reels/<id>.jpg (or set cover:"...").
@@ -1201,6 +1201,8 @@ const CONFIG = {
   reels: [
     { id:"DgReJ9VywLT", title:"Stop paying for Higgsfield", views:"140K", saves:"", comments:"", follows:"" },
     /* video/cover live in assets/reels/<id>.mp4 / .jpg. Fill saves, comments, follows from each reel's Insights. */
+    { id:"", k:"top1", video:"assets/reels/top1.mp4", cover:"assets/reels/top1.jpg", title:"Top reel", views:"1.7M", saves:"", comments:"", follows:"" },
+    { id:"", k:"top2", video:"assets/reels/top2.mp4", cover:"assets/reels/top2.jpg", title:"Reel", views:"72.4K", saves:"", comments:"", follows:"" },
     { id:"Dfpe1dpSizS", title:"Free Opus Clip alternative", views:"150K",  saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/nomad.mp4", cover:"assets/reels/nomad.jpg", title:"3D explainer", views:"", saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/howto.mp4", cover:"assets/reels/howto.jpg", title:"How AI reels work", views:"", saves:"", comments:"", follows:"" },
@@ -1306,7 +1308,7 @@ const phone = (r, badge) => `<a class="phone" style="--poster:url('${esc(csrc(r)
 (function(){
   const g = $("#rcards"); if (!g) return;
   const line = (v, l) => v ? `<div><b>${esc(v)}</b>${l}</div>` : "";
-  g.innerHTML = ["Dfpe1dpSizS", "DfdySUsxaFu", "DgReJ9VywLT"].map(id => CONFIG.reels.find(r => r.id === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
+  g.innerHTML = ["top1", "top2", "DgReJ9VywLT"].map(id => CONFIG.reels.find(r => r.id === id || r.k === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
     <div class="vw"><b>${esc(r.views || "–")}</b><span>views</span></div>
     ${(r.saves || r.comments || r.follows) ? `<div class="st">${line(r.saves, "saves")}${line(r.comments, "comments")}${line(r.follows, "follows")}</div>` : ""}</div>`).join("");
 })();
