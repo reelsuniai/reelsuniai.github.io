@@ -713,8 +713,8 @@ button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: p
 .tile__go--chev svg { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .promptwrap.is-open .tile__go--chev svg { transform: rotate(180deg); }
 .promptwrap.is-open .tile { transform: rotate(0deg); }
-.slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-.slides img{flex:0 0 85%;max-width:420px;height:auto;scroll-snap-align:center;border-radius:10px;display:block}
+.slides{display:flex;gap:10px;width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.slides img{flex:0 0 100%;width:100%;min-width:0;max-width:100%;height:auto;aspect-ratio:864/1080;object-fit:contain;scroll-snap-align:center;border-radius:10px;display:block}
 .promptpanel {
   margin: 10px 4px 0;
   padding: 14px;
