@@ -96,6 +96,16 @@ const CONFIG = {
   links: [
     {
       featured: true,
+      badge: "Free guide",
+      label: "Let Claude Call You (Free Guide)",
+      desc:  "Connect Claude Code to Bland so Claude phones your mobile. Tap to swipe through the guide",
+      owner: "6 pages · reelsuniai",
+      icon:  "spark",
+      slides: ["p-1.jpg","p-2.jpg","p-3.jpg","p-4.jpg","p-5.jpg","p-6.jpg"].map(f => "guides/claude-phone-call/" + f),
+      pdf:   "guides/claude-phone-call/Claude_Phone_Call_Guide.pdf"
+    },
+    {
+      featured: true,
       label: "Wan 2.2",
       desc:  "Open-source AI video model from Alibaba: text-to-video and image-to-video, free to run locally",
       owner: "Wan-Video",
@@ -703,6 +713,8 @@ button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: p
 .tile__go--chev svg { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .promptwrap.is-open .tile__go--chev svg { transform: rotate(180deg); }
 .promptwrap.is-open .tile { transform: rotate(0deg); }
+.slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.slides img{flex:0 0 85%;max-width:420px;height:auto;scroll-snap-align:center;border-radius:10px;display:block}
 .promptpanel {
   margin: 10px 4px 0;
   padding: 14px;
@@ -942,6 +954,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
     const host = document.getElementById("links");
     links.forEach(function (link, i) {
       const li = delay(el("li"), 640 + i * 90);
+      if (link.slides) { li.appendChild(promptCard(link, i)); host.appendChild(li); return; }
       if (link.prompt) { li.appendChild(promptCard(link, i)); host.appendChild(li); return; }
       const a = el("a", "tile" + (link.featured ? " tile--featured" : ""));
       if (link.download) {
@@ -989,10 +1002,17 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
       '<span class="tile__go tile__go--chev" aria-hidden="true">' + ICONS.chevdown + '</span>';
     const panel = el("div", "promptpanel");
     panel.id = pid; panel.hidden = true;
+    if (link.slides) {
+      panel.innerHTML = '<div class="slides" tabindex="0" aria-label="Guide pages, swipe sideways">' +
+        link.slides.map(function (src, n) { return '<img src="' + esc(src) + '" alt="Guide page ' + (n + 1) + '" loading="lazy" width="864" height="1080">'; }).join("") +
+        '</div><p class="promptpanel__hint">Swipe sideways to see all ' + link.slides.length + ' pages →' +
+        (link.pdf ? ' · <a href="' + esc(link.pdf) + '" download>Download PDF</a>' : '') + '</p>';
+    } else {
     panel.innerHTML = '<pre class="promptpanel__text" tabindex="0"></pre>' +
       '<button type="button" class="promptpanel__copy">Copy prompt</button>' +
       '<p class="promptpanel__hint">Paste it into Claude (Claude Code or the desktop app works best).</p>';
-    const pre = panel.querySelector("pre"); pre.textContent = link.prompt;
+    }
+    const pre = panel.querySelector("pre"); if (pre) pre.textContent = link.prompt;
     btn.addEventListener("click", function () {
       const open = panel.hidden;
       panel.hidden = !open;
@@ -1001,7 +1021,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
       if (open && typeof window.__ping === "function") window.__ping("click: " + link.label);
     });
     const copy = panel.querySelector(".promptpanel__copy");
-    copy.addEventListener("click", function () {
+    if (copy) copy.addEventListener("click", function () {
       const done = () => { copy.textContent = "Copied ✓"; setTimeout(() => { copy.textContent = "Copy prompt"; }, 2200); };
       const fallback = () => {
         const r = document.createRange(); r.selectNodeContents(pre);
