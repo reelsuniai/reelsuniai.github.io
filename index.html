@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8302a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23e8302a'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== THEMES — pick one in CONFIG.theme ("navy" | "teal" | "indigo"). Red #ff3b3b is the accent in all three. =====
    navy   = split-complementary to red (hue ~225): calm, trustworthy, red CTAs pop
@@ -597,8 +597,8 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 .buy{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#ff7a68 0%,var(--red) 45%,#d81f24 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 6px 0 #8e1015,0 10px 18px -4px rgba(0,0,0,.45),0 18px 44px -10px rgba(255,59,59,.75)}
 .buy::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));z-index:-1;pointer-events:none}
-.buy::after{content:"";position:absolute;top:-30%;bottom:-30%;width:38%;left:-60%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:glare 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes glare{0%,55%{left:-60%}100%{left:140%}}
+.buy::after{content:"";position:absolute;top:-30%;bottom:-30%;width:38%;left:0;transform:translate3d(-160%,0,0) skewX(-22deg);will-change:transform;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:glare 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes glare{0%,55%{transform:translate3d(-160%,0,0) skewX(-22deg)}100%{transform:translate3d(370%,0,0) skewX(-22deg)}}
 .buy:hover{transform:translateY(-3px) scale(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 8px 0 #8e1015,0 14px 22px -4px rgba(0,0,0,.45),0 24px 56px -10px rgba(255,59,59,.9)}
 .buy:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #8e1015,0 8px 18px -8px rgba(255,59,59,.7)}
 @media (prefers-reduced-motion:reduce){.buy::after{animation:none;display:none}}
@@ -667,7 +667,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
   repeating-conic-gradient(from 0deg at 50% -8%,rgba(255,255,255,.045) 0deg .9deg,transparent .9deg 7.5deg),#0f0f11;
   -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 70% at 50% 0%,#000 30%,transparent 75%)}
 /* headings: white first line, muted grey second part, soft glow */
-[data-theme="ink"] h1,[data-theme="ink"] h2{text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,255,255,.08))}
+[data-theme="ink"] h1,[data-theme="ink"] h2{text-shadow:none}
 [data-theme="ink"] h2 .r{-webkit-text-fill-color:#8a8a93;color:#8a8a93;text-shadow:none}
 [data-theme="ink"] h1 .r{text-shadow:0 0 24px rgba(255,59,59,.45)}
 /* eyebrows become dot pills */
@@ -1421,7 +1421,7 @@ miniTick(); setInterval(miniTick, 1000);
 /* styles: 3 styles, one price */
 { const g = $("#styles"); if (g){
   g.innerHTML = (CONFIG.styles || []).map(x => {
-    return `<div class="pcard rv${x.main ? " main" : ""}"><div class="svid">${x.main ? '<b class="nm">Featured</b>' : ""}<video data-src="${esc(safePath(x.video))}" poster="${esc(safePath(x.cover))}" muted loop playsinline preload="none"></video></div>
+    return `<div class="pcard rv${x.main ? " main" : ""}"><div class="svid" style="background-image:url('${esc(safePath(x.cover))}')">${x.main ? '<b class="nm">Featured</b>' : ""}<video data-src="${esc(safePath(x.video))}" poster="${esc(safePath(x.cover))}" muted loop playsinline preload="none"></video></div>
     <div class="pb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
 </div></div>`; }).join("");
   g.querySelectorAll(".rv").forEach(el => (typeof io !== "undefined" && io.observe) ? io.observe(el) : el.classList.add("in")); } }
@@ -1481,7 +1481,7 @@ miniTick(); setInterval(miniTick, 1000);
   if (window.LOWDATA) return;
   const play = v => { if (imgMode) return; if (!v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; } v.muted = true; const p = v.play(); if (p) p.catch(err => { if (err && err.name === "NotAllowedError") useImages(); else if (err && err.name === "AbortError") v.addEventListener("canplay", () => { if (v.paused) play(v); }, {once:true}); }); };
   const load = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) e.target.querySelectorAll("video").forEach(v => { if (v.closest("#styles")) return; if (!v.src){ v.preload = "auto"; v.src = v.dataset.src; } });
+    /* fetching handled per-clip by vio when on screen */
   }), {rootMargin:"600px 0px"});
   const run = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !imgMode && !e.target.dataset.wd){        // watchdog: loaded but never plays -> blocked -> images
