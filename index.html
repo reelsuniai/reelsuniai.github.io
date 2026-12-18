@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8302a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23e8302a'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== THEMES — pick one in CONFIG.theme ("navy" | "teal" | "indigo"). Red #ff3b3b is the accent in all three. =====
    navy   = split-complementary to red (hue ~225): calm, trustworthy, red CTAs pop
@@ -776,6 +776,22 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 
 .pcard.main{box-shadow:inset 0 0 0 1.5px rgba(255,46,46,.7),0 0 40px -10px rgba(255,46,46,.45)}
 .pcard .nm{z-index:2}
+
+/* figma-style selected word */
+h1 .sel,h2 .sel{position:relative;display:inline-block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.01em;line-height:1;padding:.02em .14em .06em .08em;margin:0 .04em;
+  -webkit-text-fill-color:#fff;color:#fff;text-shadow:none;background:rgba(30,136,255,.16);box-shadow:inset 0 0 0 2px #1e88ff;vertical-align:baseline}
+h1 .sel::before,h1 .sel::after,h2 .sel::before,h2 .sel::after{content:"";position:absolute;width:9px;height:9px;background:#fff;border:2px solid #1e88ff;box-sizing:border-box}
+h1 .sel::before,h2 .sel::before{top:-4px;left:-4px}
+h1 .sel::after,h2 .sel::after{bottom:-4px;right:-4px}
+/* glossy bright CTA */
+[data-theme="ink"] .buy{background:linear-gradient(180deg,#ff7070 0%,#ff2e2e 52%,#e2191c 100%);color:#fff;
+  box-shadow:inset 0 0 0 1.5px rgba(255,170,170,.7),inset 0 -3px 6px rgba(120,0,0,.35),0 0 0 6px rgba(255,46,46,.10),0 12px 44px -6px rgba(255,46,46,.8)}
+[data-theme="ink"] .buy::before{display:block;inset:3px 8% auto 8%;height:46%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.06))}
+[data-theme="ink"] .buy::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+[data-theme="ink"] .buy .px{background:rgba(70,0,0,.35);color:#fff}
+[data-theme="ink"] .buy .px s{color:rgba(255,255,255,.7)}
+[data-theme="ink"] .buy:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px rgba(255,190,190,.8),inset 0 -3px 6px rgba(120,0,0,.35),0 0 0 7px rgba(255,46,46,.14),0 16px 56px -6px rgba(255,46,46,.95)}
+[data-theme="ink"] .buy:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.5px rgba(255,170,170,.7),0 0 0 4px rgba(255,46,46,.1),0 6px 24px -6px rgba(255,46,46,.7)}
 </style>
 </head>
 <body>
@@ -797,7 +813,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <header class="hero">
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
-    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">20K followers</span></span> <span class="r">in just 3 weeks</span> <span class="dim">with reels made from</span> <span class="r">one prompt</span></h1>
+    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">20K followers</span></span> <span class="r">in just 3 weeks</span> <span class="dim">with reels made from</span> <span class="r">one <span class="sel">prompt</span></span></h1>
     <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span style="color:#878791">No editing or animation skills required.</span></p>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
@@ -819,7 +835,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
   <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
   <div class="wrap c pick" id="pick">
     <span class="eye rv">Included</span>
-    <h2 class="rv">3 styles. <span class="r">One price.</span></h2>
+    <h2 class="rv">3 styles. <span class="r">One <span class="sel">price</span>.</span></h2>
     <div class="pgrid" id="styles"></div>
     <div class="rv" style="margin-top:22px"><a class="buy" data-buy href="#">Get all 3 styles <span class="px"><span data-price>₹499</span><s data-reg>₹999</s></span></a></div>
   </div>
@@ -858,7 +874,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section id="numbers">
   <div class="wrap c">
     <span class="eye rv">Real numbers</span>
-    <h2 class="rv">Straight from <span class="r">my Instagram</span></h2>
+    <h2 class="rv">Straight from <span class="r">my <span class="sel">Instagram</span></span></h2>
     <p class="sub rv">No ads, no editor, no team. Every reel below was made with this skill.</p>
     <div class="box igdash rv">
       <div class="igh"><span class="ig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><b id="dHandle">@reelsuniai</b></span><span class="rng" id="dRange">Last 30 days</span></div>
@@ -887,7 +903,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section id="why" style="padding-top:24px">
   <div class="wrap c">
     <span class="eye rv">Why now</span>
-    <h2 class="rv">AI-animated reels are the new gold rush. <span class="r">The window is open right now.</span></h2>
+    <h2 class="rv">AI-animated reels are the new <span class="sel">gold rush</span>. <span class="r">The window is open right now.</span></h2>
     <p class="sub mid rv">Early Instagram, early YouTube Shorts: the people who showed up first got the reach. Right now it's AI-animated reels. Real motion graphics, captions and voice, made from one prompt. Almost nobody in India is doing this yet.</p>
     <div class="tl">
       <div class="box now rv"><span class="tag">YOU ARE HERE</span><b>Now: early</b><p>Hardly anyone does it. Small pages like mine get huge reach.</p></div>
@@ -925,7 +941,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section>
   <div class="wrap c">
     <span class="eye rv">Why not just ask the AI?</span>
-    <h2 class="rv">Making a video isn't the hard part. <span class="r">Growing is.</span></h2>
+    <h2 class="rv">Making a video isn't the hard part. <span class="r"><span class="sel">Growing</span> is.</span></h2>
     <p class="sub mid rv">Claude alone will make you a video. Most people post a few, get a few hundred views and stop. What grows a page is a format you can repeat every day: a hook that stops the scroll, pacing that holds attention, and the same quality on reel 1 and reel 50.</p>
     <div class="box cmp mid rv">
       <div class="hd"><div>Just Claude</div><div>This skill</div></div>
@@ -943,7 +959,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section style="padding-top:12px">
   <div class="wrap c">
     <span class="eye rv">Any niche. Any language.</span>
-    <h2 class="rv">Any niche. Any language. <span class="r">One prompt each.</span></h2>
+    <h2 class="rv">Any niche. Any language. <span class="r">One <span class="sel">prompt</span> each.</span></h2>
     <p class="sub rv">AI tools, tech, finance, cricket, movies, the news. Every reel here came from a single line.</p>
   </div>
   <div class="wall rev rv" id="topicWall"><div class="track"></div></div>
@@ -957,7 +973,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section id="how">
   <div class="wrap c">
     <span class="eye rv">How it works</span>
-    <h2 class="rv">No editing skills. No code. <span class="r">Three steps.</span></h2>
+    <h2 class="rv">No editing skills. No code. <span class="r">Three <span class="sel">steps</span>.</span></h2>
     <div class="steps">
       <div class="box step rv"><span class="n">STEP 1</span><h3>Add the skill</h3><p>Drop the folder into Claude. It checks your setup and walks you through every click.</p><code><span class="g">✓</span> skill ready</code></div>
       <div class="box step rv" style="--d:.08s"><span class="n">STEP 2</span><h3>Type what the reel is about</h3><p>One line, or paste your own script. A tool, a hot take, the news. English or Hinglish.</p><code>/reel free Opus Clip alternative</code></div>
@@ -969,7 +985,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <!-- WHAT'S INSIDE -->
 <section style="padding-top:24px">
   <div class="wrap c">
-    <h2 class="rv">Every secret behind my reels.<br><span class="r">Yours today.</span></h2>
+    <h2 class="rv">Every <span class="sel">secret</span> behind my reels.<br><span class="r">Yours today.</span></h2>
     <div class="box folder rv">
       <div class="top"><i></i><i></i><i></i><span class="path"><svg class="fi" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 6a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#3a8bff"/><path d="M3 13h42v21a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#5aa2ff"/></svg><b data-fname>reel-skill</b></span><small data-fmeta>one folder</small></div>
       <div class="files">
@@ -1013,7 +1029,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section id="pricing">
   <div class="wrap c">
     <span class="eye rv">Get it</span>
-    <h2 class="rv">One price. <span class="r">Yours to keep.</span></h2>
+    <h2 class="rv">One price. <span class="r">Yours to <span class="sel">keep</span>.</span></h2>
     <div class="box price-main rv">
       <div class="head">
         <span class="offchip" data-offchip>CHRISTMAS OFFER · 50% OFF</span>
@@ -1047,7 +1063,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <!-- NEEDS -->
 <section style="padding-top:12px">
   <div class="wrap c">
-    <h2 class="rv">What else <span class="r">you need</span></h2>
+    <h2 class="rv">What else <span class="r">you <span class="sel">need</span></span></h2>
     <div class="need2">
       <div class="box rv"><i class="ck"></i><div><b>Claude (Pro or Max plan)</b><p>The AI you type the prompt into. The desktop app with Claude Code works best.</p></div></div>
       <div class="box rv"><i class="ck"></i><div><b>A voiceover account</b><p>For the voice. The free plan works to start.</p></div></div>
@@ -1072,7 +1088,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section>
   <div class="wrap c">
     <span class="eye rv">For the scrollers</span>
-    <h2 class="rv">Scrolled straight <span class="r">to the bottom?</span></h2>
+    <h2 class="rv">Scrolled straight <span class="r">to the <span class="sel">bottom?</span></span></h2>
     <p class="sub rv">I get it. Here's everything, in one place.</p>
     <div class="box recap rv">
       <ul class="cl">
@@ -1101,7 +1117,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 <section id="faq" style="padding-top:12px">
   <div class="wrap c">
     <span class="eye rv">Questions</span>
-    <h2 class="rv">Before you buy</h2>
+    <h2 class="rv">Before you <span class="sel">buy</span></h2>
     <div class="faq rv">
       <details><summary>Can I use my own script and ideas?</summary><p>Yes. Type a one-line topic and it writes the script, or paste your own script and it animates exactly that.</p></details>
       <details><summary>Do I need to code or edit?</summary><p>No. You drop one folder into Claude and type what you want in plain English or Hinglish. Claude does the rest.</p></details>
@@ -1121,7 +1137,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
     <div class="box close2 rv">
       <div class="ct">
         <span class="eye">Last thing</span>
-        <h2>You've read this far <span class="r">for a reason.</span></h2>
+        <h2>You've read this far <span class="r">for a <span class="sel">reason.</span></span></h2>
         <p class="sub">Grow your page, grow your business, or just make videos that finally look as good as your ideas. Your first reel can be up tonight.</p>
         <ul class="cl mini2"><li>3 styles, one price</li><li>Instant download</li><li>7-day money-back guarantee</li></ul>
       </div>
