@@ -1199,10 +1199,10 @@ const CONFIG = {
      Covers live in assets/reels/<id>.jpg (or set cover:"...").
      To make a reel AUTOPLAY, add its MP4: video:"assets/reel1.mp4" (Instagram's player can't autoplay). */
   reels: [
-    { id:"DgReJ9VywLT", title:"Stop paying for Higgsfield", views:"1.7M", saves:"", comments:"", follows:"" },
+    { id:"DgReJ9VywLT", title:"Stop paying for Higgsfield", views:"140K", saves:"", comments:"", follows:"" },
     /* video/cover live in assets/reels/<id>.mp4 / .jpg. Fill saves, comments, follows from each reel's Insights. */
     { id:"", k:"top1", video:"assets/reels/top1.mp4", cover:"assets/reels/top1.jpg", title:"Top reel", views:"180K", saves:"", comments:"", follows:"" },
-    { id:"", k:"top2", video:"assets/reels/top2.mp4", cover:"assets/reels/top2.jpg", title:"Reel", views:"72.4K", saves:"", comments:"", follows:"" },
+    { id:"", k:"top2", video:"assets/reels/top2.mp4", cover:"assets/reels/top2.jpg", title:"Reel", views:"1.7M", saves:"", comments:"", follows:"" },
     { id:"Dfpe1dpSizS", title:"Free Opus Clip alternative", views:"150K",  saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/nomad.mp4", cover:"assets/reels/nomad.jpg", title:"3D explainer", views:"", saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/howto.mp4", cover:"assets/reels/howto.jpg", title:"How AI reels work", views:"", saves:"", comments:"", follows:"" },
@@ -1308,7 +1308,7 @@ const phone = (r, badge) => `<a class="phone" style="--poster:url('${esc(csrc(r)
 (function(){
   const g = $("#rcards"); if (!g) return;
   const line = (v, l) => v ? `<div><b>${esc(v)}</b>${l}</div>` : "";
-  g.innerHTML = ["DgReJ9VywLT", "top1", "top2"].map(id => CONFIG.reels.find(r => r.id === id || r.k === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
+  g.innerHTML = ["top2", "top1", "DgReJ9VywLT"].map(id => CONFIG.reels.find(r => r.id === id || r.k === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
     <div class="vw"><b>${esc(r.views || "–")}</b><span>views</span></div>
     ${(r.saves || r.comments || r.follows) ? `<div class="st">${line(r.saves, "saves")}${line(r.comments, "comments")}${line(r.follows, "follows")}</div>` : ""}</div>`).join("");
 })();
