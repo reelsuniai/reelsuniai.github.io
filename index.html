@@ -820,20 +820,12 @@ section.lt h2{-webkit-text-fill-color:#0f0f11;color:#0f0f11}
 section.lt h2 .r{-webkit-text-fill-color:#0f0f11;color:#0f0f11;font-weight:800}
 section.lt h2 .sel{background:#dbe9ff;-webkit-text-fill-color:#0f0f11;color:#0f0f11}
 
-/* h3 key-word variants: serif italic with depth */
-h3 .sel,h3 .hl,h3 .tg2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.22em;letter-spacing:-.005em;line-height:1}
-h3 .sel{position:relative;display:inline-block;padding:.02em .16em .08em .1em;margin:0 .05em;color:#fff;-webkit-text-fill-color:#fff;background:#0c1d33;box-shadow:inset 0 0 0 1.5px #1e88ff,0 6px 18px -6px rgba(30,136,255,.55);text-shadow:0 2px 0 rgba(0,0,0,.45)}
-h3 .sel::before,h3 .sel::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #1e88ff;box-sizing:border-box}
-h3 .sel::before{top:-3.5px;left:-3.5px}h3 .sel::after{bottom:-3.5px;right:-3.5px}
-h3 .sel.rd{background:#2a0c0e;box-shadow:inset 0 0 0 1.5px #ff2e2e,0 6px 18px -6px rgba(255,46,46,.6)}
-h3 .sel.rd::before,h3 .sel.rd::after{border-color:#ff2e2e}
-h3 .sel.w{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 6px 18px -6px rgba(255,255,255,.3)}
-h3 .sel.w::before,h3 .sel.w::after{border-color:#fff;background:#0f0f11}
-h3 .hl{color:#fff;padding:0 .08em;background:linear-gradient(transparent 62%,rgba(255,46,46,.55) 62%,rgba(255,46,46,.55) 92%,transparent 92%);text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 22px rgba(255,46,46,.35)}
-h3 .tg2{display:inline-block;padding:.04em .42em .1em;border-radius:999px;background:linear-gradient(#fff,#d9d9de);color:#0f0f11;-webkit-text-fill-color:#0f0f11;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 20px -8px rgba(255,255,255,.45),0 3px 0 #8a8a93}
-section.lt h3 .sel{color:#0f0f11;-webkit-text-fill-color:#0f0f11;background:#dbe9ff;text-shadow:none}
-section.lt h3 .sel.rd{background:#ffe1e1}
-section.lt h3 .hl{color:#0f0f11;text-shadow:none;background:linear-gradient(transparent 62%,rgba(255,46,46,.35) 62%,rgba(255,46,46,.35) 92%,transparent 92%)}
+/* feature cards: blue accent instead of red */
+.feat{--acc:#4c9bff;--acc-line:rgba(76,155,255,.45);--acc-soft:rgba(76,155,255,.12)}
+.feat .ck{border-color:#4c9bff;box-shadow:0 0 14px rgba(76,155,255,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%234c9bff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.feat .k{color:#4c9bff}
+.feat .tags span{border-color:rgba(76,155,255,.4);background:rgba(76,155,255,.08);color:#dbe8ff}
+.feat.bonus{border-color:rgba(76,155,255,.5);background:linear-gradient(180deg,rgba(76,155,255,.09),var(--surf))}
 </style>
 </head>
 <body>
@@ -1017,9 +1009,9 @@ section.lt h3 .hl{color:#0f0f11;text-shadow:none;background:linear-gradient(tran
     <span class="eye rv">How it works</span>
     <h2 class="rv">No editing skills. No code. <span class="r">Three <span class="sel">steps</span>.</span></h2>
     <div class="steps">
-      <div class="box step rv"><span class="n">STEP 1</span><h3>Add the <span class="sel">skill</span></h3><p>Drop the folder into Claude. It checks your setup and walks you through every click.</p><code><span class="g">✓</span> skill ready</code></div>
-      <div class="box step rv" style="--d:.08s"><span class="n">STEP 2</span><h3>Type what the <span class="hl">reel</span> is about</h3><p>One line, or paste your own script. A tool, a hot take, the news. English or Hinglish.</p><code>/reel free Opus Clip alternative</code></div>
-      <div class="box step rv" style="--d:.16s"><span class="n">STEP 3</span><h3>Get the <span class="sel rd">reel</span></h3><p>It writes the script, makes the voiceover, animates every scene and renders.</p><code>→ reel.mp4 · 1080×1920 · ready</code></div>
+      <div class="box step rv"><span class="n">STEP 1</span><h3>Add the skill</h3><p>Drop the folder into Claude. It checks your setup and walks you through every click.</p><code><span class="g">✓</span> skill ready</code></div>
+      <div class="box step rv" style="--d:.08s"><span class="n">STEP 2</span><h3>Type what the reel is about</h3><p>One line, or paste your own script. A tool, a hot take, the news. English or Hinglish.</p><code>/reel free Opus Clip alternative</code></div>
+      <div class="box step rv" style="--d:.16s"><span class="n">STEP 3</span><h3>Get the reel</h3><p>It writes the script, makes the voiceover, animates every scene and renders.</p><code>→ reel.mp4 · 1080×1920 · ready</code></div>
     </div>
   </div>
 </section>
@@ -1043,25 +1035,25 @@ section.lt h3 .hl{color:#0f0f11;text-shadow:none;background:linear-gradient(tran
 
     <!-- EDIT THESE CARDS so every line matches what is really in your skill folder -->
     <div class="feats">
-      <div class="box feat wide rv"><i class="ck"></i><div><span class="k">THE SKILL</span><h3>The exact <span class="sel">system</span> behind my account</h3><p>One prompt in, a finished 1080×1920 reel out.</p>
+      <div class="box feat wide rv"><i class="ck"></i><div><span class="k">THE SKILL</span><h3>The exact system behind my account</h3><p>One prompt in, a finished 1080×1920 reel out.</p>
         <div class="tags"><span>spring physics</span><span>overshoot + settle</span><span>gravity drops</span><span>shape morphs</span><span>whip pans with motion blur</span><span>zoom kicks</span><span>impact shake</span><span>halftone dot wipes</span><span>paper-cutout scenes</span><span>sticker pop-ins</span><span>rubber-stamp slams</span><span>price-tag drops</span><span>app tiles</span><span>cartoon presenter</span><span>word-timed kinetic captions</span><span>accent-word italics</span><span>cuts on the spoken word</span><span>ready-to-post 9:16</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">SOUND</span><h3>My audio <span class="sel rd">chain</span></h3><p>The part nobody talks about. Raw text-to-speech sounds like a robot reading. This sounds like my reels.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">SOUND</span><h3>My audio chain</h3><p>The part nobody talks about. Raw text-to-speech sounds like a robot reading. This sounds like my reels.</p>
         <div class="tags"><span>voice tuned for retention</span><span>English · Hinglish · Hindi</span><span>sound design on every beat</span><span>anti-clutter SFX</span><span>auto-ducking</span><span>mastered for Instagram</span><span>or use your own voice</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">WRITING</span><h3>The scripts behind my views, <span class="hl">decoded</span></h3><p>My best reels taken apart beat by beat. The part most creators never figure out.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">WRITING</span><h3>The scripts behind my views, decoded</h3><p>My best reels taken apart beat by beat. The part most creators never figure out.</p>
         <div class="tags"><span>hook patterns</span><span>curiosity loops</span><span>banned boring openers</span><span>banned corporate words</span><span>"comment X" CTAs</span><span>caption + hashtags</span><span>my reels decoded</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">SCENES</span><h3>My scene <span class="sel w">library</span></h3><p>Scenes pulled straight from my reels: the hooks, reveals and CTAs your AI learns from.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">SCENES</span><h3>My scene library</h3><p>Scenes pulled straight from my reels: the hooks, reveals and CTAs your AI learns from.</p>
         <div class="tags"><span>hooks</span><span>reveals</span><span>app lists</span><span>price drops</span><span>trackers</span><span>meters</span><span>before / after</span><span>stamp slams</span><span>step-by-step</span><span>CTAs</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">QUALITY</span><h3>It <span class="tg2">watches</span> its own reel before you do</h3><p>Claude checks the motion and every frame, fixes the weak moments, and only hands you the version that passes.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">QUALITY</span><h3>It watches its own reel before you do</h3><p>Claude checks the motion and every frame, fixes the weak moments, and only hands you the version that passes.</p>
         <div class="tags"><span>motion check</span><span>flat-moment finder</span><span>frame review</span><span>safe zones for IG buttons</span><span>text-fit check</span><span>stills contact sheet</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">OPTIONAL</span><h3>A <span class="hl">cartoon</span> you, like mine</h3><p>Want a face without filming? Add a cartoon presenter that reacts to the script. Skip it and the reels work without one.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">OPTIONAL</span><h3>A cartoon you, like mine</h3><p>Want a face without filming? Add a cartoon presenter that reacts to the script. Skip it and the reels work without one.</p>
         <div class="tags"><span>cartoon presenter</span><span>reactions &amp; poses</span><span>no camera needed</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>Guided <span class="sel">setup</span></h3><p>Claude checks your laptop and walks you through it in plain words. About 10 minutes, no coding.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>Guided setup</h3><p>Claude checks your laptop and walks you through it in plain words. About 10 minutes, no coding.</p>
         <div class="tags"><span>Mac / Windows</span><span>system check</span><span>free voice plan works</span><span>resume anytime</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>Updates + <span class="sel rd">commercial</span> use</h3><p>Fixes and improvements included. Make reels for your brand or clients (just don't resell the skill).</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>Updates + commercial use</h3><p>Fixes and improvements included. Make reels for your brand or clients (just don't resell the skill).</p>
         <div class="tags"><span>free updates</span><span>new scenes</span><span>client work allowed</span></div></div></div>
-      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>7-day <span class="tg2">guarantee</span></h3><p>Can't get it working? Message me within 7 days. I'll fix it with you, or refund you in full.</p>
+      <div class="box feat rv"><i class="ck"></i><div><span class="k">INCLUDED</span><h3>7-day guarantee</h3><p>Can't get it working? Message me within 7 days. I'll fix it with you, or refund you in full.</p>
         <div class="tags"><span>DM support</span><span>full refund</span></div></div></div>
-      <div class="box feat wide bonus rv"><i class="ck"></i><div><span class="k">BONUS · LAUNCH BUYERS</span><h3>My viral <span class="sel w">hook bank</span></h3><p>The hooks and topic ideas behind my best-performing reels, ready to paste in as prompts.</p>
+      <div class="box feat wide bonus rv"><i class="ck"></i><div><span class="k">BONUS · LAUNCH BUYERS</span><h3>My viral hook bank</h3><p>The hooks and topic ideas behind my best-performing reels, ready to paste in as prompts.</p>
         <div class="tags"><span>proven hooks</span><span>topic ideas for AI-tools pages</span><span>ready-to-paste prompts</span></div></div></div>
     </div>
   </div>
