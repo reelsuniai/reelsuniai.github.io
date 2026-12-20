@@ -611,7 +611,7 @@ footer.ref .fr3{margin-top:10px;font-size:12px}
 /* smoother fast scrolling */
 .sp{box-shadow:none;contain:layout paint}
 .box,.rcard,.feat{contain:layout paint}
-.wall{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.wall{content-visibility:auto;contain-intrinsic-size:auto 287px}@media(min-width:768px){.wall{contain-intrinsic-size:auto 376px}}
 .hero,#styles,#styles .sp{content-visibility:visible}
 /* trust row under CTAs */
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px;font:600 12.5px var(--font);color:var(--ink-3)}
@@ -1547,15 +1547,18 @@ miniTick(); setInterval(miniTick, 1000);
 /* ONE scroll handler, batched to the frame: progress bar, offer bar, sticky buy bar */
 (function(){
   const bar = $("#sprog"), st = $("#strip");
-  let ticking = false, lastStrip = null, lastSticky = null;
+  let ticking = false, lastStrip = null, lastSticky = null, pastHero = false, inPricing = false, H = 1;
+  new IntersectionObserver(es => es.forEach(e => { if (e.target === heroBuy) pastHero = !e.isIntersecting && e.boundingClientRect.bottom < 0; else inPricing = e.isIntersecting; run(); })).observe(heroBuy);
   const run = () => {
-    const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
     bar.style.transform = `scaleX(${H > 0 ? (y / H).toFixed(4) : 0})`;
     const hideStrip = y > 60; if (hideStrip !== lastStrip){ st.classList.toggle("hide", hideStrip); lastStrip = hideStrip; }
-    const past = heroBuy.getBoundingClientRect().bottom < 0, r = pricing.getBoundingClientRect(), show = past && !(r.top < innerHeight && r.bottom > 0);
+    const show = pastHero && !inPricing;
     if (show !== lastSticky){ sticky.classList.toggle("show", show); lastSticky = show; }
     ticking = false;
   };
+  const io3 = new IntersectionObserver(es => es.forEach(e => { inPricing = e.isIntersecting; run(); })); io3.observe(pricing);
+  const mh = () => { H = document.documentElement.scrollHeight - innerHeight; }; mh(); addEventListener("load", mh); addEventListener("resize", mh, {passive:true}); new ResizeObserver(mh).observe(document.body);
   addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(run); } }, {passive:true});
   run();
 })();
@@ -1581,10 +1584,13 @@ miniTick(); setInterval(miniTick, 1000);
     });
   };
   if (window.LOWDATA) return;
-  const play = v => { if (imgMode) return; if (!v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; } v.muted = true; const p = v.play(); if (p) p.catch(err => { if (err && err.name === "NotAllowedError") useImages(); else if (err && err.name === "AbortError") v.addEventListener("canplay", () => { if (v.paused) play(v); }, {once:true}); }); };
+  const play = v => { if (imgMode) return; v.dataset.tried = 1; if (!v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; } v.muted = true; const p = v.play(); if (p) p.catch(err => { if (err && err.name === "NotAllowedError") useImages(); else if (err && err.name === "AbortError") v.addEventListener("canplay", () => { if (v.paused) play(v); }, {once:true}); }); };
   const load = new IntersectionObserver(es => es.forEach(e => {
-    /* fetching handled per-clip by vio when on screen */
-  }), {rootMargin:"600px 0px"});
+    if (!e.isIntersecting || e.target.dataset.pre || (window.LOWEND && e.target.classList.contains("wall"))) return;
+    const cn = navigator.connection || {}; if (cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || "")) return;
+    e.target.dataset.pre = 1; const seen = new Set(), vs = [...e.target.querySelectorAll("video")];
+    vs.forEach(v => { const u = v.dataset.src; if (!u || seen.has(u)) return; seen.add(u); if (!v.src){ v.preload = "auto"; v.src = u; } });
+  }), {rootMargin:"900px 0px"});
   const run = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !imgMode && !e.target.dataset.wd){        // watchdog: loaded but never plays -> blocked -> images
       e.target.dataset.wd = 1; let strikes = 0, tries = 0;
@@ -1592,7 +1598,7 @@ miniTick(); setInterval(miniTick, 1000);
         if (imgMode || ++tries > 8) return;
         const rr = e.target.getBoundingClientRect();
         if (rr.bottom < 0 || rr.top > innerHeight){ tries--; e.target.dataset.wd = ""; return; }   // scrolled away: judge again next time it is on screen
-        const vs = [...e.target.querySelectorAll("video")].filter(v => v.src);
+        const vs = [...e.target.querySelectorAll("video")].filter(v => v.src && v.dataset.tried);
         if (vs.some(v => !v.paused && v.currentTime > 0)) return;                 // playing fine
         if (vs.some(v => v.readyState >= 2)) strikes++;                             // has data but frozen
         if (strikes >= 2) return useImages();
@@ -1606,13 +1612,13 @@ miniTick(); setInterval(miniTick, 1000);
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return;
     if (v.closest("#styles")){            // style cards: preload a neighbour, but PLAY only the card that is mostly in view
       if (e.isIntersecting && !v.src && v.dataset.src){ v.preload = "auto"; v.src = v.dataset.src; }
-      if (e.isIntersecting && e.intersectionRatio >= .5){ if (v.paused) play(v); } else if (!v.paused) v.pause();
+      if (e.isIntersecting && e.intersectionRatio >= .3){ if (v.paused) play(v); } else if (!v.paused) v.pause();
       return; }
     if (window.LOWEND && v.closest(".wall")) return;
-    if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); }), {rootMargin:"0px 40px", threshold:[0, .5, .6]});
+    if (e.isIntersecting){ if (v.paused) play(v); } else if (!v.paused) v.pause(); }), {rootMargin:"0px 40px", threshold:[0, .3, .5]});
   groups.forEach(g => g.querySelectorAll("video").forEach(v => vio.observe(v.parentElement)));
   const vis = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
-  const kick = () => groups.forEach(g => g.querySelectorAll("video").forEach(v => { if (window.LOWEND && v.closest(".wall")) return; if (!v.paused) return; if (v.closest("#styles")){ const r = v.parentElement.getBoundingClientRect(), w = Math.min(r.right, innerWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (w > r.width * .5 && h > r.height * .5) play(v); return; } if (v.src && vis(v.parentElement)) play(v); }));
+  const kick = () => groups.forEach(g => g.querySelectorAll("video").forEach(v => { if (window.LOWEND && v.closest(".wall")) return; if (!v.paused) return; if (v.closest("#styles")){ const r = v.parentElement.getBoundingClientRect(), w = Math.min(r.right, innerWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (w > r.width * .3 && h > r.height * .3) play(v); return; } if (v.src && vis(v.parentElement)) play(v); }));
   addEventListener("scrollend", kick, {passive:true});
   ["touchend", "click"].forEach(ev => addEventListener(ev, kick, {passive:true}));
 })();
@@ -1696,6 +1702,7 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
   cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }));
   document.querySelector(".rsa.l").addEventListener("click", () => go(cur - 1)); document.querySelector(".rsa.r").addEventListener("click", () => go(cur + 1));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); vidOf(cs[0]); if (!lite) vidOf(cs[1]).preload = "metadata"; } }, {rootMargin:"900px 0px"}).observe(tr);
   /* only run while on screen */
   new IntersectionObserver(es => es.forEach(e => { const c = cs[cur]; const v = c && c.querySelector("video"); vis = e.isIntersecting; if (e.isIntersecting){ if (cur < 0) pick(); else if (v) tryPlay(v); } else if (v) v.pause(); }), {threshold:.25}).observe(tr);
 })();
