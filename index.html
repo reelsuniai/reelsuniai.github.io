@@ -879,13 +879,18 @@ section.lt h2 .sel{background:#dbe9ff;-webkit-text-fill-color:#0f0f11;color:#0f0
       <div><b data-k="topReel">1.7M</b><span>views on one reel</span></div>
     </div>
   </div>
-  <div class="wall rv" id="heroWall" style="--d:.15s"><div class="track"></div></div>
   <div class="wrap c pick" id="pick">
     <span class="eye rv">Included</span>
     <h2 class="rv">3 styles. <span class="r">One <span class="sel">price</span>.</span></h2>
     <div class="pgrid" id="styles"></div>
     <div class="rv" style="margin-top:22px"><a class="buy" data-buy href="#">Get all 3 styles <span class="px"><span data-price>₹499</span><s data-reg>₹999</s></span></a></div>
   </div>
+  <div class="wrap c" style="margin-top:72px">
+    <span class="eye rv">Made with this skill</span>
+    <h2 class="rv">Make reels <span class="r">like <span class="sel">this</span>.</span></h2>
+    <p class="sub rv">My 10 best. Classic style first, then 3D. Each one came from a single prompt.</p>
+  </div>
+  <div class="wall rv" id="heroWall"><div class="track"></div></div>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -1367,7 +1372,7 @@ const vid = r => `<video data-src="${esc(vsrc(r))}" muted loop playsinline prelo
 const phone = (r, badge) => `<a class="phone" style="--poster:url('${esc(csrc(r))}')" href="${igLink(r)}" target="_blank" rel="noopener noreferrer" aria-label="Watch reel on Instagram">${vid(r)}${badge && r.views ? `<span class="v">👁 ${esc(r.views)}</span>` : ""}</a>`;
 
 /* fill the two reel walls (list x2 so the -50% CSS slide loops seamlessly) */
-[["#heroWall", CONFIG.reels], ["#topicWall", [...CONFIG.reels].reverse()]].forEach(([sel, list]) => {
+[["#heroWall", ["Dfpe1dpSizS","DfdySUsxaFu","Dfp2HztSljP","Dfn6Kg0Sr1x","Dfw8xJjyttY","DgReJ9VywLT","top2","top1","nomad","gta3d"].map(k => CONFIG.reels.find(r => r.id === k || r.k === k || (r.video || "").includes("/" + k + "."))).filter(Boolean)], ["#topicWall", [...CONFIG.reels].reverse()]].forEach(([sel, list]) => {
   const t = $(sel + " .track"); if (!t) return; const set = list.map(r => phone(r, true)).join(""), cardW = (innerWidth >= 768 ? 216 : 166) * list.length, k = Math.max(1, Math.ceil((Math.max(innerWidth, 400) + 120) / cardW)); t.innerHTML = set.repeat(k * 2);
 });
 
