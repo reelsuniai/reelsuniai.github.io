@@ -1658,8 +1658,8 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   const tr = $("#rtrack"); if (!tr) return;
   const R = "assets/reels/";
   const L = [
-    ["howto2","Classic","",1],["top2","3D","",1],["Dfpe1dpSizS","Classic",""],["magnitude","3D","",1],["keyboard","3D","",1],
-    ["DgReJ9VywLT","Classic",""],["top1","3D","",1],["elon","3D","",1],["nomad","3D","",1],
+    ["howto2","Classic","",1],["top2","3D","",1],["Dfpe1dpSizS","Classic",""],["magnitude","3D","",1],["shorts","Classic","",1],
+    ["keyboard","3D","",1],["top1","3D","",1],["DgReJ9VywLT","Classic",""],["elon","3D","",1],["nomad","3D","",1],
     ["Dfn6Kg0Sr1x","Classic",""],["gta3d","3D",""],["3d","3D",""]];
   tr.innerHTML = L.map(([k,ty,v,hq]) => { const b = hq ? R + "sc-" + k : R + k;
     return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="mw"><i></i>Made with the <b>${ty}</b> skill</span>${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
