@@ -859,6 +859,21 @@ section.lt h2 .sel{background:#dbe9ff;-webkit-text-fill-color:#0f0f11;color:#0f0
 .rdots{display:flex;justify-content:center;gap:6px;margin-top:4px}
 .rdots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
 .rdots i.on{width:20px;background:#2f80ff}
+
+/* showcase depth: coverflow tilt + fade (transform/opacity only = cheap on low-end phones) */
+.rtrack{perspective:1100px}
+.rc{transform:scale(.86);opacity:.42;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,filter .55s}
+.rc.pl{transform:perspective(900px) rotateY(16deg) scale(.86) translateX(6%);transform-origin:right center}
+.rc.pr{transform:perspective(900px) rotateY(-16deg) scale(.86) translateX(-6%);transform-origin:left center}
+.rc.on{transform:translateZ(0) scale(1);opacity:1}
+.rc::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 22%,transparent 72%,rgba(0,0,0,.35));opacity:.9;transition:opacity .5s}
+.rc.on::after{opacity:.5}
+.rc .ty,.rc .snd{z-index:3}
+.rshow{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rshow.in{opacity:1;transform:none}
+.rc video{transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){.rc,.rc.pl,.rc.pr{transition:none;transform:none}}
+html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
 </style>
 </head>
 <body>
@@ -1639,19 +1654,19 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   const tr = $("#rtrack"); if (!tr) return;
   const R = "assets/reels/";
   const L = [
-    ["Dfpe1dpSizS","Classic","150K"],["top2","3D","1.7M",1],["Dfp2HztSljP","Classic","60.7K"],["magnitude","3D","",1],["keyboard","3D","",1],
-    ["howto2","Classic","",1],["top1","3D","180K",1],["DgReJ9VywLT","Classic","140K"],["elon","3D","",1],["nomad","3D","",1],
+    ["howto2","Classic","",1],["top2","3D","",1],["Dfpe1dpSizS","Classic",""],["magnitude","3D","",1],["keyboard","3D","",1],
+    ["DgReJ9VywLT","Classic",""],["top1","3D","",1],["elon","3D","",1],["nomad","3D","",1],
     ["Dfn6Kg0Sr1x","Classic",""],["gta3d","3D",""],["3d","3D",""]];
   tr.innerHTML = L.map(([k,ty,v,hq]) => { const b = hq ? R + "sc-" + k : R + k;
-    return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="ty">${ty}</span>${v ? `<span class="vb">👁 ${v}</span>` : ""}${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
+    return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="ty">${ty}</span>${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
   const cs = [...tr.children], dots = $("#rdots"); dots.innerHTML = cs.map(() => "<i></i>").join(""); const ds = [...dots.children];
   let cur = -1, sound = false;
   const vidOf = c => { let v = c.querySelector("video"); if (!v){ v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = c.dataset.v; v.addEventListener("playing", () => v.classList.add("on")); c.prepend(v); } return v; };
   const setSnd = c => { const s = c.querySelector(".snd"); if (s) s.textContent = sound ? "🔊" : "🔇"; };
-  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); ds[j].classList.toggle("on", j === i); const v = c.querySelector("video");
+  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); c.classList.toggle("pl", j < i); c.classList.toggle("pr", j > i); ds[j].classList.toggle("on", j === i); const v = c.querySelector("video");
       if (j !== i && v){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute("src"); v.load(); v.remove(); } } });
     cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-    if (cs[i + 1]) vidOf(cs[i + 1]).preload = "metadata"; };
+    if (cs[i + 1] && !window.LOWEND) vidOf(cs[i + 1]).preload = "metadata"; };
   let raf = 0; const pick = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9; cs.forEach((c, j) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (d < bd){ bd = d; best = j; } }); activate(best); };
   tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, {passive:true});
   const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
