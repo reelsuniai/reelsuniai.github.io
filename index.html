@@ -878,6 +878,12 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
 .rc .mw{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(8,10,16,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 20px -8px #000;color:#d9dce4;font:500 13px var(--font)}
 .rc .mw b{color:#fff;font-weight:700}
 .rc .mw i{width:7px;height:7px;border-radius:50%;background:#2f80ff;box-shadow:0 0 10px #2f80ff}
+
+/* smoother showcase: transforms follow the finger (set from JS), no CSS transitions fighting the scroll */
+.rtrack{scroll-snap-type:x mandatory;perspective:none}
+.rc{scroll-snap-stop:always;transition:box-shadow .4s;will-change:transform,opacity;backface-visibility:hidden;contain:layout paint;transform:scale(.88);opacity:.45}
+.rc.pl,.rc.pr,.rc.on{transform:none}
+.rc::after{transition:none}
 </style>
 </head>
 <body>
@@ -1658,8 +1664,8 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   const tr = $("#rtrack"); if (!tr) return;
   const R = "assets/reels/";
   const L = [
-    ["howto2","Classic","",1],["top2","3D","",1],["Dfpe1dpSizS","Classic",""],["magnitude","3D","",1],["shorts","Classic","",1],
-    ["keyboard","3D","",1],["top1","3D","",1],["DgReJ9VywLT","Classic",""],["elon","3D","",1],["nomad","3D","",1],
+    ["shorts","Classic","",1],["nomad","3D","",1],["howto2","Classic","",1],["top2","3D","",1],["magnitude","3D","",1],
+    ["Dfpe1dpSizS","Classic",""],["keyboard","3D","",1],["top1","3D","",1],["DgReJ9VywLT","Classic",""],["elon","3D","",1],
     ["Dfn6Kg0Sr1x","Classic",""],["gta3d","3D",""],["3d","3D",""]];
   tr.innerHTML = L.map(([k,ty,v,hq]) => { const b = hq ? R + "sc-" + k : R + k;
     return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="mw"><i></i>Made with the <b>${ty}</b> skill</span>${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
@@ -1667,12 +1673,21 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   let cur = -1, sound = false;
   const vidOf = c => { let v = c.querySelector("video"); if (!v){ v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = c.dataset.v; v.addEventListener("playing", () => v.classList.add("on")); c.prepend(v); } return v; };
   const setSnd = c => { const s = c.querySelector(".snd"); if (s) s.textContent = sound ? "🔊" : "🔇"; };
-  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); c.classList.toggle("pl", j < i); c.classList.toggle("pr", j > i); ds[j].classList.toggle("on", j === i); const v = c.querySelector("video");
+  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video");
       if (j !== i && v){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute("src"); v.load(); v.remove(); } } });
     cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
     if (cs[i + 1] && !window.LOWEND) vidOf(cs[i + 1]).preload = "metadata"; };
-  let raf = 0; const pick = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9; cs.forEach((c, j) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (d < bd){ bd = d; best = j; } }); activate(best); };
-  tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, {passive:true});
+  let raf = 0, settle = 0, cen = [], cw = 1; const lite = !!window.LOWEND;
+  const measure = () => { cen = cs.map(c => c.offsetLeft + c.offsetWidth / 2); cw = cs[0].offsetWidth + 16; };
+  const paint = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9;
+    for (let j = 0; j < cs.length; j++){ const dd = cen[j] - m, ad = Math.abs(dd); if (ad < bd){ bd = ad; best = j; }
+      if (ad > cw * 2.2) continue; const d = Math.max(-1, Math.min(1, dd / cw)), a = Math.abs(d);
+      cs[j].style.transform = lite ? `scale(${(1 - .12 * a).toFixed(3)})` : `perspective(900px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - .12 * a).toFixed(3)})`;
+      cs[j].style.opacity = (1 - .55 * a).toFixed(3); }
+    ds.forEach((x, j) => x.classList.toggle("on", j === best)); return best; };
+  const pick = () => activate(paint());
+  tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); clearTimeout(settle); settle = setTimeout(pick, 120); }, {passive:true});
+  addEventListener("resize", () => { measure(); paint(); }, {passive:true}); measure(); paint();
   const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
   cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => {}); }));
   document.querySelector(".rsa.l").addEventListener("click", () => go(cur - 1)); document.querySelector(".rsa.r").addEventListener("click", () => go(cur + 1));
