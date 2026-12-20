@@ -883,6 +883,7 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
 .rtrack{scroll-snap-type:x mandatory;perspective:none}
 .rc{scroll-snap-stop:always;transition:box-shadow .4s;will-change:transform,opacity;backface-visibility:hidden;contain:layout paint;transform:scale(.88);opacity:.45}
 .rc.pl,.rc.pr,.rc.on{transform:none}
+.rc video{transform:none!important}
 .rc::after{transition:none}
 </style>
 </head>
@@ -1675,24 +1676,28 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   const setSnd = c => { const s = c.querySelector(".snd"); if (s) s.textContent = sound ? "🔊" : "🔇"; };
   const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video");
       if (j !== i && v){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute("src"); v.load(); v.remove(); } } });
-    cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); tryPlay(v);
     if (cs[i + 1] && !window.LOWEND) vidOf(cs[i + 1]).preload = "metadata"; };
+  const tryPlay = v => { const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); }); clearTimeout(tryPlay.t); tryPlay.t = setTimeout(() => { if (v.paused && v.isConnected && vis){ v.muted = true; v.play().catch(() => {}); } }, 1200); };
+  let vis = false;
+  const unlock = () => { const c = cs[cur], v = c && c.querySelector("video"); if (v && v.paused && vis) v.play().catch(() => {}); };
+  addEventListener("touchend", unlock, {passive:true}); tr.addEventListener("touchstart", unlock, {passive:true});
   let raf = 0, settle = 0, cen = [], cw = 1; const lite = !!window.LOWEND;
   const measure = () => { cen = cs.map(c => c.offsetLeft + c.offsetWidth / 2); cw = cs[0].offsetWidth + 16; };
   const paint = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9;
     for (let j = 0; j < cs.length; j++){ const dd = cen[j] - m, ad = Math.abs(dd); if (ad < bd){ bd = ad; best = j; }
       if (ad > cw * 2.2) continue; const d = Math.max(-1, Math.min(1, dd / cw)), a = Math.abs(d);
-      cs[j].style.transform = lite ? `scale(${(1 - .12 * a).toFixed(3)})` : `perspective(900px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - .12 * a).toFixed(3)})`;
+      cs[j].style.transform = a < .03 ? "none" : lite ? `scale(${(1 - .12 * a).toFixed(3)})` : `perspective(900px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - .12 * a).toFixed(3)})`;
       cs[j].style.opacity = (1 - .55 * a).toFixed(3); }
     ds.forEach((x, j) => x.classList.toggle("on", j === best)); return best; };
   const pick = () => activate(paint());
   tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); clearTimeout(settle); settle = setTimeout(pick, 120); }, {passive:true});
   addEventListener("resize", () => { measure(); paint(); }, {passive:true}); measure(); paint();
   const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
-  cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => {}); }));
+  cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }));
   document.querySelector(".rsa.l").addEventListener("click", () => go(cur - 1)); document.querySelector(".rsa.r").addEventListener("click", () => go(cur + 1));
   /* only run while on screen */
-  new IntersectionObserver(es => es.forEach(e => { const c = cs[cur]; const v = c && c.querySelector("video"); if (e.isIntersecting){ if (cur < 0) pick(); else if (v) v.play().catch(() => {}); } else if (v) v.pause(); }), {threshold:.25}).observe(tr);
+  new IntersectionObserver(es => es.forEach(e => { const c = cs[cur]; const v = c && c.querySelector("video"); vis = e.isIntersecting; if (e.isIntersecting){ if (cur < 0) pick(); else if (v) tryPlay(v); } else if (v) v.pause(); }), {threshold:.25}).observe(tr);
 })();
 </script>
 </body>
