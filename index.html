@@ -839,6 +839,26 @@ section.lt h2 .sel{background:#dbe9ff;-webkit-text-fill-color:#0f0f11;color:#0f0
 .demo .dlab{bottom:auto;top:calc(50% + clamp(32px,7vw,48px) + 22px);background:rgba(10,12,18,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-weight:600;letter-spacing:-.01em;padding:9px 18px}
 .demo.shown::after{display:none}
 .demo video{z-index:5}
+
+/* reel showcase: swipeable, centre card plays */
+.rshow{position:relative;margin-top:26px}
+.rtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - var(--cw)/2) 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;--cw:min(70vw,300px)}
+.rtrack::-webkit-scrollbar{display:none}
+.rc{flex:none;width:var(--cw);aspect-ratio:9/16;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;background:#111 center/cover no-repeat;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -24px #000;transform:scale(.88);opacity:.5;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;will-change:transform}
+.rc.on{transform:none;opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 70px -20px #000,0 0 60px -20px rgba(47,128,255,.45)}
+.rc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.rc video.on{opacity:1}
+.rc .vb{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.6);color:#fff;font:700 13px var(--font);padding:6px 11px;border-radius:999px}
+.rc .snd{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:#fff;font-size:16px;opacity:0;transition:opacity .3s}
+.rc.on .snd{opacity:1}
+.rc .ty{position:absolute;left:12px;top:12px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font:600 11px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.rsa{display:none}
+@media(min-width:900px){.rsa{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:48px;height:48px;margin-top:-37px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:28px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+  .rsa:hover{background:rgba(255,255,255,.18)}.rsa.l{left:calc(50% - 300px)}.rsa.r{right:calc(50% - 300px)}}
+.rdots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.rdots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
+.rdots i.on{width:20px;background:#2f80ff}
 </style>
 </head>
 <body>
@@ -888,8 +908,10 @@ section.lt h2 .sel{background:#dbe9ff;-webkit-text-fill-color:#0f0f11;color:#0f0
   <div class="wrap c" style="margin-top:72px">
     <span class="eye rv">Made with this skill</span>
     <h2 class="rv">Make reels <span class="r">like <span class="sel">this</span>.</span></h2>
+    <p class="sub rv">Swipe to see more. Tap a reel for sound.</p>
   </div>
-  <div class="wall rv" id="heroWall"><div class="track"></div></div>
+  <div class="rshow rv" id="rshow"><button class="rsa l" type="button" aria-label="Previous reel">‹</button><div class="rtrack" id="rtrack"></div><button class="rsa r" type="button" aria-label="Next reel">›</button></div>
+  <div class="rdots" id="rdots"></div>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -1274,7 +1296,6 @@ const CONFIG = {
     { id:"", video:"assets/reels/nomad.mp4", cover:"assets/reels/nomad.jpg", title:"3D explainer", views:"", saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/howto.mp4", cover:"assets/reels/howto.jpg", title:"How AI reels work", views:"", saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/gta3d.mp4", cover:"assets/reels/gta3d.jpg", title:"GTA 6 3D explainer", views:"", saves:"", comments:"", follows:"" },
-    { id:"DfdySUsxaFu", title:"One prompt, full YouTube video", views:"72.4K", saves:"", comments:"", follows:"" },
     { id:"Dfp2HztSljP", title:"Stop paying for these 4 apps", views:"60.7K", saves:"", comments:"", follows:"" },
     { id:"Dfn6Kg0Sr1x", title:"Full movie scenes, free", views:"", saves:"", comments:"", follows:"" },
     { id:"Dfw8xJjyttY", title:"GTA 6 free", views:"", saves:"", comments:"", follows:"" },
@@ -1611,6 +1632,33 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   /* stop sliding when the row is off screen (saves battery) */
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), {rootMargin:"100px 0px"});
   document.querySelectorAll(".wall").forEach(w => io.observe(w));
+})();
+
+/* reel showcase */
+(function(){
+  const tr = $("#rtrack"); if (!tr) return;
+  const R = "assets/reels/";
+  const L = [
+    ["Dfpe1dpSizS","Classic","150K"],["top2","3D","1.7M",1],["Dfp2HztSljP","Classic","60.7K"],["magnitude","3D","",1],["keyboard","3D","",1],
+    ["howto2","Classic","",1],["top1","3D","180K",1],["DgReJ9VywLT","Classic","140K"],["elon","3D","",1],["nomad","3D","",1],
+    ["Dfn6Kg0Sr1x","Classic",""],["gta3d","3D",""],["3d","3D",""]];
+  tr.innerHTML = L.map(([k,ty,v,hq]) => { const b = hq ? R + "sc-" + k : R + k;
+    return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="ty">${ty}</span>${v ? `<span class="vb">👁 ${v}</span>` : ""}${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
+  const cs = [...tr.children], dots = $("#rdots"); dots.innerHTML = cs.map(() => "<i></i>").join(""); const ds = [...dots.children];
+  let cur = -1, sound = false;
+  const vidOf = c => { let v = c.querySelector("video"); if (!v){ v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = c.dataset.v; v.addEventListener("playing", () => v.classList.add("on")); c.prepend(v); } return v; };
+  const setSnd = c => { const s = c.querySelector(".snd"); if (s) s.textContent = sound ? "🔊" : "🔇"; };
+  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); ds[j].classList.toggle("on", j === i); const v = c.querySelector("video");
+      if (j !== i && v){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute("src"); v.load(); v.remove(); } } });
+    cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    if (cs[i + 1]) vidOf(cs[i + 1]).preload = "metadata"; };
+  let raf = 0; const pick = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9; cs.forEach((c, j) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (d < bd){ bd = d; best = j; } }); activate(best); };
+  tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, {passive:true});
+  const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
+  cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => {}); }));
+  document.querySelector(".rsa.l").addEventListener("click", () => go(cur - 1)); document.querySelector(".rsa.r").addEventListener("click", () => go(cur + 1));
+  /* only run while on screen */
+  new IntersectionObserver(es => es.forEach(e => { const c = cs[cur]; const v = c && c.querySelector("video"); if (e.isIntersecting){ if (cur < 0) pick(); else if (v) v.play().catch(() => {}); } else if (v) v.pause(); }), {threshold:.25}).observe(tr);
 })();
 </script>
 </body>
