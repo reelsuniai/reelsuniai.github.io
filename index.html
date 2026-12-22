@@ -948,9 +948,7 @@ html[data-xmas] .buy{background:linear-gradient(#ff7a6c,#ee2a2e 52%,#c3121b);box
 
 .xt{display:inline-flex;align-items:center}
 
-/* hero decorations */
 .hero{position:relative}
-.xhero{position:absolute;inset:0 0 auto;height:900px;overflow:hidden;pointer-events:none;z-index:-1}
 
 html[data-xmas] .big small{-webkit-text-fill-color:var(--x-ink2)}
 /* countdown box (offer card + pricing card) */
@@ -1000,11 +998,7 @@ html[data-xmas] .stats{background:rgba(40,4,8,.4);box-shadow:inset 0 0 0 1px rgb
 html[data-xmas] .demo{box-shadow:0 0 0 1.5px rgba(255,235,230,.28),0 26px 44px -26px rgba(16,0,2,.9)}
 html[data-xmas] .buy{background:linear-gradient(#fb6455,#e42a2b 50%,#bb1119);box-shadow:inset 0 0 0 1.5px rgba(255,225,220,.55),inset 0 -4px 8px -3px rgba(90,0,4,.5),0 12px 24px -10px rgba(16,0,2,.8)}
 html[data-xmas] .buy::before{opacity:.6}
-/* pine corners */
-html[data-xmas] .hero{padding-top:clamp(80px,8vw,100px)}
 html[data-xmas] .hero h1 .dim{position:relative;z-index:1}
-.xhero img{position:absolute;top:-8px;width:clamp(80px,13vw,180px);height:auto}
-.xhero img.l{left:-10px}.xhero img.r{right:-10px;transform:scaleX(-1)}
 /* countdown */
 html[data-xmas] .xclock{background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,214,170,.14);padding:14px 12px}
 html[data-xmas] .xclock .xt{display:flex;justify-content:center;gap:6px;font:700 clamp(26px,10.5cqw,40px)/1 var(--font);letter-spacing:-.03em}
@@ -1117,7 +1111,7 @@ html .prem:not(.price-main){padding:26px 20px 24px}
 /* ===== TOP SALE BAR: snow bank, glass pills, rolling digits ===== */
 .xbar{position:sticky;top:0;z-index:60;color:#fff;background:linear-gradient(#1d0408,#3b0a10);contain:layout style}
 .xbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(transparent,rgba(255,205,205,.34));pointer-events:none}
-.xbar .in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:auto;padding:9px 46px 20px 14px;color:#fff;text-decoration:none;white-space:nowrap;font:600 17px/1 var(--font);letter-spacing:-.01em}
+.xbar .in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:auto;padding:9px 46px 20px;color:#fff;text-decoration:none;white-space:nowrap;font:600 17px/1 var(--font);letter-spacing:-.01em}
 .xbar .in b{font-weight:600}
 .xbar .gp{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,225,220,.24)}
 .xbar .gp i{display:inline-flex;align-items:center;font-style:normal}.xbar .gp i[hidden]{display:none}
@@ -1129,8 +1123,13 @@ html .prem:not(.price-main){padding:26px 20px 24px}
 .xbar .snow::before,.xbar .snow::after{background-size:390px 120px;opacity:1}
 .xbar .snow::before{background-image:radial-gradient(circle at 22px 18px,rgba(255,255,255,0.75) 2.6px,transparent 3.6px),radial-gradient(circle at 96px 74px,rgba(255,255,255,0.55) 3.4px,transparent 4.4px),radial-gradient(circle at 168px 34px,rgba(255,255,255,0.9) 1.6px,transparent 2.6px),radial-gradient(circle at 214px 98px,rgba(255,255,255,0.7) 2.8px,transparent 3.8px),radial-gradient(circle at 292px 14px,rgba(255,255,255,0.5) 3.6px,transparent 4.6px),radial-gradient(circle at 338px 62px,rgba(255,255,255,0.9) 1.8px,transparent 2.8px),radial-gradient(circle at 60px 110px,rgba(255,255,255,0.9) 1.4px,transparent 2.4px),radial-gradient(circle at 130px 40px,rgba(255,255,255,0.8) 1.5px,transparent 2.5px),radial-gradient(circle at 246px 30px,rgba(255,255,255,0.6) 2px,transparent 3.0px),radial-gradient(circle at 12px 66px,rgba(255,255,255,0.7) 1.6px,transparent 2.6px),radial-gradient(circle at 372px 100px,rgba(255,255,255,0.6) 2.4px,transparent 3.4px);animation-duration:17s}
 .xbar .snow::after{background-image:radial-gradient(circle at 40px 50px,rgba(255,255,255,0.9) 1px,transparent 2.0px),radial-gradient(circle at 120px 22px,rgba(255,255,255,0.8) 1.2px,transparent 2.2px),radial-gradient(circle at 190px 70px,rgba(255,255,255,0.45) 2px,transparent 3.0px),radial-gradient(circle at 250px 46px,rgba(255,255,255,0.9) 1px,transparent 2.0px),radial-gradient(circle at 318px 104px,rgba(255,255,255,0.6) 1.6px,transparent 2.6px),radial-gradient(circle at 360px 30px,rgba(255,255,255,0.9) 1.1px,transparent 2.1px),radial-gradient(circle at 150px 112px,rgba(255,255,255,0.6) 1.3px,transparent 2.3px),radial-gradient(circle at 80px 88px,rgba(255,255,255,0.9) 1px,transparent 2.0px),radial-gradient(circle at 286px 80px,rgba(255,255,255,0.7) 1.4px,transparent 2.4px),radial-gradient(circle at 8px 14px,rgba(255,255,255,0.8) 1.1px,transparent 2.1px),radial-gradient(circle at 222px 8px,rgba(255,255,255,0.7) 1.2px,transparent 2.2px);animation-duration:26s}
-@media(max-width:480px){.xbar .in{gap:7px;padding:8px 38px 19px 10px;font-size:15px}.xbar .gp{height:33px;padding:0 10px;gap:5px}.xbar .x{right:0;top:1.5px;width:38px}}
-@media(max-width:374px){.xbar .in{gap:5px;padding-left:8px;padding-right:34px;font-size:13.8px}.xbar .gp{padding:0 8px;gap:4px}.xbar .x{width:34px}}
+@media(max-width:480px){.xbar .in{gap:7px;padding:8px 34px 19px;font-size:15px}.xbar .gp{height:33px;padding:0 10px;gap:5px}.xbar .x{right:0;top:1.5px;width:38px}}
+@media(max-width:389px){.xbar .in{gap:5px;padding-left:32px;padding-right:32px;font-size:13.8px}.xbar .gp{padding:0 8px;gap:4px}.xbar .x{width:34px}}
+
+/* hero sits right under the sale bar, everything on one centre line */
+html[data-xmas] .hero{padding-top:clamp(26px,3.4vw,44px)}
+html[data-xmas] .hero .pill{margin-inline:auto}
+@media(max-width:480px){html[data-xmas] .hero .pill{width:fit-content;max-width:min(100%,312px);text-align:left;text-wrap:balance;padding-right:22px}}
 </style>
 </head>
 <body>
@@ -1155,7 +1154,6 @@ html .prem:not(.price-main){padding:26px 20px 24px}
 <main id="main">
 <!-- HERO -->
 <header class="hero">
-  <div class="xhero" aria-hidden="true"><img class="l" src="assets/xmas/corner.webp" fetchpriority="low" alt="" width="400" height="388" decoding="async"><img class="r" src="assets/xmas/corner.webp" fetchpriority="low" alt="" width="400" height="388" decoding="async"></div>
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
     <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">20K <span class="sel g">followers</span></span></span> <span class="r">in just 3 weeks</span> <span class="dim">with reels made from</span> <span class="r">one <span class="sel">prompt</span></span></h1>
