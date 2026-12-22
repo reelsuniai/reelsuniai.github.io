@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="ink" lang="en" data-xmas="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,11 +10,16 @@
 <meta property="og:title" content="The Reel Skill by ReelsUniversity">
 <meta property="og:description" content="Type one line. Claude makes the whole animated reel. Christmas sale: ₹499 until 25 Dec.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0708">
+<meta name="theme-color" content="#8d1119">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8302a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23e8302a'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OpenRunde-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OpenRunde-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/demo6-poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ===== THEMES — pick one in CONFIG.theme ("navy" | "teal" | "indigo"). Red #ff3b3b is the accent in all three. =====
    navy   = split-complementary to red (hue ~225): calm, trustworthy, red CTAs pop
@@ -887,6 +892,170 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
 .rc::after{transition:none}
 .need2 .box.ok2{background:linear-gradient(180deg,rgba(30,136,255,.10),rgba(30,136,255,.03));box-shadow:inset 0 0 0 1px rgba(30,136,255,.45)}
 </style>
+<style>
+/* ===== CHRISTMAS THEME — html[data-xmas]. Remove the attribute to get the normal look back. ===== */
+html[data-xmas]{--gold:#f6cf85;--x-ink2:#dcbfb9;--x-ink3:#c49f99;--ink-2:#f8e9e4;--ink-3:var(--x-ink2);--ink-4:var(--x-ink3);--line:rgba(255,214,190,.12);--line-2:rgba(255,214,190,.2);--red-soft:rgba(255,90,70,.12);scroll-padding-top:70px}
+html[data-xmas]{--x0:#25060a;--x1:#3a0a10;--x2:#2c070c;--xtop:#8e1119;--acc:#ff5b50}
+html[data-xmas]{--bg:var(--x0);--bg-2:var(--x2);--surf-2:var(--x1);--surf-3:var(--x1);--g-top:var(--x1);--g-mid:var(--x0);--g-bot:var(--x0);--code:#170305}
+html[data-xmas] body{background:radial-gradient(90% 760px at 50% 0,var(--xtop),transparent 100%),radial-gradient(70% 900px at 100% 2600px,var(--x1),transparent),radial-gradient(70% 900px at 0 5200px,var(--x1),transparent),var(--x0)}
+html[data-xmas] body::before{opacity:.55}
+
+/* text + surfaces */
+html[data-xmas] :is(.sub,p,.pcard p,.pcard .one,.spotline,.sticky .p small){color:var(--x-ink2)}
+html[data-xmas] .hero .sub span{color:var(--x-ink3)!important}
+html[data-xmas] :is(.sub b,p b){color:#fff}
+html[data-xmas] .hero h1 .r{color:var(--gold);-webkit-text-fill-color:var(--gold);text-shadow:0 0 30px rgba(255,190,90,.35)}
+html[data-xmas] .hero h1 .dim{color:#fff;-webkit-text-fill-color:#fff}
+html[data-xmas] :is(h1,h2) .sel{background:rgba(246,207,133,.13);box-shadow:inset 0 0 0 2px #e9b655;color:#fff6e2;-webkit-text-fill-color:#fff6e2}
+html[data-xmas] :is(h1,h2) .sel:is(.sel)::before,html[data-xmas] :is(h1,h2) .sel:is(.sel)::after{border-color:#e9b655}
+html[data-xmas] :is(.box,.pcard,.pricecard){background:linear-gradient(var(--x1),var(--x2));box-shadow:inset 0 0 0 1px var(--line-2)}
+html[data-xmas] :is(.phone,.sp){background:var(--x2)}
+html[data-xmas] :is(.rcard .vw b,.igdash .num.r,.pcard .bv,.spotline b){color:var(--gold);text-shadow:none}
+html[data-xmas] :is(.offchip,.spotline .pct){color:var(--gold);background:rgba(246,207,133,.1);border-color:rgba(246,207,133,.5);box-shadow:inset 0 0 0 1px rgba(246,207,133,.5)}
+html[data-xmas] .spotline .lto{background:#fff3e0;color:#8a1017;box-shadow:none}
+html[data-xmas] .pcard.main{box-shadow:inset 0 0 0 1.5px #e9b655}
+html[data-xmas] .sticky{background:var(--x1);box-shadow:inset 0 0 0 1px var(--line-2),0 -10px 40px rgba(20,0,2,.6)}
+html[data-xmas] .feat{--acc:#f0c264;--acc-line:rgba(240,194,100,.42);--acc-soft:rgba(240,194,100,.1)}
+html[data-xmas] .feat .ck{border-color:#f0c264;box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23f0c264' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-xmas] .feat .k{color:#f0c264}
+html[data-xmas] .feat .tags span{border-color:rgba(240,194,100,.32);background:rgba(240,194,100,.07);color:#fbead0}
+html[data-xmas] .feat.bonus{background:linear-gradient(#15462c,#0d3320);border-color:rgba(240,194,100,.5)}
+html[data-xmas] .demo .dplay{background:radial-gradient(circle at 35% 30%,#ff9a86,#e3242b 58%,#9d0d16);box-shadow:0 0 0 10px rgba(227,36,43,.22),0 18px 44px -8px rgba(120,0,8,.8)}
+html[data-xmas] .demo .dplay::before{border-color:rgba(227,36,43,.5)}
+html[data-xmas] .demo{box-shadow:0 0 0 1px rgba(246,207,133,.5),0 30px 60px -30px #1a0204}
+html[data-xmas] .rdots .on{background:var(--gold)}
+/* light sections: warm paper with a snowdrift top */
+html[data-xmas] section.lt{background:#fff5ec;color:#2b0a0c}
+html[data-xmas] section.lt :is(h2,h3){color:#3a0a10;-webkit-text-fill-color:#3a0a10}
+html[data-xmas] section.lt h2 .r{color:#b3131d;-webkit-text-fill-color:#b3131d}
+html[data-xmas] section.lt .sel{color:#3a0a10;-webkit-text-fill-color:#3a0a10;background:rgba(233,182,85,.2)}
+html[data-xmas] section.lt :is(.sub,p,.eye,.ok,.ok span){color:#6d4a47}
+html[data-xmas] section.lt .box{background:#fff;box-shadow:inset 0 0 0 1px rgba(120,20,20,.12),0 18px 40px -26px rgba(120,20,20,.4)}
+html[data-xmas] section.lt :is(.step .n){color:#c0151f}
+html[data-xmas] section.lt .spotline>span:last-child,html[data-xmas] section.lt .spotline b{color:#8a1017}
+html[data-xmas] section.lt .spotline .pct{color:#8a1017;background:none;box-shadow:inset 0 0 0 1.5px #8a1017}
+html[data-xmas] section.lt .spotline .lto{background:#8a1017;color:#fff}
+
+/* buttons */
+html[data-xmas] .buy{border-radius:999px}
+html[data-xmas] .buy{background:linear-gradient(#ff7a6c,#ee2a2e 52%,#c3121b);box-shadow:inset 0 0 0 1.5px #ffd68f,inset 0 -3px 6px rgba(110,0,0,.35),0 0 0 6px rgba(255,205,130,.1),0 14px 40px -8px rgba(255,60,50,.75)}
+
+/* snow: two tiled layers that only move with transform (cheap on phones) */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:0}
+.snow::before,.snow::after{content:"";position:absolute;left:0;right:0;top:-240px;bottom:0;background-repeat:repeat;background-size:240px 240px;animation:xsnow 14s linear infinite}
+.snow::before{opacity:.75;background-image:radial-gradient(circle at 30px 40px,#fff 1.6px,transparent 2.4px),radial-gradient(circle at 130px 90px,#fff 2.4px,transparent 3.4px),radial-gradient(circle at 210px 180px,#fff 1.4px,transparent 2.2px),radial-gradient(circle at 80px 200px,#fff 2px,transparent 3px)}
+.snow::after{opacity:.4;animation-duration:23s;background-size:240px 240px;background-image:radial-gradient(circle at 60px 120px,#fff 1.1px,transparent 1.8px),radial-gradient(circle at 180px 30px,#fff 1.2px,transparent 2px),radial-gradient(circle at 110px 160px,#fff 1px,transparent 1.7px),radial-gradient(circle at 225px 100px,#fff 1.3px,transparent 2px),radial-gradient(circle at 12px 215px,#fff 1.2px,transparent 1.9px)}
+@keyframes xsnow{to{transform:translate3d(0,240px,0)}}
+.pricecard,.close2 .cp{position:relative;overflow:hidden}
+.pricecard>*:not(.snow),.price-main>*:not(.snow),.cp>*:not(.snow){position:relative;z-index:1}
+
+/* top offer bar */
+.xbar{position:sticky;top:0;z-index:60;color:#fff;background:radial-gradient(60% 160% at 50% 0,#c3202a,transparent),#7d0d16}
+.xbar .in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:auto;padding:9px 44px 13px 14px;font:600 14px var(--font);white-space:nowrap}
+.xbar .in b{color:#ffdf9c;font-size:17px;font-weight:700}
+.xbar .go{border-radius:999px;padding:9px 15px;font:700 14px var(--font);text-decoration:none;box-shadow:inset 0 0 0 1px #fff0c8}
+.xbar .x{position:absolute;z-index:3;right:4px;top:50%;transform:translateY(-54%);width:40px;height:44px;border:0;background:none;color:#fff;font:400 22px/1 var(--font);opacity:.8;cursor:pointer}
+.xbar .drift{position:absolute;left:0;right:0;bottom:-7px;width:100%;height:15px;z-index:1;display:block}
+.xt{display:inline-flex;align-items:center}
+.xbar .xt{background:#160204;border-radius:9px;padding:6px 9px;font:700 16px/1 var(--mono);box-shadow:inset 0 0 0 1px rgba(255,214,150,.35);font-variant-numeric:tabular-nums}
+.xbar .xt small{display:none}.xbar .xt u{text-decoration:none;opacity:.6;margin:0 2px}
+@media(max-width:480px){.xbar .in{gap:8px;padding-left:12px;padding-right:36px;font-size:13px}.xbar .go{padding:9px 12px}.xbar .hs{display:none}.xbar .x{right:0;width:36px}}
+
+/* hero decorations */
+.hero{position:relative}
+.xhero{position:absolute;inset:0 0 auto;height:900px;overflow:hidden;pointer-events:none;z-index:-1}
+
+html[data-xmas] .big small{-webkit-text-fill-color:var(--x-ink2)}
+/* countdown box (offer card + pricing card) */
+.xclock{margin:22px 0 0;padding:15px 10px 14px;border-radius:18px;background:#120204;box-shadow:inset 0 0 0 1px rgba(246,207,133,.32);text-align:center}
+.xclock>span{display:block;font:600 14px var(--font);color:var(--gold);margin-bottom:9px}
+.xclock .xt{justify-content:center;gap:4px;font:700 clamp(33px,9.6vw,46px)/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums}
+.xclock .xt i{font-style:normal;min-width:1.55em;display:inline-block}
+.xclock .xt small{display:block;font:500 13px var(--font);color:var(--x-ink3);margin-top:8px}
+.xclock .xt u{text-decoration:none;align-self:flex-start;opacity:.45}
+.price-main .xclock{margin:4px 0 20px}
+html[data-xmas] .pcmp .new b{display:block}
+
+html[data-xmas] .xoffer .xart{width:min(300px,76vw);margin-bottom:-34px}
+html[data-xmas] .xoffer .card{padding-top:52px}
+@media(prefers-reduced-motion:reduce){.snow::before,.snow::after,.tw{animation:none}}
+/* --- polish --- */
+.xt i{font-style:normal}
+.xclock{container-type:inline-size}
+.xclock .xt,html[data-xmas] .xclock .xt{font-size:clamp(26px,12.4cqw,46px)}
+.xclock .xt i{min-width:1.5em}
+.xbar .drift{height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='15'%3E%3Cpath d='M0 9Q25 1 52 7T104 6T160 8T214 5T268 8T322 5T372 7T400 9V15H0Z' fill='%23cfd9f2'/%3E%3Cpath d='M0 11Q34 5 66 10T132 8T196 11T258 8T318 11T400 11V15H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x}
+html[data-xmas] .sprog{background:#f0c264}
+html[data-xmas] .tl>div.now{background:linear-gradient(160deg,#f03a38,#a80f18);box-shadow:inset 0 0 0 1px rgba(255,214,150,.5),0 20px 50px -16px rgba(255,60,50,.5)}
+html[data-xmas] .need2 .box.ok2{background:linear-gradient(#15462c,#0d3320);box-shadow:inset 0 0 0 1px rgba(240,194,100,.45)}
+html[data-xmas] .rc.on{box-shadow:0 0 0 1px rgba(246,207,133,.5),0 30px 70px -20px #120103}
+html[data-xmas] .tl .now p{color:#ffece9}
+.price-main .xclock{margin-top:16px}
+
+/* ===== calm pass: soft light, gold kept for prices ===== */
+html[data-xmas]{--x0:#160809;--x1:#251012;--x2:#1b0b0d;--xtop:#4a0d12;--x-ink2:#c9b7b4;--x-ink3:#a99693;--acc:#ff4d43}
+html[data-xmas] body{background:
+ radial-gradient(90% 620px at 50% 0,rgba(150,20,28,.5),transparent),
+ radial-gradient(70% 900px at 100% 3600px,rgba(130,20,26,.16),transparent),
+ radial-gradient(70% 900px at 0 8500px,rgba(130,20,26,.16),transparent),
+ radial-gradient(80% 900px at 50% 14500px,rgba(130,20,26,.18),transparent),#160809}
+html[data-xmas] body::before{opacity:.3}
+/* prices: soft gold */
+html[data-xmas] :is(.big,.pcmp .new b){background:none;color:#f8dca4;-webkit-text-fill-color:#f8dca4}
+html[data-xmas] .hero h1 .r{text-shadow:none}
+html[data-xmas] :is(h1,h2) .sel{background:rgba(50,4,8,.4);box-shadow:inset 0 0 0 1.5px #dcae5c}
+html[data-xmas] :is(h1,h2) .sel:is(.sel)::before,html[data-xmas] :is(h1,h2) .sel:is(.sel)::after{width:7px;height:7px;background:#f6dfae;border-color:#b57a2a;border-width:1px}
+html[data-xmas] section.lt .sel{background:rgba(240,190,95,.18);box-shadow:inset 0 0 0 1.5px #d79a3a}
+/* surfaces */
+html[data-xmas] :is(.box,.pcard,.pricecard,.rcard){background:linear-gradient(#231012,#1a0b0d);box-shadow:inset 0 0 0 1px rgba(255,220,210,.09)}
+html[data-xmas] .pcard.main{box-shadow:inset 0 0 0 1.5px #dcae5c}
+html[data-xmas] .feat.bonus{background:linear-gradient(#231012,#1a0b0d);box-shadow:inset 0 0 0 1px rgba(240,194,100,.4)}
+html[data-xmas] .tl>div.now{background:linear-gradient(150deg,#d3302c,#8f1018);box-shadow:inset 0 1px 0 rgba(255,214,170,.35)}
+html[data-xmas] .need2 .box.ok2{background:linear-gradient(#231012,#1a0b0d);box-shadow:inset 0 0 0 1px rgba(240,194,100,.4)}
+html[data-xmas] .pill{background:rgba(30,6,9,.7);border-color:rgba(255,214,160,.22)}
+html[data-xmas] .stats{background:rgba(40,4,8,.4);box-shadow:inset 0 0 0 1px rgba(255,196,150,.16)}
+html[data-xmas] .demo{box-shadow:0 0 0 1.5px #dcae5c,0 26px 44px -26px rgba(16,0,2,.9)}
+html[data-xmas] .buy{background:linear-gradient(#fb6455,#e42a2b 50%,#bb1119);box-shadow:inset 0 0 0 1.5px #f0c77c,inset 0 -4px 8px -3px rgba(90,0,4,.5),0 12px 24px -10px rgba(16,0,2,.8)}
+html[data-xmas] .buy::before{opacity:.6}
+/* offer bar */
+html[data-xmas] .xbar{background:#8d1119}
+.xbar .go{background:linear-gradient(#fff0c4,#eebf62 60%,#d49a3c);color:#431004;box-shadow:0 4px 10px -4px rgba(30,0,2,.6)}
+.xbar .xt{background:#210306;box-shadow:inset 0 0 0 1px rgba(255,214,170,.22)}
+html[data-xmas] .xbar .drift{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='15'%3E%3Cpath d='M0 7Q100 -4 200 7T400 7V15H0Z' fill='%23f0c4bd'/%3E%3Cpath d='M0 10Q50 4 100 10T200 10T300 10T400 10V15H0Z' fill='%23fff'/%3E%3C/svg%3E")}
+/* pine corners */
+html[data-xmas] .hero{padding-top:clamp(80px,8vw,100px)}
+html[data-xmas] .hero h1 .dim{position:relative;z-index:1}
+.xhero img{position:absolute;top:-8px;width:clamp(80px,13vw,180px);height:auto}
+.xhero img.l{left:-10px}.xhero img.r{right:-10px;transform:scaleX(-1)}
+.pricecard .snow,.price-main .snow,.cp .snow{opacity:.35}
+/* countdown */
+html[data-xmas] .xclock{background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,214,170,.14);padding:14px 12px}
+html[data-xmas] .xclock .xt{display:flex;justify-content:center;gap:6px;font:700 clamp(26px,10.5cqw,40px)/1 var(--font);letter-spacing:-.03em}
+html[data-xmas] .xclock .xt i{flex:1;min-width:0;max-width:92px}
+html[data-xmas] .xclock .xt i>span{display:block;padding:10px 0;border-radius:10px;color:#ffe9b8;background:#3a1014;box-shadow:inset 0 1px 0 rgba(255,205,170,.28),0 4px 8px -4px rgba(8,0,1,.7)}
+html[data-xmas] .xclock .xt small{letter-spacing:0;color:#e6cbc3;margin-top:8px}
+html[data-xmas] .xclock .xt u{display:none}
+/* light sections */
+html[data-xmas] section.lt{background:#fff6ec}
+html[data-xmas] section.lt .box{background:#fff;box-shadow:inset 0 0 0 1px rgba(160,60,20,.12),0 18px 30px -22px rgba(120,30,10,.45)}
+/* bottom bar: one line on small phones */
+html[data-xmas] .sticky{background:#211012;box-shadow:inset 0 0 0 1px rgba(255,214,170,.2),0 12px 30px rgba(16,0,2,.6)}
+.sticky .p{min-width:0}.sticky .p small,.sticky .buy{white-space:nowrap}.sticky .buy{flex:none}
+@media(max-width:420px){html[data-xmas] .sticky .buy{padding:11px 14px;font-size:14px}.sticky .p small{font-size:11px}}
+html[data-xmas] footer.ref{color:var(--x-ink3)}
+/* ===== performance: nothing animates unless it is on screen; weak phones get the still version ===== */
+.xbar .xt{font:700 15px/1 var(--font);letter-spacing:.01em}
+.snow::before,.snow::after{animation-play-state:paused}
+.snow.on::before,.snow.on::after{animation-play-state:running;will-change:transform}
+.buy.off::after{animation-play-state:paused;will-change:auto}
+.lite .snow::before,.lite .snow::after{animation:none;will-change:auto}
+.lite .buy::after{display:none}
+.lite .hero h1 .r,.lite .vw b,.lite .num{text-shadow:none!important}
+.xbar{contain:layout style}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+/* top of the page shows at once, no fade-in wait */
+.hero .rv{opacity:1;transform:none;transition:none}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -902,9 +1071,15 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
   </div>
 </div>
 
+
+<!-- CHRISTMAS OFFER BAR (disappears by itself when the sale ends) -->
+<div class="xbar" id="xbar" data-ptimer><div class="in"><span><b data-price>₹499</b> <span class="hs">for all 3 styles, </span>ends in</span><span class="xt" data-xt></span><a class="go" data-buy href="#">Get it →</a></div><button class="x" id="xbarX" type="button" aria-label="Close offer bar">×</button>
+<span class="drift" aria-hidden="true"></span></div>
+
 <main id="main">
 <!-- HERO -->
 <header class="hero">
+  <div class="xhero" aria-hidden="true"><img class="l" src="assets/xmas/corner.webp" fetchpriority="low" alt="" width="400" height="388" decoding="async"><img class="r" src="assets/xmas/corner.webp" fetchpriority="low" alt="" width="400" height="388" decoding="async"></div>
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
     <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">20K <span class="sel g">followers</span></span></span> <span class="r">in just 3 weeks</span> <span class="dim">with reels made from</span> <span class="r">one <span class="sel">prompt</span></span></h1>
@@ -951,7 +1126,7 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
           <li>It's exactly what I use on @reelsuniai, not a theory about what might work.</li>
         </ul>
       </div>
-      <div class="pricecard">
+      <div class="pricecard"><span class="snow" aria-hidden="true"></span>
         <span class="offchip" data-offchip>CHRISTMAS OFFER · 50% OFF</span>
         <div class="was" data-was>Regular <s data-reg>₹999</s></div>
         <div class="big" data-price>₹499</div>
@@ -1123,13 +1298,13 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
   <div class="wrap c">
     <span class="eye rv">Get it</span>
     <h2 class="rv">One price. <span class="r">Yours to <span class="sel g">keep</span>.</span></h2>
-    <div class="box price-main rv">
+    <div class="box price-main rv"><span class="snow" aria-hidden="true"></span>
       <div class="head">
         <span class="offchip" data-offchip>CHRISTMAS OFFER · 50% OFF</span>
         <div class="was" data-was>Regular price <s data-reg>₹999</s></div>
         <div class="big"><span data-price>₹499</span><small>pay once</small></div>
       </div>
-      <div class="ptimer" data-ptimer>⏰ Christmas price ends in <span class="timer" data-timer></span></div>
+      <div class="xclock" data-ptimer><span>Christmas price ends in</span><div class="xt" data-xt></div></div>
       <ul class="ticks">
         <li><span><b>All 3 styles</b>: classic, 3D, illustrated</span></li>
         <li>The full reel skill: scenes, captions, sound</li>
@@ -1227,7 +1402,7 @@ html.lowend .rc.pl,html.lowend .rc.pr{transform:scale(.86)}
         <p class="sub">Grow your page, grow your business, or just make videos that finally look as good as your ideas. Your first reel can be up tonight.</p>
         <ul class="cl mini2"><li>3 styles, one price</li><li>Instant download</li><li>7-day money-back guarantee</li></ul>
       </div>
-      <div class="cp">
+      <div class="cp"><span class="snow" aria-hidden="true"></span>
         <div class="was" data-was>Regular <s data-reg>₹999</s></div>
         <div class="big" data-price>₹499</div>
         <a class="buy" data-buy href="#">Get the skill →</a>
@@ -1285,7 +1460,7 @@ const CONFIG = {
   recentBuyers: [],
   instagramDM: "https://ig.me/m/reelsuniai",
   /* Demo video above the reels. Put the file in assets/ e.g. "assets/demo.mp4" (+ optional poster). */
-  demoVideo: "assets/demo6-1080.mp4", demoVideoSmall: "assets/demo6-720.mp4", demoPoster: "assets/demo6-poster.jpg", demoLength: "24s",
+  demoVideo: "assets/demo6-1080.mp4", demoVideoSmall: "assets/demo6-720.mp4", demoPoster: "assets/demo6-poster.webp", demoLength: "24s",
   /* Instagram dashboard card (copy from Insights). Leave a field "" to hide that line. */
   dash: { handle:"@reelsuniai", range:"Last 30 days", views:"4,000,000+", viewsChange:"", from:"", to:"",
           followers:"20,000+", followersChange:"", net:"", netLabel:"in 30 days", date:"" },
@@ -1337,6 +1512,8 @@ const CONFIG = {
   const n = navigator, android = /Android/i.test(n.userAgent);
   window.LOWEND = android && ((n.deviceMemory || 8) <= 4 || (n.hardwareConcurrency || 8) <= 4);
   if (window.LOWEND) document.documentElement.classList.add("lowend");
+  /* any phone that is weak, saving data, or asked for less motion: still version of the Christmas effects */
+  if (window.LOWEND || window.LOWDATA || (n.deviceMemory || 8) <= 3 || (n.hardwareConcurrency || 8) <= 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("lite");
 })();
 
 /* ---------------- logic ---------------- */
@@ -1454,9 +1631,29 @@ const miniTick = () => {
   const ms = Math.max(0, END - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sc = Math.floor(ms / 1e3) % 60;
   const txt = d ? `${d}d ${pad(h)}h ${pad(m)}m` : `${pad(h)}:${pad(m)}:${pad(sc)}`;
   document.querySelectorAll("[data-mtimer]").forEach(e => e.textContent = txt);
-  const sm = $("#stickyMsg"); if (sm) sm.textContent = `⏰ Price goes up in ${txt}`;
+  const sm = $("#stickyMsg"); if (sm) sm.textContent = `Price goes up in ${txt}`;
 };
 miniTick(); setInterval(miniTick, 1000);
+
+/* snow + button shine run only while visible */
+if (!document.documentElement.classList.contains("lite")){
+  const vis = new IntersectionObserver(es => es.forEach(e => { const t = e.target; if (t.classList.contains("snow")) t.classList.toggle("on", e.isIntersecting); else t.classList.toggle("off", !e.isIntersecting); }), {rootMargin:"60px"});
+  $$(".snow,.buy").forEach(e => vis.observe(e));
+}
+/* ---- Christmas countdowns + offer bar ---- */
+(function(){
+  const els = [...document.querySelectorAll("[data-xt]")], names = ["days", "hours", "mins", "secs"];
+  els.forEach(e => e.innerHTML = names.map(n => `<i><span>00</span><small>${n}</small></i>`).join("<u>:</u>"));
+  const cells = els.map(e => [...e.querySelectorAll("i>span")]);
+  const run = () => {
+    const ms = Math.max(0, END - Date.now()), v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+    cells.forEach(c => c.forEach((s, i) => { const t = pad(v[i]); if (s.textContent !== t) s.textContent = t; }));
+  };
+  if (live){ run(); setInterval(() => { if (!document.hidden) run(); }, 1000); document.addEventListener("visibilitychange", run); }
+  const b = $("#xBack"); if (b) b.textContent = new Date(END + 6e4).toLocaleDateString("en-IN", {day:"numeric", month:"short", timeZone:"Asia/Kolkata"});
+  const x = $("#xbarX"); if (x) x.onclick = () => $("#xbar").remove();
+})();
+
 
 /* real purchase pop-ups (only if you add buyers in CONFIG.recentBuyers) */
 (function(){
