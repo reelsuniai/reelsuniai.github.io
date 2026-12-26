@@ -1131,6 +1131,7 @@ html[data-xmas] .hero{padding-top:clamp(26px,3.4vw,44px)}
 html[data-xmas] .hero .pill{margin-inline:auto}
 @media(max-width:480px){html[data-xmas] .hero .pill{width:fit-content;max-width:min(100%,312px);text-align:left;text-wrap:balance;padding-right:22px}}
 [hidden]{display:none!important}
+@media(max-width:560px){html[data-look] .rcard .vw{gap:3px;padding:0;white-space:nowrap}html[data-look] .rcard .vw b{font-size:clamp(15px,4.5vw,18px)}html[data-look] .rcard .vw span{font-size:11px;margin-left:0}}
 /* ===== BLUE + WHITE LOOK: html[data-look="blue"]. Remove the attribute to get the Christmas red back. ===== */
 html[data-look="blue"][data-xmas]{--L-ink:#0a1633;--L-txt:#4a5977;--L-dim:#66748f;--L-b:#1f5eff;--L-line:rgba(20,60,150,.12);
  --acc:#1f5eff;--red:#1f5eff;--green:#1f5eff;--gold:#0a1633;--ink:#0a1633;--x-ink2:#4a5977;--x-ink3:#66748f;--ink-2:#33415f;--ink-3:#4a5977;--ink-4:#66748f;--line:var(--L-line);--line-2:rgba(20,60,150,.18);
@@ -1655,7 +1656,8 @@ const CONFIG = {
   reels: [
     { id:"DgReJ9VywLT", title:"Stop paying for Higgsfield", views:"140K", saves:"", comments:"", follows:"" },
     /* video/cover live in assets/reels/<id>.mp4 / .jpg. Fill saves, comments, follows from each reel's Insights. */
-    { id:"", k:"top1", video:"assets/reels/top1.mp4", cover:"assets/reels/top1.jpg", title:"Top reel", views:"180K", saves:"", comments:"", follows:"" },
+    { id:"", k:"top1", video:"assets/reels/top1.mp4", cover:"assets/reels/top1.jpg", title:"Top reel", views:"380K+", saves:"", comments:"", follows:"" },
+    { id:"", k:"gemini", video:"assets/reels/gemini.mp4", cover:"assets/reels/gemini.jpg", title:"Free reels with Gemini", views:"450K", saves:"", comments:"", follows:"" },
     { id:"", k:"top2", video:"assets/reels/top2.mp4", cover:"assets/reels/top2.jpg", title:"Reel", views:"1.7M", saves:"", comments:"", follows:"" },
     { id:"Dfpe1dpSizS", title:"Free Opus Clip alternative", views:"150K",  saves:"", comments:"", follows:"" },
     { id:"", video:"assets/reels/nomad.mp4", cover:"assets/reels/nomad.jpg", title:"3D explainer", views:"", saves:"", comments:"", follows:"" },
@@ -1765,7 +1767,7 @@ const phone = (r, badge) => `<a class="phone" style="--poster:url('${esc(csrc(r)
 (function(){
   const g = $("#rcards"); if (!g) return;
   const line = (v, l) => v ? `<div><b>${esc(v)}</b>${l}</div>` : "";
-  g.innerHTML = ["top2", "top1", "DgReJ9VywLT"].map(id => CONFIG.reels.find(r => r.id === id || r.k === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
+  g.innerHTML = ["top2", "top1", "gemini"].map(id => CONFIG.reels.find(r => r.id === id || r.k === id)).filter(Boolean).map((r, i) => `<div class="box rcard rv" style="--d:${i * .07}s">${phone(r, false)}
     <div class="vw"><b>${esc(r.views || "–")}</b><span>views</span></div>
     ${(r.saves || r.comments || r.follows) ? `<div class="st">${line(r.saves, "saves")}${line(r.comments, "comments")}${line(r.follows, "follows")}</div>` : ""}</div>`).join("");
 })();
