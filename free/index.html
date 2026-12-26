@@ -95,6 +95,16 @@ const CONFIG = {
      ─────────────────────────────────────────────────────────────────────── */
   links: [
     {
+      featured: true,
+      badge: "New free guide",
+      label: "Gemini Reels Guide",
+      desc:  "Make animated videos with Gemini and free skills. Tap to swipe through the guide",
+      owner: "7 pages · reelsuniai",
+      icon:  "spark",
+      slides: [1,2,3,4,5,6,7].map(n => "guides/gemini-reels/p-" + n + ".jpg"),
+      pdf:   "guides/gemini-reels/Gemini_Reels_Guide.pdf"
+    },
+    {
       label: "Echo Dot Assist",
       desc:  "Turn an old Amazon Echo into a private voice assistant for Home Assistant: no Alexa, no cloud",
       owner: "Gamer92000",
@@ -110,7 +120,6 @@ const CONFIG = {
       pdf:   "guides/antigravity-video-editor/Antigravity_AI_Video_Editor_Playbook.pdf"
     },
     {
-      featured: true,
       badge: "Free guide",
       label: "Let Claude Call You (Free Guide)",
       desc:  "Connect Claude Code to Bland so Claude phones your mobile. Tap to swipe through the guide",
@@ -1001,7 +1010,7 @@ html.no-intro .in, html.no-intro .links > li, html.no-intro .fade { animation: n
   /* A card that opens to show a copyable prompt instead of linking out. */
   function promptCard(link, i) {
     const wrap = el("div", "promptwrap");
-    const btn = el("button", "tile tile--prompt");
+    const btn = el("button", "tile tile--prompt" + (link.featured ? " tile--featured" : ""));
     btn.type = "button";
     const pid = "prompt-" + i;
     btn.setAttribute("aria-expanded", "false");
