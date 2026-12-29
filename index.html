@@ -1242,6 +1242,21 @@ html[data-look="blue"][data-xmas] .demo .dlab{background:rgba(10,22,51,.86)}
 html[data-look="blue"][data-xmas] .xbar :is(.snow,.drift),html[data-look="blue"][data-xmas] .xbar::before,html[data-look="blue"][data-xmas] .prem>.snow{display:none!important}
 html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 </style>
+<style>
+/* reel grid */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(1080px,100% - 32px);margin:28px auto 0;padding-bottom:24px}
+.vc{position:relative;display:block;padding:0;border:0;width:100%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0b0f1c;color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 18px 40px -16px rgba(20,40,110,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.vc:nth-child(2n){top:24px}.vc:active{transform:scale(.97)}.vc:focus-visible{outline:3px solid #2f5bff;outline-offset:3px}
+.vc img,.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vc video{opacity:0}.vc video.rdy{opacity:1}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 25% 52%,rgba(0,0,0,.88));transition:opacity .3s}
+.vd,.vp,.vt{position:absolute;z-index:2;transition:opacity .3s}
+.vd{left:12px;top:12px;padding:5px 11px;border-radius:99px;background:rgba(10,12,20,.72);font:600 13px/1.2 var(--font)}
+.vp{left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}.vp svg{width:25px;fill:#1f4fff;margin-left:2px}
+.vt{left:14px;right:12px;bottom:15px;font:650 16px/1.25 var(--font);letter-spacing:-.01em;text-wrap:balance}.vt em{display:table;font:700 12px/1.2 var(--font);margin-bottom:7px;padding:4px 9px;border-radius:99px;background:#1f4fff;color:#fff}
+.vc.on .vp,.vc.on .vt,.vc.on .vd,.vc.on::after{opacity:0}
+.vhint{text-align:center;margin:24px 16px 34px;font-size:16px}
+@media(min-width:760px){.vgrid{grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:30px}.vc:nth-child(n){top:0}.vc:nth-child(3n+2){top:30px}.vt{font-size:20px;left:20px;bottom:20px}.vp{width:68px;height:68px;margin:-34px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1294,11 +1309,10 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
   </div>
   <div class="wrap c" style="margin-top:72px">
     <span class="eye rv">Made with this skill</span>
-    <h2 class="rv">Make reels <span class="r">like <span class="sel">this</span>.</span></h2>
-    <p class="sub rv">Swipe to see more. Tap a reel for sound.</p>
+    <h2 class="rv">Watch what it <span class="r"><span class="sel">makes</span>.</span></h2>
   </div>
-  <div class="rshow rv" id="rshow"><button class="rsa l" type="button" aria-label="Previous reel">‹</button><div class="rtrack" id="rtrack"></div><button class="rsa r" type="button" aria-label="Next reel">›</button></div>
-  <div class="rdots" id="rdots"></div>
+  <div class="vgrid" id="vgrid"></div>
+  <p class="vhint">Tap a reel to play it with sound</p>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -2049,45 +2063,27 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
   document.querySelectorAll(".wall").forEach(w => io.observe(w));
 })();
 
-/* reel showcase */
+/* reel grid: tap to play with sound. [file, title, views (or "")]. Cover = assets/reels/g-<file>.jpg */
 (function(){
-  const tr = $("#rtrack"); if (!tr) return;
-  const R = "assets/reels/";
+  const g = $("#vgrid"); if (!g) return;
   const L = [
-    ["shorts","Classic","",1],["nomad","3D","",1],["howto2","Classic","",1],["top2","3D","",1],["magnitude","3D","",1],
-    ["Dfpe1dpSizS","Classic",""],["keyboard","3D","",1],["top1","3D","",1],["DgReJ9VywLT","Classic",""],["elon","3D","",1],
-    ["Dfn6Kg0Sr1x","Classic",""],["gta3d","3D",""],["3d","3D",""]];
-  tr.innerHTML = L.map(([k,ty,v,hq]) => { const b = hq ? R + "sc-" + k : R + k;
-    return `<div class="rc" style="background-image:url('${b}.jpg')" data-v="${b}.mp4" data-a="${hq ? 1 : ""}"><span class="mw"><i></i>Made with the <b>${ty}</b> skill</span>${hq ? '<span class="snd">🔇</span>' : ""}</div>`; }).join("");
-  const cs = [...tr.children], dots = $("#rdots"); dots.innerHTML = cs.map(() => "<i></i>").join(""); const ds = [...dots.children];
-  let cur = -1, sound = false;
-  const vidOf = c => { let v = c.querySelector("video"); if (!v){ v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = c.dataset.v; v.addEventListener("playing", () => v.classList.add("on")); c.prepend(v); } return v; };
-  const setSnd = c => { const s = c.querySelector(".snd"); if (s) s.textContent = sound ? "🔊" : "🔇"; };
-  const activate = i => { if (i === cur) return; cs.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video");
-      if (j !== i && v){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute("src"); v.load(); v.remove(); } } });
-    cur = i; const c = cs[i], v = vidOf(c); v.muted = !(sound && c.dataset.a); setSnd(c); tryPlay(v);
-    if (cs[i + 1] && !window.LOWEND) vidOf(cs[i + 1]).preload = "metadata"; };
-  const tryPlay = v => { const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); }); clearTimeout(tryPlay.t); tryPlay.t = setTimeout(() => { if (v.paused && v.isConnected && vis){ v.muted = true; v.play().catch(() => {}); } }, 1200); };
-  let vis = false;
-  const unlock = () => { const c = cs[cur], v = c && c.querySelector("video"); if (v && v.paused && vis) v.play().catch(() => {}); };
-  addEventListener("touchend", unlock, {passive:true}); tr.addEventListener("touchstart", unlock, {passive:true});
-  let raf = 0, settle = 0, cen = [], cw = 1; const lite = !!window.LOWEND;
-  const measure = () => { cen = cs.map(c => c.offsetLeft + c.offsetWidth / 2); cw = cs[0].offsetWidth + 16; };
-  const paint = () => { raf = 0; const m = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9;
-    for (let j = 0; j < cs.length; j++){ const dd = cen[j] - m, ad = Math.abs(dd); if (ad < bd){ bd = ad; best = j; }
-      if (ad > cw * 2.2) continue; const d = Math.max(-1, Math.min(1, dd / cw)), a = Math.abs(d);
-      cs[j].style.transform = a < .03 ? "none" : lite ? `scale(${(1 - .12 * a).toFixed(3)})` : `perspective(900px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - .12 * a).toFixed(3)})`;
-      cs[j].style.opacity = (1 - .55 * a).toFixed(3); }
-    ds.forEach((x, j) => x.classList.toggle("on", j === best)); return best; };
-  const pick = () => activate(paint());
-  tr.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); clearTimeout(settle); settle = setTimeout(pick, 120); }, {passive:true});
-  addEventListener("resize", () => { measure(); paint(); }, {passive:true}); measure(); paint();
-  const go = i => { const c = cs[Math.max(0, Math.min(cs.length - 1, i))]; tr.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2, behavior: "smooth"}); };
-  cs.forEach((c, j) => c.addEventListener("click", () => { if (j !== cur) return go(j); if (!c.dataset.a) return; sound = !sound; const v = vidOf(c); v.muted = !sound; setSnd(c); if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }));
-  document.querySelector(".rsa.l").addEventListener("click", () => go(cur - 1)); document.querySelector(".rsa.r").addEventListener("click", () => go(cur + 1));
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); vidOf(cs[0]); if (!lite) vidOf(cs[1]).preload = "metadata"; } }, {rootMargin:"900px 0px"}).observe(tr);
-  /* only run while on screen */
-  new IntersectionObserver(es => es.forEach(e => { const c = cs[cur]; const v = c && c.querySelector("video"); vis = e.isIntersecting; if (e.isIntersecting){ if (cur < 0) pick(); else if (v) tryPlay(v); } else if (v) v.pause(); }), {threshold:.25}).observe(tr);
+    ["top2", "China just killed Higgsfield", "1.7M views", "0:26"],
+    ["keyboard", "How does your keyboard know what you meant?", "", "0:30"],
+    ["magnitude", "Can your PC run a giant AI model?", "", "0:29"],
+    ["top1", "Claude just killed Instagram", "380K+ views", "0:30"],
+    ["elon", "What is Elon building in Texas?", "", "0:30"],
+    ["nomad", "What if the internet went down?", "", "0:29"]];
+  g.innerHTML = L.map(([k, t, v, d]) => `<button type="button" class="vc" data-k="${k}" aria-label="Play reel: ${t}"><img src="assets/reels/g-${k}.jpg" alt="" loading="lazy" width="540" height="960"><span class="vd">${d}</span><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></span><span class="vt">${v ? `<em>${v}</em>` : ""}${t}</span></button>`).join("");
+  const cs = [...g.children], stop = c => { const v = c.querySelector("video"); if (v) v.pause(); c.classList.remove("on"); };
+  cs.forEach(c => c.addEventListener("click", () => {
+    if (c.classList.contains("on")) return stop(c);
+    cs.forEach(x => x !== c && stop(x));
+    let v = c.querySelector("video");
+    if (!v){ v = document.createElement("video"); v.playsInline = true; v.setAttribute("playsinline", ""); v.src = `assets/reels/sc-${c.dataset.k}.mp4`;
+      v.addEventListener("playing", () => v.classList.add("rdy")); v.addEventListener("ended", () => { stop(c); v.classList.remove("rdy"); }); c.insertBefore(v, c.children[1]); }
+    c.classList.add("on"); v.play().catch(() => stop(c));
+  }));
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) cs.forEach(stop); })).observe(g);
 })();
 </script>
 </body>
