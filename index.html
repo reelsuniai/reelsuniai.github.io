@@ -1312,7 +1312,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
     <h2 class="rv">Watch what it <span class="r"><span class="sel">makes</span>.</span></h2>
   </div>
   <div class="vgrid" id="vgrid"></div>
-  <p class="vhint">Tap a reel to play it with sound</p>
+  <p class="vhint">Tap a reel to play it</p>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -2066,20 +2066,28 @@ document.querySelectorAll('.rv').forEach(el => { if (el.style.getPropertyValue('
 /* reel grid: tap to play with sound. [file, title, views (or "")]. Cover = assets/reels/g-<file>.jpg */
 (function(){
   const g = $("#vgrid"); if (!g) return;
-  const L = [
-    ["top2", "China just killed Higgsfield", "1.7M views", "0:26"],
-    ["keyboard", "How does your keyboard know what you meant?", "", "0:30"],
-    ["magnitude", "Can your PC run a giant AI model?", "", "0:29"],
-    ["top1", "Claude just killed Instagram", "380K+ views", "0:30"],
-    ["elon", "What is Elon building in Texas?", "", "0:30"],
-    ["nomad", "What if the internet went down?", "", "0:29"]];
-  g.innerHTML = L.map(([k, t, v, d]) => `<button type="button" class="vc" data-k="${k}" aria-label="Play reel: ${t}"><img src="assets/reels/g-${k}.jpg" alt="" loading="lazy" width="540" height="960"><span class="vd">${d}</span><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></span><span class="vt">${v ? `<em>${v}</em>` : ""}${t}</span></button>`).join("");
+  const L = [ /* last item 1 = full reel with sound (sc- file), 0 = 5s silent clip */
+    ["keyboard", "How does your keyboard know what you meant?", "18M views", "0:30", 1],
+    ["elon", "What is Elon building in Texas?", "7M views", "0:30", 1],
+    ["top2", "China just killed Higgsfield", "1.7M views", "0:26", 1],
+    ["gemini", "Free reels with Gemini", "790K views", "0:05", 0],
+    ["top1", "Claude just killed Instagram", "380K+ views", "0:30", 1],
+    ["Dfpe1dpSizS", "Free Opus Clip alternative", "150K views", "0:05", 0],
+    ["DgReJ9VywLT", "Stop paying for Higgsfield", "140K views", "0:05", 0],
+    ["nomad", "What if the internet went down?", "30K views", "0:29", 1],
+    ["shorts", "Make viral animated shorts", "", "0:23", 1],
+    ["howto2", "Everyone's posting AI-animated reels", "", "0:30", 1],
+    ["magnitude", "Can your PC run a giant AI model?", "", "0:29", 1],
+    ["gta3d", "GTA 6 is live. This clips it for you", "", "0:05", 0],
+    ["3d", "How does your screen feel your finger?", "", "0:05", 0],
+    ["Dfn6Kg0Sr1x", "Full movie scenes, free", "", "0:05", 0]];
+  g.innerHTML = L.map(([k, t, v, d, hq]) => `<button type="button" class="vc" data-k="${hq ? "sc-" : ""}${k}" aria-label="Play reel: ${t}"><img src="assets/reels/g-${k}.jpg" alt="" loading="lazy" width="540" height="960"><span class="vd">${d}</span><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></span><span class="vt">${v ? `<em>${v}</em>` : ""}${t}</span></button>`).join("");
   const cs = [...g.children], stop = c => { const v = c.querySelector("video"); if (v) v.pause(); c.classList.remove("on"); };
   cs.forEach(c => c.addEventListener("click", () => {
     if (c.classList.contains("on")) return stop(c);
     cs.forEach(x => x !== c && stop(x));
     let v = c.querySelector("video");
-    if (!v){ v = document.createElement("video"); v.playsInline = true; v.setAttribute("playsinline", ""); v.src = `assets/reels/sc-${c.dataset.k}.mp4`;
+    if (!v){ v = document.createElement("video"); v.playsInline = true; v.setAttribute("playsinline", ""); v.src = `assets/reels/${c.dataset.k}.mp4`;
       v.addEventListener("playing", () => v.classList.add("rdy")); v.addEventListener("ended", () => { stop(c); v.classList.remove("rdy"); }); c.insertBefore(v, c.children[1]); }
     c.classList.add("on"); v.play().catch(() => stop(c));
   }));
