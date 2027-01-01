@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-theme="ink" lang="en" data-xmas="a" data-look="blue">
+<html data-theme="ink" lang="en" data-look="cut">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/OpenRunde-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/OpenRunde-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/demo8-poster.webp" as="image" type="image/webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
@@ -1242,6 +1242,132 @@ html[data-look="blue"][data-xmas] .demo .dlab{background:rgba(10,22,51,.86)}
 html[data-look="blue"][data-xmas] .xbar :is(.snow,.drift),html[data-look="blue"][data-xmas] .xbar::before,html[data-look="blue"][data-xmas] .prem>.snow{display:none!important}
 html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 </style>
+<style>
+/* ===== CUT LOOK: html[data-look="cut"]. Black and white bands, Inter Tight + Manrope, blue selection box, green glass button. ===== */
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/inter-tight-inr.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Manrope";src:url("assets/fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";src:url("assets/fonts/manrope-inr.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+20B9}
+html[data-look="cut"]{--tight:"Inter Tight",Manrope,system-ui,sans-serif;--font:"Inter Tight",Manrope,system-ui,sans-serif;--sel:#0D99FF;--acc:#0D99FF;--acc-2:#7cc4ff;--acc-line:rgba(13,153,255,.4);--acc-soft:rgba(13,153,255,.12);--red:#0D99FF;--red-3:#0b0b0d;
+ --bg:#070708;--code:#0b0b0d;--ink-2:#e8e6dc;--ink-3:#a8a6a2;--ink-4:#8b8984;--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.16);background:#070708}
+[data-look="cut"] body{font-family:Manrope,system-ui,sans-serif;color:#f3f3f2;background:#070708}
+[data-look="cut"] body::before{background:radial-gradient(60% 420px at 50% 0,rgba(255,255,255,.07),transparent 75%);-webkit-mask-image:none;mask-image:none}
+[data-look="cut"] .herocta::before{display:none}
+/* headlines */
+[data-look="cut"] h1,[data-look="cut"] h2{font-family:var(--tight);font-weight:500;letter-spacing:-.045em;line-height:1.16;text-wrap:balance}
+[data-look="cut"] h1 .r,[data-look="cut"] h2 .r,[data-look="cut"] .hero h1 .r{color:#fff;-webkit-text-fill-color:#fff;font-weight:700;text-shadow:none}
+[data-look="cut"] h3{font-family:var(--tight);font-weight:600;letter-spacing:-.03em}
+[data-look="cut"] :is(p,.sub,.fine,li){font-family:Manrope,system-ui,sans-serif}
+[data-look="cut"] :is(.sub,p){color:#a8a6a2}
+[data-look="cut"] .vw b,[data-look="cut"] .igdash .num.r,[data-look="cut"] .punch .r{text-shadow:none}
+/* the blue selection box: drawn like you drag it with the mouse */
+[data-look="cut"] :is(h1,h2) .sel{isolation:isolate;font-size:1.08em;letter-spacing:-.005em;line-height:1.05;padding:0 .12em .06em .1em;margin:.05em .07em;background:none;box-shadow:none;color:inherit;-webkit-text-fill-color:currentColor;-webkit-text-stroke:.022em currentColor}
+[data-look="cut"] :is(h1,h2) .sel::after{width:auto;height:auto;inset:0;z-index:-1;background:rgba(13,153,255,.16);border:1.5px solid var(--sel)}
+[data-look="cut"] :is(h1,h2) .sel::before{width:auto;height:auto;inset:-5px;border:0;pointer-events:none;background:linear-gradient(#fff,#fff) left 2px top 2px/6px 6px no-repeat,linear-gradient(#fff,#fff) right 2px bottom 2px/6px 6px no-repeat,linear-gradient(var(--sel),var(--sel)) left top/10px 10px no-repeat,linear-gradient(var(--sel),var(--sel)) right bottom/10px 10px no-repeat}
+@media(min-width:768px){[data-look="cut"] :is(h1,h2) .sel::after{border-width:2px}[data-look="cut"] :is(h1,h2) .sel::before{inset:-6px;background-size:7px 7px,7px 7px,11px 11px,11px 11px}}
+@keyframes selBox{from{right:100%;bottom:100%}to{right:0;bottom:0}}
+@keyframes selDot{0%{right:calc(100% - 5px);bottom:calc(100% - 5px)}100%{right:-5px;bottom:-5px}}
+@media(prefers-reduced-motion:no-preference){
+html[data-look="cut"]:not(.lite) :is(h1.rv,h2.rv.in) .sel::after{animation:selBox .7s .35s cubic-bezier(.3,.9,.25,1) backwards}
+html[data-look="cut"]:not(.lite) :is(h1.rv,h2.rv.in) .sel::before{animation:selDot .7s .35s cubic-bezier(.3,.9,.25,1) backwards}
+html[data-look="cut"]:not(.lite) h2.rv:not(.in) .sel::after,html[data-look="cut"]:not(.lite) h2.rv:not(.in) .sel::before{opacity:0}
+html[data-look="cut"]:not(.lite) h1 .sel.g::before,html[data-look="cut"]:not(.lite) h1 .sel.g::after{animation-delay:.1s}
+html[data-look="cut"]:not(.lite) h1 .r:last-child .sel::before,html[data-look="cut"]:not(.lite) h1 .r:last-child .sel::after{animation-delay:.75s}
+html[data-look="cut"]:not(.lite) .prem .big{opacity:0}
+html[data-look="cut"]:not(.lite) .prem.seen .big{opacity:1;animation:prIn .8s cubic-bezier(.2,.9,.25,1)}
+}
+@keyframes prIn{from{opacity:0;transform:translateY(55%) scaleY(1.25);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+/* small labels */
+[data-look="cut"] .eye{gap:9px;padding:9px 15px;font:700 11.5px/1.2 var(--tight);letter-spacing:.13em;text-transform:uppercase;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 50%,rgba(13,153,255,.16)),#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.3),0 0 18px rgba(13,153,255,.2)}
+[data-look="cut"] .eye::before{width:8px;height:8px;border-radius:0;background:#fff;box-shadow:0 0 0 2px var(--sel)}
+[data-look="cut"] .pill{font-family:Manrope,sans-serif;color:#e8e6dc;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 50%,rgba(13,153,255,.14)),#0b0b0d;border-color:rgba(255,255,255,.18)}
+[data-look="cut"] .pill .plogo{box-shadow:none}
+/* green glass button */
+[data-look="cut"] .buy,[data-look="cut"] .prem .buy{justify-content:center;min-height:58px;border-radius:999px;padding:16px 30px;font:600 15.5px/1.2 var(--tight);letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 2px rgba(5,46,22,.45);color:#fff;background:linear-gradient(#4ade80,#22c55e 48%,#15803d);
+ box-shadow:inset 0 0 0 1px rgba(187,247,208,.55),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -8px 18px rgba(5,46,22,.35),0 10px 30px rgba(34,197,94,.4),0 0 56px rgba(34,197,94,.2)}
+[data-look="cut"] .buy::before{inset:2px 10% auto;height:45%;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0))}
+[data-look="cut"] .buy::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent)}
+[data-look="cut"] .buy:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:inset 0 0 0 1px rgba(187,247,208,.55),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -8px 18px rgba(5,46,22,.35),0 14px 36px rgba(34,197,94,.5),0 0 60px rgba(34,197,94,.25)}
+[data-look="cut"] .buy:active{transform:translateY(1px)}
+[data-look="cut"] .buy .px{background:rgba(3,40,18,.42);letter-spacing:0;text-shadow:none}
+[data-look="cut"] .buy.sm{min-height:52px;padding:14px 26px}
+@media(max-width:560px){[data-look="cut"] .wrap .buy{display:flex;width:100%;max-width:420px;margin-left:auto;margin-right:auto}}
+[data-look="cut"] .sticky{background:rgba(12,12,14,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 18px 40px -12px #000}
+[data-look="cut"] .sticky .buy{min-height:46px;padding:12px 20px;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(187,247,208,.55),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -6px 14px rgba(5,46,22,.35),0 6px 18px rgba(34,197,94,.35)}
+/* dark cards */
+[data-look="cut"] .box,[data-look="cut"] .pcard{background:radial-gradient(120% 200px at 50% 0,rgba(255,255,255,.05),transparent),#111113;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.07)}
+[data-look="cut"] .pcard.main{box-shadow:inset 0 0 0 1.5px rgba(13,153,255,.6),0 0 40px -12px rgba(13,153,255,.5)}
+[data-look="cut"] .offerbox .l>b{font-family:var(--tight);font-weight:600;letter-spacing:-.02em}
+[data-look="cut"] .offerbox .l>b em{color:#7cc4ff}
+[data-look="cut"] .demo{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 90px -40px rgba(13,153,255,.45)}
+[data-look="cut"] .demo .dplay{background:radial-gradient(circle at 35% 28%,#6cc2ff,#0D99FF 58%,#0670c4);box-shadow:0 0 0 10px rgba(13,153,255,.2),0 18px 44px -8px rgba(13,153,255,.75)}
+[data-look="cut"] .ok span::before{color:#4ade80}
+[data-look="cut"] .chart .l{stroke:#0D99FF!important}[data-look="cut"] .chart path:not(.l){fill:rgba(13,153,255,.12)!important}
+[data-look="cut"] .igdash .num.r,[data-look="cut"] .rcard .vw b{color:#fff}
+[data-look="cut"] :is(.cl li.bonus){color:#7cc4ff!important}
+[data-look="cut"] .ticks:not(.prem *) li:not(.x)::before{border-color:#0D99FF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230D99FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look="cut"] :is(.cl li::before,.need2 .ck),[data-look="cut"] .cl li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff'/%3E%3Cpath d='M10 16.5l4.2 4.2L22.5 12' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look="cut"] .cmp .hd div:last-child{background:#0D99FF;color:#fff}
+[data-look="cut"] .cmp .row div:last-child::before{color:#4ade80}
+[data-look="cut"] :is(.plogo,.avatar){box-shadow:0 0 0 3px rgba(255,255,255,.14)!important}
+/* white bands */
+[data-look="cut"] :is(.wt,section.lt){--L:#0b0b0d;background:#fff;color:#0b0b0d;--line:#e5e7eb;--line-2:#dcdee3;padding-top:72px!important;padding-bottom:72px}
+[data-look="cut"] .wt+.wt,[data-look="cut"] section.lt+section.lt{padding-top:8px!important}
+[data-look="cut"] .wt.band{margin:64px 0;padding-bottom:56px}
+[data-look="cut"] :is(.wt,section.lt) :is(h2,h3,h2 .r,h2 .sel):not(.now *){color:#0b0b0d;-webkit-text-fill-color:#0b0b0d;background:none}
+[data-look="cut"] :is(.wt,section.lt) h2 .r{font-weight:700}
+[data-look="cut"] :is(.wt,section.lt) :is(.sub,p,.fine,.ok,.ok span):not(.now *){color:#55555c}
+[data-look="cut"] :is(.wt,section.lt) .ok span::before{color:#16a34a}
+[data-look="cut"] :is(.wt,section.lt) b:not(.now *,.buy *,.rc *,.sp *,.phone *,.rp *){color:#0b0b0d}
+[data-look="cut"] :is(.wt,section.lt) .eye{color:#1d1d22;background:#f3f4f6;box-shadow:inset 0 0 0 1px #e5e7eb}
+[data-look="cut"] :is(.wt,section.lt) .box{background:#fff;box-shadow:inset 0 0 0 1px #e5e7eb,0 1px 2px rgba(0,0,0,.04),0 24px 44px -32px rgba(0,0,0,.35)}
+[data-look="cut"] .wt .tl>.now{color:#fff;background:radial-gradient(90% 160px at 50% 0,rgba(13,153,255,.28),transparent),#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 24px 44px -24px rgba(0,0,0,.6)}
+[data-look="cut"] .wt .tl>.now p{color:#b9b8b4}[data-look="cut"] .tl .tag{color:#0b0b0d}
+[data-look="cut"] .wt .punch{color:#77777f}[data-look="cut"] .wt .punch .r{color:#0b0b0d;-webkit-text-fill-color:#0b0b0d}
+[data-look="cut"] .wt .need2 .ck,[data-look="cut"] .wt .cl li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0b0d'/%3E%3Cpath d='M10 16.5l4.2 4.2L22.5 12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look="cut"] .wt .need2 .box.ok2{background:#f2f9ff;box-shadow:inset 0 0 0 1.5px rgba(13,153,255,.5)}
+[data-look="cut"] .wt .rc.on{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 34px 60px -26px rgba(0,0,0,.5)}
+[data-look="cut"] .wt .rdots i{background:#d6d8de}[data-look="cut"] .wt .rdots i.on{background:#0b0b0d}
+[data-look="cut"] .wt .rsa{background:#f3f4f6;color:#0b0b0d}
+[data-look="cut"] .wt details,[data-look="cut"] .wt summary{border-color:#e5e7eb;color:#0b0b0d}
+[data-look="cut"] .faq summary{font:600 16px/1.4 var(--tight);letter-spacing:-.015em}[data-look="cut"] .faq summary::after{color:#b9bac0;font-weight:400}
+[data-look="cut"] section.lt .step .n{color:#0D99FF;font-weight:700;letter-spacing:.13em}
+[data-look="cut"] section.lt .step code :is(span,.g){color:#4ade80}
+/* price cards: warm black, light running round the edge */
+[data-look="cut"] #pricing{background:radial-gradient(60% 50% at 50% 45%,rgba(95,93,89,.35),transparent)}
+[data-look="cut"] .prem{background:#161515!important;box-shadow:0 50px 90px -40px #000,0 30px 130px -50px rgba(95,93,89,.65)!important}
+html[data-look="cut"] .prem>.beam{background:linear-gradient(170deg,#77746e,#3b3a37 30%,#262523 60%,#5c5a55)}
+html[data-look="cut"] .beam i{background:radial-gradient(closest-side,#fff,rgba(255,255,255,.7) 35%,transparent)}
+html[data-look="cut"] .prem>.face{background:radial-gradient(120% 38% at 50% 0,rgba(95,93,89,.28),transparent 64%),linear-gradient(#1f1e1d,#161515 52%,#131211)}
+html[data-look="cut"] .snow{display:none}
+html[data-look="cut"] body .prem .big{font-family:var(--tight);font-weight:600;letter-spacing:-.055em;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background:linear-gradient(#fff 35%,#d0cfcd 62%,#7d7a74) padding-box;-webkit-background-clip:text;background-clip:text}
+html[data-look="cut"] .prem:not(.price-main) .big{font-size:clamp(72px,20vw,92px);line-height:1.05}
+html[data-look="cut"] .prem .pr .big{font-size:clamp(76px,22vw,104px);line-height:1.05}
+html[data-look="cut"] .prem .pr::before{background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent)}
+html[data-look="cut"] .prem .ph h3{font:600 23px/1.2 var(--tight);letter-spacing:-.03em}
+html[data-look="cut"] .prem .pr .one,html[data-look="cut"] .prem :is(p,.fine,.ok span){color:#a8a6a2}
+html[data-look="cut"] .prem .call{border-color:#0D99FF}html[data-look="cut"] .prem .call small{color:#7cc4ff}
+html[data-look="cut"] .price-main.prem .ticks{display:grid;gap:9px}
+html[data-look="cut"] .price-main.prem .ticks li{margin:0;padding:13px 14px 13px 46px;border-radius:14px;font-size:15px;color:#f3f3f2;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html[data-look="cut"] .price-main.prem .ticks li::before{left:14px;top:13px}
+html[data-look="cut"] .price-main.prem .ticks li.hot{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+html[data-look="cut"] .price-main.prem .ticks li.x{color:#8b8984;background:none}
+html[data-look="cut"] .price-main.prem .ticks li:not(.x)::before{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.7 2.7 5.4-5.6' fill='none' stroke='%230b0b0d' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat,#fff;box-shadow:none}
+[data-look="cut"] .close2,[data-look="cut"] .igdash,[data-look="cut"] .offerbox{background:radial-gradient(90% 260px at 50% 0,rgba(255,255,255,.06),transparent),#0f0f11}
+[data-look="cut"] .hero h1 .dim{color:#fff;-webkit-text-fill-color:#fff}
+[data-look="cut"] .hero .sub{max-width:470px}
+[data-look="cut"] .hs2{color:#8b8984}
+[data-look="cut"] .nb{white-space:nowrap}
+[data-look="cut"] .wt .waste .box{color:#33333a;font-family:Manrope,sans-serif}[data-look="cut"] .wt .waste .box::before{color:#a0a1a8}
+[data-look="cut"] .wt+section:not(.wt),[data-look="cut"] .lt+section:not(.wt){padding-top:72px!important}
+html[data-look="cut"] .prem{position:relative;border-radius:28px;overflow:hidden;isolation:isolate;border:0}
+html[data-look="cut"] .prem>*:not(.beam,.face,.snow){position:relative;z-index:1}
+html[data-look="cut"] .price-main.prem{padding:32px 24px 28px}
+html[data-look="cut"] .price-main.prem .ticks li{padding-left:14px}
+html[data-look="cut"] .price-main.prem .ticks li::before{position:static;flex:none}
+[data-look="cut"] section.lt .step .n{color:#0070cc}[data-look="cut"] .cmp .hd div:last-child{background:#0070d1}
+[data-look="cut"] :is(h1,h2){word-spacing:.05em}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1265,7 +1391,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
     <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">40K <span class="sel g">followers</span></span></span> <span class="r">in just 1 month</span> <span class="dim">with reels made from</span> <span class="r">one <span class="sel">prompt</span></span></h1>
-    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span style="color:#878791">No editing or animation skills required.</span></p>
+    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span class="hs2">No editing or animation skills required.</span></p>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
     <div class="mos"><div class="mr" id="mos1"></div><div class="mr b" id="mos2"></div></div>
@@ -1285,17 +1411,19 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
   </div>
   <div class="wrap c pick" id="pick">
     <span class="eye rv">Included</span>
-    <h2 class="rv">3 styles. <span class="r">One <span class="sel">price</span>.</span></h2>
+    <h2 class="rv">3 styles. <span class="r">One <span class="nb"><span class="sel">price</span>.</span></span></h2>
     <div class="pgrid" id="styles"></div>
     <div class="rv" style="margin-top:22px"><a class="buy" data-buy href="#">Get all 3 styles <span class="px"><span data-price>₹999</span></span></a></div>
   </div>
-  <div class="wrap c" style="margin-top:72px">
+  <div class="wt band">
+  <div class="wrap c">
     <span class="eye rv">Made with this skill</span>
-    <h2 class="rv">Make reels <span class="r">like <span class="sel">this</span>.</span></h2>
+    <h2 class="rv">Make reels <span class="r">like <span class="nb"><span class="sel">this</span>.</span></span></h2>
     <p class="sub rv">Swipe to see more. Tap a reel for sound.</p>
   </div>
   <div class="rshow rv" id="rshow"><button class="rsa l" type="button" aria-label="Previous reel">‹</button><div class="rtrack" id="rtrack"></div><button class="rsa r" type="button" aria-label="Next reel">›</button></div>
   <div class="rdots" id="rdots"></div>
+  </div>
   <div class="wrap">
 
     <div class="box offerbox rv">
@@ -1348,10 +1476,10 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 </section>
 
 <!-- WHY NOW -->
-<section id="why" style="padding-top:24px">
+<section id="why" class="wt">
   <div class="wrap c">
     <span class="eye rv">Why now</span>
-    <h2 class="rv">AI-animated reels are the new <span class="sel">gold rush</span>. <span class="r">The window is open right now.</span></h2>
+    <h2 class="rv">AI-animated reels are the new <span class="nb"><span class="sel">gold rush</span>.</span> <span class="r">The window is open right now.</span></h2>
     <p class="sub mid rv">Early Instagram, early YouTube Shorts: the people who showed up first got the reach. Right now it's AI-animated reels. Real motion graphics, captions and voice, made from one prompt. Almost nobody in India is doing this yet.</p>
     <div class="tl">
       <div class="box now rv"><span class="tag">YOU ARE HERE</span><b>Now: early</b><p>Hardly anyone does it. Small pages like mine get huge reach.</p></div>
@@ -1421,7 +1549,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 <section id="how" class="lt">
   <div class="wrap c">
     <span class="eye rv">How it works</span>
-    <h2 class="rv">No editing skills. No code. <span class="r">Three <span class="sel">steps</span>.</span></h2>
+    <h2 class="rv">No editing skills. No code. <span class="r">Three <span class="nb"><span class="sel">steps</span>.</span></span></h2>
     <div class="steps">
       <div class="box step rv"><span class="n">STEP 1</span><h3>Add the skill</h3><p>Drop the folder into Claude. It checks your setup and walks you through every click.</p><code><span class="g">✓</span> skill ready</code></div>
       <div class="box step rv" style="--d:.08s"><span class="n">STEP 2</span><h3>Type what the reel is about</h3><p>One line, or paste your own script. A tool, a hot take, the news. English or Hinglish.</p><code>/reel free Opus Clip alternative</code></div>
@@ -1475,7 +1603,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 <section id="pricing">
   <div class="wrap c">
     <span class="eye rv">Get it</span>
-    <h2 class="rv">One price. <span class="r">Yours to <span class="sel g">keep</span>.</span></h2>
+    <h2 class="rv">One price. <span class="r">Yours to <span class="nb"><span class="sel g">keep</span>.</span></span></h2>
     <div class="box price-main prem rv"><span class="beam" aria-hidden="true"><i></i><i></i></span><span class="face" aria-hidden="true"></span><span class="snow" aria-hidden="true"></span>
       <div class="ph"><h3>1-Prompt Reels Engine</h3></div>
       <p class="pd">Pay once, make unlimited reels.</p>
@@ -1498,7 +1626,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 </section>
 
 <!-- NEEDS -->
-<section style="padding-top:12px">
+<section class="wt">
   <div class="wrap c">
     <h2 class="rv">What else <span class="r">you <span class="sel">need</span></span></h2>
     <div class="need2">
@@ -1534,7 +1662,7 @@ html[data-look="blue"][data-xmas] .prem .ph{flex-wrap:wrap;gap:8px 10px}
 </section>
 
 <!-- FAQ -->
-<section id="faq" style="padding-top:12px">
+<section id="faq" class="wt">
   <div class="wrap c">
     <span class="eye rv">Questions</span>
     <h2 class="rv">Before you <span class="sel">buy</span></h2>
