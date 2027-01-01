@@ -1385,25 +1385,34 @@ html[data-look="cut"] .buy,html[data-look="cut"] .prem .buy{opacity:1!important;
 html[data-look="cut"] .buy::after{content:none;display:none;animation:none}
 @media(hover:none){html[data-look="cut"] .buy:hover{transform:none;filter:none}}
 html[data-look="cut"] .buy:active{transform:scale(.98)}
-/* price cards: plain white, black price, hairlines, one green button */
-html[data-look="cut"] .prem{color:#0a0a0a;background:#fff!important;box-shadow:0 24px 48px -28px rgba(0,0,0,.6)!important}
+/* price cards: blue, white price, light running round the edge (one painted piece, no stacked layers) */
+@property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
+html[data-look="cut"] .prem{color:#fff;border:2px solid transparent;background:radial-gradient(110% 260px at 50% 0,rgba(120,190,255,.38),transparent 72%) padding-box,linear-gradient(165deg,#1668e8,#0d52cf 52%,#0a3fa8) padding-box,conic-gradient(from var(--ba),rgba(255,255,255,.28) 0 56%,#fff 70%,rgba(255,255,255,.28) 84% 100%) border-box,#0d52cf!important;box-shadow:0 26px 50px -30px rgba(0,0,0,.8)!important}
 html[data-look="cut"] .prem>.face,html[data-look="cut"] .prem .pr::before{display:none}
 html[data-look="cut"] #pricing{background:none}
 html[data-look="cut"] .offerbox{background:#111113}
-html[data-look="cut"] body .prem .big{background:none;color:#0a0a0a;-webkit-text-fill-color:#0a0a0a;font-weight:600;padding:0;overflow:visible}
-html[data-look="cut"] .prem .ph h3,html[data-look="cut"] .prem .call b{color:#0a0a0a;-webkit-text-fill-color:#0a0a0a}
-html[data-look="cut"] .prem .pr .one,html[data-look="cut"] .prem :is(p,.fine,.ok,.ok span){color:#5c5c61;font-weight:500}
-html[data-look="cut"] .prem .ok span::before{color:#15803d}
-html[data-look="cut"] .price-main.prem .call{border:0;border-top:1px solid #e8e8ea;border-bottom:1px solid #e8e8ea;padding:18px 0;margin-left:0;margin-right:0;background:none;box-shadow:none;border-radius:0}
-html[data-look="cut"] .prem .call small{color:#5c5c61}
+html[data-look="cut"] body .prem .big{color:transparent;-webkit-text-fill-color:transparent;font-weight:600;padding:0 .09em;margin-left:-.09em;margin-right:-.09em;overflow:visible;background:linear-gradient(100deg,#fff 0 40%,#9fd0ff 50%,#fff 60% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
+html[data-look="cut"] .prem .ph h3,html[data-look="cut"] .prem .call b{color:#fff;-webkit-text-fill-color:#fff}
+html[data-look="cut"] .prem .pr .one,html[data-look="cut"] .prem :is(p,.fine,.ok,.ok span){color:#dbeaff;font-weight:500}
+html[data-look="cut"] .price-main.prem .call{border:0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);padding:18px 0;margin-left:0;margin-right:0;background:none;box-shadow:none;border-radius:0}
+html[data-look="cut"] .prem .call small{color:#dbeaff}
 html[data-look="cut"] .price-main.prem .ticks{gap:0}
-html[data-look="cut"] .price-main.prem .ticks li,html[data-look="cut"] .price-main.prem .ticks li.hot{color:#1a1a1c;font-weight:500;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:1px solid #efeff1;padding:13px 0;margin:0}
-html[data-look="cut"] .price-main.prem .ticks li.hot{font-weight:600;padding-top:4px}
-html[data-look="cut"] .price-main.prem .ticks li.x{color:#6a6a70;border-bottom:0}
-html[data-look="cut"] .price-main.prem .ticks li::before{left:0!important}
-html[data-look="cut"] .price-main.prem .ticks li:not(.x)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.6l4 4 8-8.6' fill='none' stroke='%2315803d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:none;border:0}
-html[data-look="cut"] :is(.prem,#sticky) .buy{background:#15803d;box-shadow:none;text-shadow:none}
-html[data-look="cut"] :is(.prem,#sticky) .buy::before{content:none;display:none}
+html[data-look="cut"] .price-main.prem .ticks li,html[data-look="cut"] .price-main.prem .ticks li.hot{color:#fff;font-weight:500;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:13px 0;margin:0}
+html[data-look="cut"] .price-main.prem .ticks li.hot{font-weight:700;padding-top:4px}
+html[data-look="cut"] .price-main.prem .ticks li.x{color:#c9dcfa;border-bottom:0}
+html[data-look="cut"] .price-main.prem .ticks li:not(.x)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.7 2.7 5.4-5.6' fill='none' stroke='%230d52cf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat,#fff;box-shadow:none;border:0}
+/* glossy glowing button, with the shine painted inside its own background */
+html[data-look="cut"] .buy,html[data-look="cut"] .prem .buy{background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%) 140% 0/260% 100% no-repeat,linear-gradient(#4ade80,#22c55e 48%,#15803d)}
+html[data-look="cut"] .prem .buy{box-shadow:inset 0 0 0 1px rgba(210,255,225,.75),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -8px 18px rgba(5,46,22,.35),0 10px 30px rgba(34,197,94,.5),0 0 44px rgba(74,222,128,.35)}
+@keyframes buyShine{0%,55%{background-position:140% 0,0 0}100%{background-position:-60% 0,0 0}}
+@keyframes prShine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes edge{to{--ba:360deg}}
+@media(prefers-reduced-motion:no-preference){
+html[data-look="cut"]:not(.lite) .buy{animation:buyShine 4.5s ease-in-out infinite}
+html[data-look="cut"]:not(.lite) .buy.off{animation-play-state:paused}
+html[data-look="cut"]:not(.lite) .prem.on{animation:edge 7s linear infinite}
+html[data-look="cut"]:not(.lite) body .prem.seen .big{animation:prIn .8s cubic-bezier(.2,.9,.25,1),prShine 6s 1s ease-in-out infinite}
+html[data-look="cut"]:not(.lite) body .prem.seen:not(.on) .big{animation-play-state:running,paused}}
 </style>
 </head>
 <body>
