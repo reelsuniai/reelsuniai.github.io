@@ -1376,6 +1376,10 @@ html[data-look="cut"] .price-main.prem .ticks li::before{position:static;flex:no
 [data-look="cut"] .hero .sub{max-width:none;margin-top:18px;font-size:clamp(14.5px,4.25vw,18px);line-height:1.6;font-weight:500;white-space:nowrap}
 [data-look="cut"] .c>:is(.sub,p),[data-look="cut"] .punch{text-wrap:balance}
 [data-look="cut"] .hero .ok{gap:6px 14px}
+[data-look="cut"] .mb{display:none}
+@media(max-width:767px){[data-look="cut"] .mb{display:inline}
+[data-look="cut"] .hero h1{font-size:clamp(25px,8.2vw,40px);line-height:1.2}
+[data-look="cut"] .hero .sub{font-size:clamp(14.5px,4.1vw,18px);line-height:1.5;margin-top:16px}}
 /* buttons: one flat painted piece, no layers inside, so phones can never drop them */
 html[data-look="cut"] .buy,html[data-look="cut"] .prem .buy{opacity:1!important;visibility:visible;overflow:visible;will-change:auto;transform:none;transition:transform .2s}
 html[data-look="cut"] .buy::after{content:none;display:none;animation:none}
@@ -1424,8 +1428,8 @@ html[data-look="cut"]:not(.lite) body .prem.seen.on .big{animation-play-state:ru
 <header class="hero">
   <div class="wrap">
     <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who post daily</span>
-    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">40K <span class="sel g">followers</span></span></span> <span class="r">in just <span class="nb">1<span class="g1"> </span>month</span></span> <span class="dim">with reels <span class="nb">made from</span></span> <span class="r">one <span class="sel">prompt</span></span></h1>
-    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the reel.<br><span class="hs2">No editing or animation skills required.</span></p>
+    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">40K <span class="sel g">followers</span></span></span> <span class="r">in just <span class="nb">1<span class="g1"> </span>month</span></span> <span class="dim">with <br class="mb">reels <span class="nb">made from</span></span> <br class="mb"><span class="r">one <span class="sel">prompt</span></span></h1>
+    <p class="sub rv" style="--d:.1s">You type one line, Claude makes <br class="mb">the whole animated reel.<br><span class="hs2">No editing or animation skills required.</span></p>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
     <div class="mos"><div class="mr" id="mos1"></div><div class="mr b" id="mos2"></div></div>
