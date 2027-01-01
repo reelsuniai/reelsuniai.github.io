@@ -1367,6 +1367,16 @@ html[data-look="cut"] .price-main.prem .ticks li{padding-left:14px}
 html[data-look="cut"] .price-main.prem .ticks li::before{position:static;flex:none}
 [data-look="cut"] section.lt .step .n{color:#0070cc}[data-look="cut"] .cmp .hd div:last-child{background:#0070d1}
 [data-look="cut"] :is(h1,h2){word-spacing:.05em}
+/* alignment: one centre line, no lonely last words */
+[data-look="cut"] .pill{width:fit-content;margin-left:auto;margin-right:auto;padding:6px 18px 6px 7px;font-size:clamp(11px,3.5vw,14.5px);font-weight:500;white-space:nowrap;text-align:center}
+[data-look="cut"] .pill .plogo{width:26px;height:26px}
+[data-look="cut"] .hero h1{letter-spacing:-.038em;word-spacing:.07em;font-size:clamp(24px,8.25vw,58px);line-height:1.22}
+[data-look="cut"] .g1{margin-right:.09em}
+[data-look="cut"] .hero h1 .r{letter-spacing:-.03em}
+[data-look="cut"] :is(h1,h2) .sel{padding:0 .14em .08em .16em;margin:.05em .02em;word-spacing:0}
+[data-look="cut"] .hero .sub{max-width:none;margin-top:18px;font-size:clamp(14.5px,4.25vw,18px);line-height:1.6;font-weight:500;white-space:nowrap}
+[data-look="cut"] .c>:is(.sub,p),[data-look="cut"] .punch{text-wrap:balance}
+[data-look="cut"] .hero .ok{gap:6px 14px}
 </style>
 </head>
 <body>
@@ -1389,9 +1399,9 @@ html[data-look="cut"] .price-main.prem .ticks li::before{position:static;flex:no
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who want to post every day without editing</span>
-    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">40K <span class="sel g">followers</span></span></span> <span class="r">in just 1 month</span> <span class="dim">with reels made from</span> <span class="r">one <span class="sel">prompt</span></span></h1>
-    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the whole animated reel.<br><span class="hs2">No editing or animation skills required.</span></p>
+    <span class="pill rv"><img class="plogo" src="assets/logo.svg" alt="ReelsUniversity" width="28" height="28">For creators and founders who post daily</span>
+    <h1 class="rv" style="--d:.05s"><span class="w1">How I got <span class="r">40K <span class="sel g">followers</span></span></span> <span class="r">in just <span class="nb">1<span class="g1"> </span>month</span></span> <span class="dim">with reels <span class="nb">made from</span></span> <span class="r">one <span class="sel">prompt</span></span></h1>
+    <p class="sub rv" style="--d:.1s">You type one line, Claude makes the reel.<br><span class="hs2">No editing or animation skills required.</span></p>
   </div>
   <div class="wrap"><div class="demo rv" id="demo" style="--d:.12s">
     <div class="mos"><div class="mr" id="mos1"></div><div class="mr b" id="mos2"></div></div>
@@ -1549,7 +1559,7 @@ html[data-look="cut"] .price-main.prem .ticks li::before{position:static;flex:no
 <section id="how" class="lt">
   <div class="wrap c">
     <span class="eye rv">How it works</span>
-    <h2 class="rv">No editing skills. No code. <span class="r">Three <span class="nb"><span class="sel">steps</span>.</span></span></h2>
+    <h2 class="rv">No editing skills. <span class="nb">No code.</span> <span class="r">Three <span class="nb"><span class="sel">steps</span>.</span></span></h2>
     <div class="steps">
       <div class="box step rv"><span class="n">STEP 1</span><h3>Add the skill</h3><p>Drop the folder into Claude. It checks your setup and walks you through every click.</p><code><span class="g">✓</span> skill ready</code></div>
       <div class="box step rv" style="--d:.08s"><span class="n">STEP 2</span><h3>Type what the reel is about</h3><p>One line, or paste your own script. A tool, a hot take, the news. English or Hinglish.</p><code>/reel free Opus Clip alternative</code></div>
