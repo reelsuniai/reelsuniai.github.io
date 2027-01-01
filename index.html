@@ -1385,26 +1385,25 @@ html[data-look="cut"] .buy,html[data-look="cut"] .prem .buy{opacity:1!important;
 html[data-look="cut"] .buy::after{content:none;display:none;animation:none}
 @media(hover:none){html[data-look="cut"] .buy:hover{transform:none;filter:none}}
 html[data-look="cut"] .buy:active{transform:scale(.98)}
-/* price cards: bright white to sky blue, blue price, green ticks */
-html[data-look="cut"] .prem{color:#0b1b3a;background:radial-gradient(90% 240px at 50% -40px,rgba(13,153,255,.34),transparent 72%),linear-gradient(#fff,#f1f9ff 46%,#d3ecff) #d3ecff!important;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px rgba(13,153,255,.5),0 0 0 7px rgba(13,153,255,.13),0 30px 90px -20px rgba(13,153,255,.6)!important}
-html[data-look="cut"] .prem>.face{display:none}
-html[data-look="cut"] #pricing{background:radial-gradient(70% 46% at 50% 46%,rgba(13,153,255,.24),transparent)}
-html[data-look="cut"] body .prem .big{background:linear-gradient(100deg,#0a5be0 0 38%,#35b2ff 50%,#0a5be0 62% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
-html[data-look="cut"] .prem .pr::before{display:none}
-html[data-look="cut"] body .prem .big{padding:0 .09em;margin-left:-.09em;margin-right:-.09em;overflow:visible}
-html[data-look="cut"] .prem .ph h3,html[data-look="cut"] .prem .call b{color:#0b1b3a;-webkit-text-fill-color:#0b1b3a}
-html[data-look="cut"] .prem .pr .one,html[data-look="cut"] .prem :is(p,.fine,.ok,.ok span){color:#3d5273;font-weight:500}
+/* price cards: plain white, black price, hairlines, one green button */
+html[data-look="cut"] .prem{color:#0a0a0a;background:#fff!important;box-shadow:0 24px 48px -28px rgba(0,0,0,.6)!important}
+html[data-look="cut"] .prem>.face,html[data-look="cut"] .prem .pr::before{display:none}
+html[data-look="cut"] #pricing{background:none}
+html[data-look="cut"] .offerbox{background:#111113}
+html[data-look="cut"] body .prem .big{background:none;color:#0a0a0a;-webkit-text-fill-color:#0a0a0a;font-weight:600;padding:0;overflow:visible}
+html[data-look="cut"] .prem .ph h3,html[data-look="cut"] .prem .call b{color:#0a0a0a;-webkit-text-fill-color:#0a0a0a}
+html[data-look="cut"] .prem .pr .one,html[data-look="cut"] .prem :is(p,.fine,.ok,.ok span){color:#5c5c61;font-weight:500}
 html[data-look="cut"] .prem .ok span::before{color:#15803d}
-html[data-look="cut"] .prem .call{border-color:#22c55e}html[data-look="cut"] .prem .call small{color:#11692f}
-html[data-look="cut"] .price-main.prem .ticks li{color:#14284b;font-weight:600;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(13,120,220,.16),0 6px 14px -10px rgba(10,91,224,.4)}
-html[data-look="cut"] .price-main.prem .ticks li.hot{color:#06391c;background:#e4fbec;box-shadow:inset 0 0 0 1.5px rgba(34,197,94,.55)}
-html[data-look="cut"] .price-main.prem .ticks li.x{color:#4f6180;font-weight:500;background:none;box-shadow:inset 0 0 0 1px rgba(13,60,120,.14)}
-html[data-look="cut"] .price-main.prem .ticks li:not(.x)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.7 2.7 5.4-5.6' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/19px no-repeat,linear-gradient(#34d871,#16a34a)}
-html[data-look="cut"] .prem .buy{box-shadow:inset 0 0 0 1px rgba(187,247,208,.6),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -8px 18px rgba(5,46,22,.3),0 14px 28px -8px rgba(22,163,74,.6)}
-/* subtle: a soft shine passes over the price now and then */
-@keyframes prShine{0%,62%{background-position:100% 0}100%{background-position:0 0}}
-@media(prefers-reduced-motion:no-preference){html[data-look="cut"]:not(.lite) body .prem.seen .big{animation:prIn .7s cubic-bezier(.2,.9,.25,1),prShine 6s 1s ease-in-out infinite;animation-play-state:running,paused}
-html[data-look="cut"]:not(.lite) body .prem.seen.on .big{animation-play-state:running,running}}
+html[data-look="cut"] .price-main.prem .call{border:0;border-top:1px solid #e8e8ea;border-bottom:1px solid #e8e8ea;padding:18px 0;margin-left:0;margin-right:0;background:none;box-shadow:none;border-radius:0}
+html[data-look="cut"] .prem .call small{color:#5c5c61}
+html[data-look="cut"] .price-main.prem .ticks{gap:0}
+html[data-look="cut"] .price-main.prem .ticks li,html[data-look="cut"] .price-main.prem .ticks li.hot{color:#1a1a1c;font-weight:500;background:none;box-shadow:none;border-radius:0;border:0;border-bottom:1px solid #efeff1;padding:13px 0;margin:0}
+html[data-look="cut"] .price-main.prem .ticks li.hot{font-weight:600;padding-top:4px}
+html[data-look="cut"] .price-main.prem .ticks li.x{color:#6a6a70;border-bottom:0}
+html[data-look="cut"] .price-main.prem .ticks li::before{left:0!important}
+html[data-look="cut"] .price-main.prem .ticks li:not(.x)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.6l4 4 8-8.6' fill='none' stroke='%2315803d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:none;border:0}
+html[data-look="cut"] :is(.prem,#sticky) .buy{background:#15803d;box-shadow:none;text-shadow:none}
+html[data-look="cut"] :is(.prem,#sticky) .buy::before{content:none;display:none}
 </style>
 </head>
 <body>
@@ -1478,7 +1477,6 @@ html[data-look="cut"]:not(.lite) body .prem.seen.on .big{animation-play-state:ru
         <div class="big" data-price>₹999</div>
         <a class="buy sm" data-buy href="#">Get the skill →</a>
         <div class="fine">Instant download · pay once</div>
-        <div class="ok" style="margin-top:8px"><span>Instant access</span></div>
       </div>
     </div>
   </div>
